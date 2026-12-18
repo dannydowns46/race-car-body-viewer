@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'self'; media-src blob:; img-src data:; script-src 'sha256-aFKOPuHvmCJegNClVm6q8SzNo9sQQKHfk1StBrxzAaI='; style-src 'unsafe-inline'; form-action 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#edf0f2"><link rel="icon" href="data:,">
+<title>Study 10 · H8.1 | Motion review</title>
+<style>
+:root{color-scheme:light;--bg:#edf0f2;--ink:#142833;--muted:#50646e;--line:#d2dbe0;--sheet:#fff;--accent:#b61618;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0}
+button,a,input{font:inherit;cursor:pointer;color:inherit;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:615;gap:.5em}
+button{border:1px solid transparent;border-radius:9px;background:transparent;padding:6px 12px}
+:focus-visible{outline:3px solid #067480;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):active{opacity:.68}
+[hidden]{display:none!important}
+main{width:min(1100px,100%);margin:auto;padding:calc(env(safe-area-inset-top) + 12px) max(16px,env(safe-area-inset-right)) calc(15px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+header div{display:flex;align-items:center;gap:.65em;font-size:13px;line-height:1.2;font-weight:750;letter-spacing:.096em}
+header em{font-style:normal;font-weight:550;color:var(--muted);padding-left:.65em;border-left:1px solid #b4c0c8;letter-spacing:.02em}
+i{height:16px;width:20px;display:block;transform:skewX(-24deg);background:linear-gradient(to right,var(--accent) 0 43%,transparent 43% 56%,var(--accent) 56% 85%,transparent 85% 90%,var(--accent) 90%);margin-left:3px}
+header a{font-size:14px;gap:6px}
+header svg{width:18px;height:18px}
+#selector{display:flex;max-width:440px;gap:4px;background:#dce3e7;border:1px solid #d7dfe4;border-radius:12px;padding:3px;margin:auto}
+#selector button{flex:1 1 0;color:#415661;white-space:nowrap;font-size:14px;padding:5px 2px}
+#selector [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 2px #001a2a1c}
+figure{margin:16px 0 10px}
+#panel{width:100%;max-width:min(100%,max(350px,calc((100svh - 280px)*1.77777)));aspect-ratio:16/9;margin:auto;border-radius:13px;overflow:hidden;background:#dde4e7;position:relative}
+#panel.tall{aspect-ratio:27/40;max-width:min(100%,max(220px,calc((100svh - 280px)*.675)))}
+video{display:block;background:#101519;width:100%;height:100%;object-fit:contain}
+#status{padding:20px;text-align:center;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#e1e7ea;font-size:14px;font-weight:550}
+#status progress{accent-color:var(--accent);width:120px;height:7px}
+#status button{background:var(--ink);color:white}
+#stops{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#stops button{font-size:14px;background:var(--sheet);border-color:var(--line);padding:5px 14px}
+#stops [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#stops span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500}
+#stops [aria-pressed=true] span{color:#dedfe2}
+figcaption{display:flex;align-items:center;justify-content:center;gap:20px;margin:10px auto;font-size:13px;color:var(--muted)}
+#save{color:var(--ink)}
+#gate{margin:min(11vh,100px) auto 0;max-width:430px}
+h1{font-size:26px;letter-spacing:-.035em;margin:0 0 8px}
+p{margin:8px 0;color:var(--muted)}
+form{display:grid;gap:9px;margin-top:25px}
+input{border:1px solid var(--line);border-radius:8px;background:white;width:100%;min-height:48px;padding:10px 12px;font-size:16px;cursor:text}
+form button{color:white;background:var(--ink)}
+@media(max-width:660px){main{padding-top:max(env(safe-area-inset-top),6px)}header{margin-bottom:7px}#stops{gap:5px}#stops button{font-size:13px;padding:4px 10px}#stops span{display:none}#panel{border-radius:9px}#panel.tall{max-width:min(100%,max(190px,calc((100svh - 262px)*.675)))}figure{margin-top:12px}}
+@media(max-width:374px){#stops button{padding:4px 7px;font-size:12px}#selector button{font-size:13px}header div{font-size:12px;gap:.5em}}
+@media(orientation:landscape) and (max-height:590px){main:has(#review:not([hidden])){padding-top:6px;padding-bottom:6px;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr) 182px;column-gap:12px;min-height:100svh;align-items:center}#review,figure{display:contents}header{grid-column:2;grid-row:1;margin:0}header div{font-size:11px}header em{display:none}header a{font-size:12px}#panel,#panel.tall{grid-column:1;grid-row:1/4;max-width:min(100%,calc((100svh - 16px)*1.77777))}#panel.tall{max-width:min(100%,calc((100svh - 16px)*.675))}#selector{grid-column:2;grid-row:2;flex-direction:column;width:100%}#stops{grid-column:2;grid-row:3;margin:4px 0;gap:4px}#stops button{font-size:13px;width:100%;min-height:42px}#stops span{display:none}figcaption{display:none}#stops:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;gap:4px}#stops:has(button:nth-child(4)) button{padding:4px 3px}}
+</style></head>
+<body>
+<main>
+<header><div><i aria-hidden="true"></i>STUDY 10 <em>H8.1</em></div><a href="../?v=H81" id="full" hidden>Open 3D <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4m-10 0h10v10"/></svg></a></header>
+<section id="gate"><h1>Motion review</h1><p>Open your private link or paste it below to play the clips.</p>
+<form id="unlock"><label for="access">Viewer link or key</label>
+<input id="access" type="password" required autocapitalize="none" spellcheck="false" autocomplete="off"><button>Open review</button></form><p id="note" role="alert"></p></section>
+<section id="review" hidden>
+<nav id="selector" aria-label="Choose clip"><button type="button" id="ab" aria-pressed="true">Rear shoulder</button><button type="button" id="car" aria-pressed="false">Opening motion</button></nav>
+<figure>
+<div id="panel" class="tall"><video id="clip" controls muted loop playsinline preload="metadata" aria-label="Rear shoulder comparison"></video>
+<div id="status"><span id="msg" role="status">Loading clip</span><progress id="bar" max="100"></progress><button id="retry" type="button" hidden>Try again</button></div></div>
+<div id="stops" role="group" aria-label="Pause at a detail"></div>
+<figcaption><span id="summary"></span><a id="save" hidden download>Save video</a></figcaption>
+</figure></section>
+</main>
+<script>
+'use strict';
+const clips=[{"folder":"79f97be93f28ce10","n":4,"size":2237605,"step":737280,"aad":"study10-review-H81-0"},{"folder":"fcda66ebecf8baca","n":19,"size":13354480,"step":737280,"aad":"study10-review-H81-1"}];
+const get=id=>document.getElementById(id);
+const player=get('clip'), main=get('review'), panel=get('panel'), line=get('msg'), keybox=get('gate');
+const chapters=[
+  [['First light',20],['Peak',54],['Late light',109]],
+  [['Shoulder',41],['Tips',132],['Covers',202],['Doors',352]]
+];
+const label=['Original above, revised below','60° covers · 65° doors'];
+let raw='',key=null,which=Number(new URLSearchParams(location.search).has('motion')),seq=0,control,at=-1;
+const cached=[null,null];
+function setKey(v){
+ let s=v.trim().split('#').pop().trim();
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(s))return false;
+ raw=s;return true;
+}
+function wrong(message){
+ ++seq;raw='';key=null;get('full').hidden=true;main.hidden=true;keybox.hidden=false;get('note').textContent=message;
+}
+function highlight(index){at=index;[...get('stops').children].forEach((chip,k)=>chip.setAttribute('aria-pressed',String(k===at)))}
+function skip(i){
+ let frame=chapters[which][i][1];
+ if(!player.readyState)return;
+ player.pause();player.currentTime=(frame+.18)/24;highlight(i);
+}
+player.addEventListener('play',()=>highlight(-1));
+player.addEventListener('seeked',()=>{if(at!==-1&&Math.abs(player.currentTime*24-chapters[which][at][1])>1.2)highlight(-1)});
+function busy(visible){get('status').hidden=!visible;get('bar').hidden=!visible;get('retry').hidden=true}
+function fail(s){busy(true);line.textContent=s;get('bar').hidden=true;get('retry').hidden=false}
+async function obtain(id,signal,epoch){
+ if(cached[id])return cached[id];
+ const m=clips[id];const encrypted=new Uint8Array(m.size);let size=0;
+ get('bar').value=0;
+ for(let n=0;n<m.n;n++){
+  const r=await fetch('./'+m.folder+'/'+String(n).padStart(3,'0')+'.bin',{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!r.ok)throw Error('transfer');
+  const b=new Uint8Array(await r.arrayBuffer());
+  if(epoch!==seq)throw new DOMException('switched','AbortError');
+  if(b.length!==Math.min(m.step,m.size-size))throw Error('incomplete');
+  encrypted.set(b,size);size+=b.length;get('bar').value=100*size/m.size;
+ }
+ if(size!==m.size)throw Error('partial');
+ const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:encrypted.slice(0,12),additionalData:new TextEncoder().encode(m.aad)},key,encrypted.subarray(12));
+ if(epoch!==seq)throw new DOMException('switched','AbortError');
+ return cached[id]=URL.createObjectURL(new Blob([decoded],{type:'video/mp4'}));
+}
+async function openClip(id){
+ const q=++seq;
+ if(control)control.abort();
+ control=new AbortController();which=id;
+ player.pause();player.onloadedmetadata=null;player.onloadeddata=null;player.onerror=null;player.removeAttribute('src');player.load();
+ busy(true);line.textContent='Loading '+(id?'opening motion':'rear shoulder')+'…';
+ get('save').hidden=true;get('full').hidden=true;
+ main.hidden=false;keybox.hidden=true;
+ panel.classList.toggle('tall',!id);
+ get('ab').setAttribute('aria-pressed',String(!id));get('car').setAttribute('aria-pressed',String(!!id));
+ get('summary').textContent=label[id];
+ player.setAttribute('aria-label',id?'Grille clearance and opening motion':'Original shoulder above the revised shoulder under moving lights');
+ const group=get('stops');group.replaceChildren();at=-1;
+ chapters[id].forEach(([name,frame],i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=name;b.disabled=true;b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label','Pause at '+name.toLowerCase());let s=document.createElement('span');
+  let t=Math.floor(frame/24);s.textContent='0:'+String(t).padStart(2,'0');b.append(s);b.onclick=()=>skip(i);group.append(b)
+ });
+ try{
+  const media=await obtain(id,control.signal,q);if(q!==seq)return;
+  get('save').href=media;get('save').download=(id?'H81-opening-motion':'H81-rear-shoulder')+'.mp4';get('save').hidden=false;
+  get('full').href='../?v=H81'+(id?'':'&inspect=shoulder')+'#'+raw;get('full').hidden=false;
+  player.onerror=()=>{if(q===seq&&player.error)fail('Playback unavailable. Save the video or open 3D.')};
+  player.onloadedmetadata=()=>{if(q===seq){busy(false);[...group.children].forEach(b=>b.disabled=false)}};
+  player.muted=true;player.src=media;player.load();player.play().catch(()=>{if(q===seq&&player.readyState&&!player.error)busy(false)});
+ }catch(e){
+  if(q!==seq||e.name==='AbortError')return;
+  if(e.name==='OperationError'){wrong('This link could not unlock the video. Check the full link.');return}
+  fail('The transfer stopped. Check your connection and try again.')
+ }
+}
+async function start(){
+ if(!crypto.subtle||!window.AbortController)return wrong('Open the private link in an updated browser using HTTPS.');
+ try{
+  const d=Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+  key=await crypto.subtle.importKey('raw',d,'AES-GCM',false,['decrypt']);
+ }catch(e){return wrong('Use the entire private link to unlock the clips.')}
+ await openClip(which);
+}
+get('unlock').onsubmit=e=>{
+ e.preventDefault();let b=get('access');const valid=setKey(b.value);b.value='';
+ if(!valid)return wrong('Check the link or key.');start()
+};
+get('ab').onclick=()=>{if(which!==0)openClip(0)};
+get('car').onclick=()=>{if(which!==1)openClip(1)};
+get('retry').onclick=()=>openClip(which);
+addEventListener('hashchange',()=>{
+ ++seq;if(control)control.abort();player.pause();player.onloadedmetadata=null;player.onerror=null;player.removeAttribute('src');player.load();
+ for(let i=0;i<cached.length;i++){if(cached[i])URL.revokeObjectURL(cached[i]);cached[i]=null}
+ key=null;get('full').removeAttribute('href');get('save').removeAttribute('href');
+ if(setKey(location.hash))start();else wrong('Open the full private link to review the clips.')
+});
+if(setKey(location.hash))start();
+</script>
+</body></html>
