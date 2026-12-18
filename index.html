@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-z76erRxDAwzVcCE267/rj+Dm8bO76YWYgMeMuF5JEuw='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-Us2Cq2kDNHlV4oyL87QjOaaUiWNF97BVW9hpuBJb09E='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9faf9">
@@ -65,6 +65,62 @@ main.expanded .workspace{grid-template-columns:1fr;grid-template-rows:1fr}main.e
 .ink button{aspect-ratio:1;display:grid;place-items:center}
 .ink button:before{width:22px;height:22px;box-shadow:inset 0 0 0 1px #13283a24}
 #sendPic{padding:6px 8px}
+.headerTools,.finishTitle,.colorEntry,.windowsRow,#colorWell,.hexWell{display:flex;align-items:center}
+.headerTools{gap:8px}
+#finish[aria-expanded=true]{background:var(--bar);border-color:#bcc9d0}
+.chip,#swatches button:before{
+ content:"";display:block;width:19px;height:19px;flex-shrink:0;border-radius:50%;
+ background:linear-gradient(155deg,#ffffff60 0%,#ffffff30 23%,#ffffff06 36%,transparent 55%,#0003 100%),var(--paint,#d40000);
+ box-shadow:inset 0 0 0 1px #101e3226
+}
+.finishTitle{justify-content:space-between;gap:5px}
+#paintName{font-size:19px;line-height:1.13;letter-spacing:-.015em}
+#finishDone{padding-inline:17px;min-height:40px}
+#swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 0;margin:15px 0}
+#swatches button{padding:0;min-width:0;height:46px;background:transparent;border:0;position:relative}
+#swatches button:before{width:34px;height:34px}
+#swatches button[aria-pressed=true]:before{box-shadow:inset 0 0 0 1px #14283326,0 0 0 2px white,0 0 0 4px var(--ink)}
+#swatches button[aria-pressed=true]:after{content:"";position:absolute;width:10px;height:5px;transform:translateY(-1px) rotate(-45deg);border:solid var(--tick);border-width:0 0 2px 2px}
+@media(hover:hover){#swatches button:hover:before{transform:scale(1.06)}}
+.colorEntry{gap:10px}
+#colorWell,.hexWell{height:44px;min-width:0;justify-content:center;border:1px solid var(--border);border-radius:8px;gap:8px;font-size:14px;font-weight:600}
+#colorWell{position:relative;flex:1 1 auto;overflow:hidden;cursor:pointer;background:#f5f8f9}
+#colorWell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#customPaint{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer;touch-action:manipulation}
+.hexWell{flex:1 1 auto;color:var(--muted);cursor:text;font-size:13px;gap:6px}
+#hexPaint{font:16px/1.25 ui-monospace,Consolas,monospace;letter-spacing:.01em;min-width:0;width:8ch;text-align:center;border:0;background:none;color:var(--ink);text-transform:uppercase;padding:0;height:100%;outline:0}
+#colorWell:focus-within,.hexWell:focus-within{outline:2px solid #3784ce}
+#paintHint{font-size:13px;margin-top:6px;color:#962624}
+.windowsRow{gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border);justify-content:space-between;font-weight:650;font-size:15px}
+.windowsRow .seg{width:71%}
+.windowsRow button{min-height:38px;font-size:14px}
+#factoryFinish{font-size:13px;margin-top:12px;min-height:42px}
+@media(max-width:1120px){header{gap:12px}nav button{padding-inline:12px}.headerTools{gap:5px}}
+@media(max-width:880px){#finish{padding:5px 8px;font-size:13px;min-height:36px;gap:6px}.headerTools{gap:4px}#finish .chip{width:16px;height:16px}}
+@media(max-width:880px) and (orientation:portrait),(max-width:640px){
+ #finishPanel .block{max-width:428px;margin-inline:auto;padding-inline:16px}
+ #finishPanel{border-left:0}
+ #swatches{margin:9px 0;row-gap:1px}
+ .windowsRow{margin-top:13px;padding-top:12px}
+ #factoryFinish{margin-top:4px}
+ .brand{gap:6px;margin-left:1px}.brand svg{width:45px}
+}
+@media(max-width:413px){#annotate span{display:none}#annotate{min-width:38px}}
+@media(max-width:361px){.brand svg{display:none}}
+@media(max-width:787px) and (orientation:landscape) and (min-width:641px){
+ .brand svg{display:none}.brand{gap:5px}nav button{padding-inline:7px}header{gap:3px}.headerTools{gap:3px}
+}
+@media(max-width:700px) and (orientation:landscape) and (min-width:641px){.brand .rev{display:none}nav{gap:0}nav button{font-size:13px;padding-inline:6px}}
+@media(max-height:640px){
+ #swatches{margin:6px 0;row-gap:0}
+ #swatches button{height:44px}
+ #swatches button:before{width:31px;height:31px}
+ #finishPanel .block{padding-block:9px 0}
+ #paintName{font-size:17px}
+ .windowsRow{margin-top:10px;padding-top:9px}
+ #factoryFinish{margin-top:2px}
+}
+@media(max-height:580px) and (max-width:640px){#swatches button{height:40px}.windowsRow{margin-top:6px;padding-top:6px}}
 #events button{color:var(--active);border-color:#c8dede}
 @media(max-width:390px){.markTools{gap:2px}.markTools button{font-size:13px;padding-inline:7px}.ink{gap:2px}.ink button{min-width:30px;width:30px;min-height:30px}.ink button:before{width:19px;height:19px}#sendPic{padding:6px}}
 @media(max-width:346px){.markTools{padding-inline:4px}.markTools button{padding-inline:6px}.ink button{min-width:27px;width:27px;min-height:27px}.ink button:before{width:17px;height:17px}}</style>
@@ -92,7 +148,10 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
   <nav id="tabs" aria-label="Study">
    <button data-mode="body">Body</button><button data-mode="cover">Covers</button><button data-mode="door">Doors</button><button data-mode="tire">Tires</button><button data-mode="wing">Wing</button>
   </nav>
-  <button id="annotate" class="icon" title="Mark up this view" aria-label="Mark up this view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5m-15 10 1-5L17.6 2.6a1.5 1.5 0 0 1 2 0l1.8 1.8a1.5 1.5 0 0 1 0 2L9 19l-5 1zm8 0h9"/></svg><span>Mark up</span></button>
+  <div class="headerTools">
+   <button id="finish" aria-expanded="false" aria-controls="finishPanel"><span aria-hidden="true" class="chip"></span>Paint &amp; glass</button>
+   <button id="annotate" class="icon" title="Mark up this view" aria-label="Mark up this view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5m-15 10 1-5L17.6 2.6a1.5 1.5 0 0 1 2 0l1.8 1.8a1.5 1.5 0 0 1 0 2L9 19l-5 1zm8 0h9"/></svg><span>Mark up</span></button>
+  </div>
  </header>
  <div class="workspace">
   <div class="stage" id="stage">
@@ -109,6 +168,34 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
    <div id="warnTag" hidden></div>
    <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H8.1</h2><p id="fail">Preparing the model.</p></div></div>
   </div>
+  <aside id="finishPanel" aria-label="Paint and glass" hidden>
+   <section class="block">
+    <div class="finishTitle">
+     <h2 id="paintName" aria-live="polite"></h2>
+     <button id="finishDone" class="primary">Done</button>
+    </div>
+    <div id="swatches" role="group" aria-label="Body paint"></div>
+    <div class="colorEntry">
+     <label id="colorWell">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 5 6 6M15 7l4-4a1.4 1.4 0 012 2l-4 4M5 15l9-9 4 4-9 9-5 1z"/></svg>
+      Custom
+      <input type="color" id="customPaint" value="#d40000" aria-label="Choose custom paint">
+     </label>
+     <label class="hexWell">Hex
+      <input type="text" id="hexPaint" aria-label="Hex paint color" aria-describedby="paintHint" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" value="#D40000">
+     </label>
+    </div>
+    <p id="paintHint" hidden role="status">Enter three or six hex digits, such as #D40000.</p>
+    <div class="windowsRow">
+     <span>Glass</span>
+     <div class="seg" role="group" aria-label="Windshield and side windows">
+      <button data-window="clear">Clear</button>
+      <button data-window="dark">Dark</button>
+     </div>
+    </div>
+    <button class="secondary" id="factoryFinish">Restore red and clear glass</button>
+   </section>
+  </aside>
   <aside id="controls">
    <section class="block titleRow">
     <h1 id="subject">Body and motion</h1>
@@ -153,7 +240,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
    <div class="block detailBlock">
     <details id="layers"><summary>Visible parts</summary><div id="show" class="grid"></div><button id="restore" class="secondary">Restore parts for this view</button></details>
     <details id="cut"><summary>Section plane</summary><div id="slice"><label class="check"><input type="checkbox" id="clip"> Cut the model</label><div class="seg"><button data-axis="2">Across car</button><button data-axis="1">Height</button><button data-axis="0">Length</button></div><div class="slider"><label for="plane">Position</label><output id="planeO" for="plane"></output><input type="range" min="-1000" max="1000" step="1" id="plane"></div><div class="row"><button id="flipClip">Flip</button><button id="slab">Thin slice</button></div></div></details>
-    <details id="help"><summary>Controls and limits</summary><p>Drag with one finger to rotate all the way over and under the car. Drag with two fingers to pan. Pinch to zoom. Reset restores the selected view.</p><p>With a mouse, drag to rotate, Shift-drag to pan and scroll to zoom. Press F to fit the car.</p><p>Choose Mark up to draw on the current view and save a picture for feedback. On supported phones, the share button sends only the picture you choose. Your marks stay on this device until you share the picture.</p><p>Distances are in millimeters. This viewer uses simplified graphics. Values come from separate CAD and mesh checks with rigid parts. They exclude flex, heat, tire growth and manufacturing tolerances.</p><p>The two previously identified front clashes remain. The chassis file includes older 18-inch seat references. The installed 15-inch seats have not been checked. The simulated wing is for clearance only.</p></details>
+    <details id="help"><summary>Controls and limits</summary><p>Drag with one finger to rotate all the way over and under the car. Drag with two fingers to pan. Pinch to zoom. Reset restores the selected view.</p><p>With a mouse, drag to rotate, Shift-drag to pan and scroll to zoom. Press F to fit the car.</p><p>Use Paint &amp; glass to change the body color or choose clear or dark windows. Choosing a color in Clay or Zebra switches to Gloss. Your browser remembers the finish when storage is available.</p><p>Choose Mark up to draw on the current view and save a picture for feedback. On supported phones, the share button sends only the picture you choose. Your marks stay on this device until you share the picture.</p><p>Distances are in millimeters. This viewer uses simplified graphics. Values come from separate CAD and mesh checks with rigid parts. They exclude flex, heat, tire growth and manufacturing tolerances.</p><p>The two previously identified front clashes remain. The chassis file includes older 18-inch seat references. The installed 15-inch seats have not been checked. The simulated wing is for clearance only.</p></details>
    </div>
   </aside>
  </div>
@@ -256,7 +343,7 @@ const flip=T=>T.map((x,i)=>[2,6,8,9,11].includes(i)?-x:x);
 const palette={sectionRed:['d6312b',7],sectionGold:['ffb62b',7],sectionSilver:['93a5ae',7],sectionDark:['344452',7],sectionSlate:['607886',7],sectionWire:['647078',7],sectionBlue:['157c89',7],sectionOrange:['ee5732',7],red:['d40000',1],lamp:['475c63',2],glass:['1a303c',2],blue:['2c6687',3],black:['17212b',6],tire:['24272a',6],wheel:['adb4b8',3],liner:['178b90',0],soft:['94b6ba',0],metal:['87929b',3],inside:['375462',0],gray:['586673',0],yellow:['f6a62c',3],gold:['e9a523',3],ochre:['b57241',3],purple:['7961af',0],hot:['fb761e',0],cool:['31649d',0],lens:['b1000c',4],tip:['8a8884',5],nickel:['737d82',3],alloy:['b9c1c4',5],rubber:['1a242a',6],iron:['303f47',3],iron2:['536574',3],gasket:['23262c',6]};
 let gl,pr,loc={},loaded=false,queued=false,paused=true,anim=0,shadow,shadowLoc;
 const vs="#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 p;\nlayout(location=1) in vec3 n;\nuniform vec3 lo,extent,center;\nuniform mat3 frame;\nuniform vec2 scale;\nuniform vec4 r0,r1,r2;\nout vec3 N;\nout vec3 worldN;\nout vec3 P;\nout vec3 sectionZ;\nvoid main(){\n vec4 x=vec4(lo+p*extent,1.);\n vec3 pos=vec3(dot(r0,x),dot(r1,x),dot(r2,x));\n sectionZ=pos;\n worldN=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));\n N=worldN*frame;P=(pos-center)*frame;\n gl_Position=vec4(P.xy*scale,-P.z/9000.,1.);\n}";
-const fs="#version 300 es\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nuniform int look;\nuniform vec2 lightVec;\n\nuniform mat3 frame;\nfloat strip(float d,float fw){\n float s=2.7+.43*fw;\n float u=d/7.39;\n return .76*(1.-smoothstep(4.8-s,4.8+s,abs(d)))+.24*exp(-u*u);\n}\n\nout vec4 frag;\nfloat bell(float t,float d){float a=t/d;return exp(-a*a);}\nvec3 spun(vec3 v){return vec3(v.xy*mat2(lightVec.x,lightVec.y,-lightVec.y,lightVec.x),v.z);}\nvoid main(){\n float cut=clipZ.z>1.5?sectionZ.z:clipZ.z>0.5?sectionZ.y:sectionZ.x;\n if(material==7){frag=vec4(paint,1.);return;}\n if((cut-clipZ.y)*clipZ.x>0.0||(clipZ.x!=0.0&&abs(cut-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float up=normalize(worldN).y;\n if(n.z<0.0){n=-n;up=-up;}\n vec3 R=spun(reflect(vec3(0,0,-1),n));\n vec3 L=spun(n);\n float fill=clamp(.50+.50*dot(L,normalize(vec3(-.41,.72,.585))),0.,1.);\n float sky=clamp(.5+.5*up,0.,1.);\n float edge=pow(clamp(1.-n.z,0.,1.),3.5);\n float light=.58*fill+.33*sky+.09*n.z;\n float s=R.y-.49-.09*R.x+.018*R.x*R.x;\n float l=R.x+.77+.11*R.y;\n float side=bell(l,.14)*smoothstep(-.8,.2,R.y);\n float band=bell(s,.091)*.68+bell(R.y+.75+R.x*.1,.043)*.26+bell(l,.064)*.22;\n float bowl=bell(s,.26)*.55+bell(R.y+.785,.19)*.15+side*.3;\n float h1=pow(clamp(dot(R,normalize(vec3(-.42,.685,.63))),0.,1.),11.);\n float h2=pow(clamp(dot(R,normalize(vec3(.63,.27,.645))),0.,1.),15.);\n float rim=pow(1.-n.z,2.);\n vec3 c=paint*(.36+.70*light)+vec3(.038,.042,.045)*fill;\n vec3 white=vec3(.96,.98,1.);\n if(material==1){\n  c=paint*(.29+.87*light)+white*(.013+.245*band+.31*bowl+.079*h2+.045*h1+.112*edge);\n  if(look==1)c=vec3(.73,.762,.79)*(.34+.72*light)+white*(.039*band+.12*bowl+.052*h2+.055*edge);\n  if(look==2){\n   float x=43.*(R.y+.14*R.x-.105*R.z);\n   float fw=fwidth(x);\n   float u=mix(.5,smoothstep(-.11-fw,.11+fw,sin(x)),1.-smoothstep(.75,2.8,fw));\n   c=mix(vec3(.064,.085,.11),vec3(.96,.972,.983),u)*(.81+.19*light);\n  }\n\n  if(look==3){\n   vec3 ref=frame*reflect(vec3(0,0,-1),n);\n   float rz=(frame[2].z<0.) ? -ref.z : ref.z;\n   vec2 q=vec2(ref.y,rz);\n   float d=degrees(atan(dot(q,vec2(-lightVec.y,lightVec.x)),dot(q,lightVec)+1.e-7));\n   float vis=smoothstep(.015,.51,dot(q,q));\n   float softness=clamp(fwidth(d),.25,5.);\n   float three=.88*strip(d-17.,softness)+strip(d,softness)+.8*strip(d+17.,softness);\n   float bounce=.115+.048*pow(1.-n.z,3.);\n   vec3 tone=paint*(.42+.44*clamp(.55+.45*dot(n,normalize(vec3(-.4,.75,.64))),0.,1.));\n   vec3 env=vec3(.025,.03,.04)+vec3(bounce)*clamp(up*.78+.13,0.,1.);\n   c=tone+env+three*vis*(vec3(.49,.61,.67)+.25*edge);\n  }\n }else if(material==2){\n  c=paint*(.49+.55*light)+white*(.18*bowl+.068*band+.22*edge+.045*sky);\n }else if(material==3){\n  c=paint*(.37+.6*light)+white*(.16*band+.24*bowl+.078*edge+.12*h1+.063*h2);\n }else if(material==4){\n  c=paint*(.34+.87*light)+white*(.035+.11*band+.17*bowl+.055*h2+.1*edge);c.r+=.055;\n }else if(material==5){\n  c=paint*(.44+.55*light)+white*(.12*band+.44*bowl+.13*rim+.1*h1);\n }else if(material==6){\n  c=paint*(.55+.47*light)+white*(.028*bowl+.025*edge+.022*h1);\n }else{\n  c+=white*(.052*bowl+.069*edge+.026*h1+.032*h2);\n }\n frag=vec4(clamp(c,vec3(0.),vec3(1.)),1.);\n}";
+const fs="#version 300 es\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nuniform int look;\nuniform vec2 lightVec;\n\nuniform mat3 frame;\nfloat strip(float d,float fw){\n float s=2.7+.43*fw;\n float u=d/7.39;\n return .76*(1.-smoothstep(4.8-s,4.8+s,abs(d)))+.24*exp(-u*u);\n}\n\nout vec4 frag;\nfloat bell(float t,float d){float a=t/d;return exp(-a*a);}\nvec3 spun(vec3 v){return vec3(v.xy*mat2(lightVec.x,lightVec.y,-lightVec.y,lightVec.x),v.z);}\nvoid main(){\n float cut=clipZ.z>1.5?sectionZ.z:clipZ.z>0.5?sectionZ.y:sectionZ.x;\n if(material==7){frag=vec4(paint,1.);return;}\n if((cut-clipZ.y)*clipZ.x>0.0||(clipZ.x!=0.0&&abs(cut-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float up=normalize(worldN).y;\n if(n.z<0.0){n=-n;up=-up;}\n vec3 R=spun(reflect(vec3(0,0,-1),n));\n vec3 L=spun(n);\n float fill=clamp(.50+.50*dot(L,normalize(vec3(-.41,.72,.585))),0.,1.);\n float sky=clamp(.5+.5*up,0.,1.);\n float edge=pow(clamp(1.-n.z,0.,1.),3.5);\n float light=.58*fill+.33*sky+.09*n.z;\n float s=R.y-.49-.09*R.x+.018*R.x*R.x;\n float l=R.x+.77+.11*R.y;\n float side=bell(l,.14)*smoothstep(-.8,.2,R.y);\n float band=bell(s,.091)*.68+bell(R.y+.75+R.x*.1,.043)*.26+bell(l,.064)*.22;\n float bowl=bell(s,.26)*.55+bell(R.y+.785,.19)*.15+side*.3;\n float h1=pow(clamp(dot(R,normalize(vec3(-.42,.685,.63))),0.,1.),11.);\n float h2=pow(clamp(dot(R,normalize(vec3(.63,.27,.645))),0.,1.),15.);\n float rim=pow(1.-n.z,2.);\n vec3 c=paint*(.36+.70*light)+vec3(.038,.042,.045)*fill;\n vec3 white=vec3(.96,.98,1.);\n if(material==1){\n  c=paint*(.29+.87*light)+white*(.013+.245*band+.31*bowl+.079*h2+.045*h1+.112*edge);\n  float pale=smoothstep(.34,.88,dot(paint,vec3(.213,.715,.072)));\n  if(look==0&&pale>0.){\n   vec3 soft=c*(1.-.19*pale);\n   c=mix(soft,min(soft,vec3(.82))+.18*(1.-exp(-max(soft-.82,vec3(0.))/.18)),pale);\n  }\n  if(look==1)c=vec3(.73,.762,.79)*(.34+.72*light)+white*(.039*band+.12*bowl+.052*h2+.055*edge);\n  if(look==2){\n   float x=43.*(R.y+.14*R.x-.105*R.z);\n   float fw=fwidth(x);\n   float u=mix(.5,smoothstep(-.11-fw,.11+fw,sin(x)),1.-smoothstep(.75,2.8,fw));\n   c=mix(vec3(.064,.085,.11),vec3(.96,.972,.983),u)*(.81+.19*light);\n  }\n\n  if(look==3){\n   vec3 ref=frame*reflect(vec3(0,0,-1),n);\n   float rz=(frame[2].z<0.) ? -ref.z : ref.z;\n   vec2 q=vec2(ref.y,rz);\n   float d=degrees(atan(dot(q,vec2(-lightVec.y,lightVec.x)),dot(q,lightVec)+1.e-7));\n   float vis=smoothstep(.015,.51,dot(q,q));\n   float softness=clamp(fwidth(d),.25,5.);\n   float three=.88*strip(d-17.,softness)+strip(d,softness)+.8*strip(d+17.,softness);\n   float bounce=.115+.048*pow(1.-n.z,3.);\n   vec3 tone=paint*(.42+.44*clamp(.55+.45*dot(n,normalize(vec3(-.4,.75,.64))),0.,1.));\n   vec3 env=vec3(.025,.03,.04)+vec3(bounce)*clamp(up*.78+.13,0.,1.);\n   c=tone+env+three*vis*(vec3(.49,.61,.67)+.25*edge);\n  }\n // Plexiglass has a clear sightline with narrow reflections at shallow angles.\n }else if(material==8){\n  float reflected=.032+.42*edge+.19*band+.148*bowl+.061*h2+.03*h1;\n  float opacity=reflected+.042+.038*rim;\n  vec3 tint=vec3(.145,.235,.283);\n  frag=vec4(mix(tint,white,reflected/opacity),min(.76,opacity));\n  return;\n }else if(material==2){\n  c=paint*(.49+.55*light)+white*(.18*bowl+.068*band+.22*edge+.045*sky);\n }else if(material==3){\n  c=paint*(.37+.6*light)+white*(.16*band+.24*bowl+.078*edge+.12*h1+.063*h2);\n }else if(material==4){\n  c=paint*(.34+.87*light)+white*(.035+.11*band+.17*bowl+.055*h2+.1*edge);c.r+=.055;\n }else if(material==5){\n  c=paint*(.44+.55*light)+white*(.12*band+.44*bowl+.13*rim+.1*h1);\n }else if(material==6){\n  c=paint*(.55+.47*light)+white*(.028*bowl+.025*edge+.022*h1);\n }else{\n  c+=white*(.052*bowl+.069*edge+.026*h1+.032*h2);\n }\n frag=vec4(clamp(c,vec3(0.),vec3(1.)),1.);\n}";
 const shadowV=`#version 300 es
 precision highp float;
 uniform vec3 center;
@@ -282,7 +369,7 @@ void main(){
  frag=vec4(.09,.134,.175,a);
 }`;
 function program(){
- gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:false});
+ gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:true,premultipliedAlpha:true,preserveDrawingBuffer:false});
  if(!gl)throw Error('Please open this viewer in a browser that supports WebGL 2.');
  function sh(type,code){let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
  function compile(v,f){let a=gl.createProgram();gl.attachShader(a,sh(gl.VERTEX_SHADER,v));gl.attachShader(a,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(a);if(!gl.getProgramParameter(a,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(a));return a}
@@ -362,13 +449,31 @@ function draw(){
  gl.uniform1i(loc.look,st.look);
  gl.uniform2f(loc.lightVec,Math.cos(st.light*rad),Math.sin(st.light*rad));
  let seen=0;
- each((p,T)=>{
+ const panes=[];
+ function drawPart(p,T,material){
   gl.uniform3fv(loc.lo,p.lo);gl.uniform3fv(loc.extent,p.range);
   gl.uniform4fv(loc.r0,T.slice(0,4));gl.uniform4fv(loc.r1,T.slice(4,8));gl.uniform4fv(loc.r2,T.slice(8,12));
   const pinDetail=st.mode==='cover'&&(st.v.includes('Link')||st.v.includes('Slot'))&&['834','835','840','841'].includes(p.id);
-  gl.uniform3fv(loc.paint,pinDetail?[1,.72,.22]:p.paint);gl.uniform1i(loc.material,p.mat);gl.bindVertexArray(p.vao);
+  const body=material===1&&bodyPanels.has(p.cat);
+  gl.uniform3fv(loc.paint,pinDetail?[1,.72,.22]:body?finish.rgb:p.paint);
+  gl.uniform1i(loc.material,material);gl.bindVertexArray(p.vao);
   gl.drawElements(gl.TRIANGLES,p.indices,gl.UNSIGNED_INT,0);seen++;
+ }
+ each((p,T)=>{
+  if(p.c==='glass'&&finish.glass==='clear'){
+   const middle=pt(add(p.lo,p.range,.5),T);
+   panes.push({p,T,z:dot(middle,frame[2])});
+  }else drawPart(p,T,p.mat);
  });
+ // Closed window solids. Blend only the near wall of each pane, far pane first.
+ // Use opaque depth so trim, pillars and the moving door frames still occlude glass.
+ if(panes.length){
+  panes.sort((a,b)=>a.z-b.z);
+  gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  for(const q of panes)drawPart(q.p,q.T,8);
+  gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.depthMask(true);
+ }
  const ring=$('witness');ring.hidden=true;
  if(st.spot){
   const [x,y]=pointOnScreen(st.spot),f=st.spot[st.ax]-st.plane;
@@ -735,8 +840,8 @@ function bodyReport(){
  write('lightO',degree(st.light));setRange($('light'),st.light);
  const views={shoulder:'inspectSh',grille:'inspectGr',light:'inspectLt'};
  for(let [k,id]of Object.entries(views))pressed($(id),v===k);
- let tag='H8.1   ·   '+['Gloss red','Clay','Zebra','Strips'][st.look];
- if(compare)tag=(st.current?'H8.1':'Before smoothing')+'   ·   '+['Gloss red','Clay','Zebra','Strips'][st.look];
+ const finishLabel=[paintName(),'Clay','Zebra','Strips'][st.look];
+ const tag=(compare&&!st.current?'Before smoothing':'H8.1')+'   ·   '+finishLabel;
  if(v==='grille'){
   head('Stainless grille','Three flat pieces hold the mesh from the front.','Grille dimensions');
   say([['Outer frame','14 × 5⅝″'],['Corner radius','1⅞″'],['Frame and rings','⅛″ thick'],['Exhaust openings','Ø 4″'],['Tip projection','¾″']],
@@ -972,7 +1077,120 @@ function selectAxle(a){
  if(a==='front'){st.neutral=true;st.a=0}
  menu()
 }
+// Display preferences are separate from view, motion, sections and source CAD.
+const paintChoices=[
+ ['Ferrari red','#d40000'],['Papaya orange','#fc6b16'],['Sunflower yellow','#ffd22b'],
+ ['British racing green','#074b36'],['Gulf blue','#89c8e6'],['French blue','#1859c2'],
+ ['Oxblood','#781328'],['Midnight blue','#162953'],['Graphite','#525d67'],
+ ['Black','#111419'],['Silver','#b0b7bc'],['Ivory','#f6f0da']
+];
+const finishKey='study10.finish.v1';
+const bodyPanels=new Set(['hood','vent','door','sill','tail','cab']);
+const finish={hex:paintChoices[0][1],glass:'clear'};
+const isPaint=s=>typeof s==='string'&&/^#[0-9a-f]{6}$/.test(s);
+function paintName(){
+ const entry=paintChoices.find(c=>c[1]===finish.hex);
+ return entry?entry[0]:finish.hex.toUpperCase();
+}
+function readFinish(){
+ try{
+  const prefs=JSON.parse(localStorage.getItem(finishKey));
+  if(isPaint(prefs?.hex))finish.hex=prefs.hex;
+  if(prefs?.glass==='dark')finish.glass='dark';
+ }catch{} // A private tab or local file can disallow storage.
+}
+function syncFinish(editing=false){
+ finish.rgb=finish.hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255);
+ $('finish').style.setProperty('--paint',finish.hex);
+ write('paintName',paintName());
+ choose('paint',finish.hex);
+ choose('window',finish.glass);
+ if($('customPaint').value!==finish.hex)$('customPaint').value=finish.hex;
+ if(!editing)$('hexPaint').value=finish.hex.toUpperCase();
+ $('hexPaint').removeAttribute('aria-invalid');hide('paintHint');
+}
+function applyFinish(hex,glass,editing=false){
+ if(hex)finish.hex=hex;
+ if(glass)finish.glass=glass;
+ syncFinish(editing);
+ try{localStorage.setItem(finishKey,JSON.stringify({hex:finish.hex,glass:finish.glass}))}catch{}
+ if(!loaded)return;
+ if(hex&&st.mode==='body'){
+  if(st.look===1||st.look===2){
+   stopSweep();st.look=0;
+  }
+  write('angleTag',bodyReport());
+ }
+ ask();
+}
+function connectFinish(expand){
+ const btn=$('finish'),panel=$('finishPanel'),hex=$('hexPaint'),picker=$('customPaint');
+ readFinish();
+ for(const [name,color] of paintChoices){
+  const el=document.createElement('button');
+  el.dataset.paint=color;el.setAttribute('aria-label',name);
+  el.title=name+' · '+color.toUpperCase();
+  el.style.setProperty('--paint',color);
+  const [r,g,b]=color.slice(1).match(/../g).map(x=>parseInt(x,16));
+  el.style.setProperty('--tick',.299*r+.587*g+.114*b>145?'#142833':'white');
+  el.onclick=()=>applyFinish(color);
+  $('swatches').append(el);
+ }
+ for(const el of $$('[data-window]'))el.onclick=()=>applyFinish(null,el.dataset.window);
+ $('factoryFinish').onclick=()=>applyFinish(paintChoices[0][1],'clear');
+ picker.oninput=picker.onchange=()=>{if(isPaint(picker.value))applyFinish(picker.value)};
+ function parseHex(short){
+  let s=hex.value.trim().replace(/^#/,'').toLowerCase();
+  if(short&&s.length===3)s=s.split('').map(c=>c+c).join('');
+  return isPaint('#'+s)?'#'+s:null;
+ }
+ hex.onfocus=()=>hex.select();
+ hex.oninput=()=>{
+  hide('paintHint');hex.removeAttribute('aria-invalid');
+  const color=parseHex(false);
+  if(color)applyFinish(color,null,true);
+ };
+ hex.onkeydown=e=>{
+  if(e.key==='Escape'){e.stopPropagation();syncFinish();hex.blur()}
+  if(e.key==='Enter'){
+   e.preventDefault();
+   if(parseHex(true))hex.blur();
+   else{hex.setAttribute('aria-invalid','true');hide('paintHint',false)}
+  }
+ };
+ hex.onblur=()=>{
+  const color=parseHex(true);
+  if(color&&color!==finish.hex)applyFinish(color);
+  else syncFinish();
+ };
+ syncFinish();
+ // While expanded, borrow the control area and give it back on Done.
+ let wasExpanded=false;
+ function close(refocus=false,restore=true){
+  if(panel.hidden)return;
+  hide('finishPanel');hide('controls',false);
+  btn.setAttribute('aria-expanded','false');
+  if(restore&&wasExpanded)expand(true);
+  if(refocus)btn.focus({preventScroll:true});
+ }
+ btn.onclick=()=>{
+  if(!panel.hidden){close(true);return}
+  wasExpanded=document.querySelector('main').classList.contains('expanded');
+  if(wasExpanded)expand(false);
+  hide('controls');hide('finishPanel',false);panel.scrollTop=0;
+  btn.setAttribute('aria-expanded','true');
+  if(btn.matches(':focus-visible'))$('finishDone').focus({preventScroll:true});
+ };
+ $('finishDone').onclick=()=>close(true);
+ $('expand').addEventListener('click',()=>close(false,false),true);
+ $('tabs').addEventListener('click',e=>{if(e.target.closest('button'))close(false,false)},true);
+ $('annotate').addEventListener('click',()=>close(),true);
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!panel.hidden){e.stopImmediatePropagation();close(true)}
+ });
+}
 function connect(){
+ connectFinish(expand);
  $('sweep').onclick=sweepLight;
  for(const [key,title]of Object.entries(cat)){
   const l=document.createElement('label'),k=document.createElement('input');
@@ -1082,6 +1300,8 @@ function sketch(){
  captureTitle='Study 10 H8.1 · '+label+' · '+$('angleTag').textContent.replace(/^H8\.1\s+·\s+/,'');
  let details=[viewAngles(),'Center '+st.center.map(Math.round).join(', '),'Width '+Math.round(st.sz)+' mm'];
  if(st.mode==='body')details.push('Light '+st.light+'°');
+ if(st.look!==1&&st.look!==2)details.push(finish.hex.toUpperCase());
+ if(st.vis.glass||st.vis.door)details.push(finish.glass==='clear'?'Clear glass':'Dark glass');
  if(st.clip)details.push('Cut '+'XYZ'[st.ax]+' '+small(st.plane));
  if(st.mode==='tire'&&st.axle==='front')details.push('Steer '+small(tyre()[15])+'°');
  c.fillStyle='#f9fafb';c.font='600 '+font+'px sans-serif';
