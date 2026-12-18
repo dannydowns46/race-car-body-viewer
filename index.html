@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-/ejj+lpYg+CdMujjmpbFC5+xzMiX4CiFTkdX9ebGQUc='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-KsWQhOWon6ndsPm6GDn90GRccWZ98pO2MrWlw1jMje0='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9faf9">
@@ -262,7 +262,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
 
 <script>
 
-const release={"dir":"d872e29ec5426d7e","len":23957285,"step":737280,"parts":33,"rev":"H9"},lamps={"dir":"a3c9245bce76c465","step":737280,"len":2987659,"parts":5},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
+const release={"dir":"d872e29ec5426d7e","len":23957285,"step":737280,"parts":33,"rev":"H9"},lamps={"dir":"a9e1baeca1cd53cb","step":737280,"len":2979493,"parts":5},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
 const tokenOK=/^[0-9a-zA-Z_-]{43}$/;
 function tokenIn(s){s=s.trim().split('#').pop().replace(/^key=/,'').split('&')[0];return tokenOK.test(s)?s:''}
 function unlockMsg(head,hint,canType=true){
@@ -334,7 +334,7 @@ async function decoded(token){
   const combined=new Uint8Array(body.byteLength+more.byteLength);
   combined.set(new Uint8Array(body));combined.set(new Uint8Array(more),body.byteLength);
   for(const p of extra.parts)p.start+=body.byteLength;
-  meta.parts=meta.parts.filter(p=>p.id!=='781').concat(extra.parts);meta.bytes=combined.byteLength;meta.hash='6e184573fa5c3225db9634a612d3370f6720f0be39208c6da513de7294583622';
+  meta.parts=meta.parts.filter(p=>p.id!=='781').concat(extra.parts);meta.bytes=combined.byteLength;meta.hash='00219b6a9283317f6f3b534144fe9c2022a53dbcb2091830a829a118a872d15c';
   setBar(.96);return [meta,motion,combined.buffer]
 }
 let busy=false;
