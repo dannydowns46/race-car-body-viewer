@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-67ciDzgnXm0U0eUy5qTlAPu4s5RC5XGly1bOKwGe94A='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-VkdOgXQl0fdH2C8MvJ0/Mnd++cVhdLaZjKEEvlOsAuA='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9faf9">
-<title>Study 10  ·  H8  |  Body and motion</title>
+<title>Study 10  ·  H8.1  |  Body and motion</title>
 <style>:root{color-scheme:light;--bg:#edf0f2;--ink:#142833;--muted:#526772;--border:#d9e1e5;--sheet:#fff;--accent:#bc1d1b;--active:#036c70;--tint:#dfefee;--bar:#eef1f2;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-synthesis:none}
 *{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
 h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,select{border:1px solid var(--border);border-radius:8px;font-weight:570;background:var(--sheet);min-height:39px;padding:7px 12px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;white-space:nowrap}button:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #3784ce;outline-offset:-2px}button:disabled{opacity:.45}button[aria-pressed=true]{border-color:var(--active);background:var(--tint);color:#005d64}button.primary{background:var(--ink);border-color:var(--ink);color:white}button.secondary{border:0;color:var(--active);justify-content:start;padding-left:0}button.icon svg,.pick svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}button:active{transform:scale(.98)}
@@ -29,7 +29,13 @@ aside{position:relative;min-width:0;overflow:auto;background:var(--sheet);border
 .block{margin:0 20px;padding:18px 0}.block+.block{border-top:1px solid var(--border)}.titleRow{padding-top:22px}h1{font-size:21px;line-height:1.13;letter-spacing:-.02em;font-weight:690}p{line-height:1.49;color:var(--muted);font-size:14px}#intro{margin-top:8px}#bodyPanel,#tirePanel,#motionPanel{margin-top:15px;display:grid;gap:12px}
 .row{gap:6px;flex-wrap:wrap;align-items:stretch}.row button{flex:auto;min-width:0;padding-inline:8px;font-size:13px}
 .seg{gap:2px;padding:3px;border-radius:10px;background:var(--bar)}.seg button{flex:1;min-width:0;border:0;padding:6px 3px;min-height:34px;background:transparent;font-size:13px;color:var(--muted)}.seg button[aria-pressed=true]{background:white;color:var(--ink);font-weight:680;box-shadow:0 1px 4px #13294221}
-.slider{display:grid;align-items:center;grid-template-columns:auto 1fr;font-size:14px;font-weight:570;gap:0 7px}.slider output{font-variant-numeric:tabular-nums;font-weight:660;font-size:13px;color:var(--active);text-align:right;white-space:nowrap}
+.slider{display:grid;align-items:center;grid-template-columns:auto 1fr;font-size:14px;font-weight:570;gap:0 7px}#lightRow{grid-template-columns:auto 1fr auto;column-gap:7px}
+#lightRow input{grid-column:2/4;grid-row:2}
+#lightRow label,#lightO{font-size:13px;line-height:1.2}
+#lightRow #sweep{grid-column:1;grid-row:1/3;min-height:44px;font-size:13px;white-space:nowrap;min-width:106px;padding:5px 9px}
+#lightRow #sweep[aria-pressed=true]{color:var(--active);background:var(--tint);border-color:var(--active)}
+@media(max-width:360px){#lightRow #sweep{min-width:95px;padding-inline:5px}}
+.slider output{font-variant-numeric:tabular-nums;font-weight:660;font-size:13px;color:var(--active);text-align:right;white-space:nowrap}
 input[type=range]{cursor:pointer;height:34px;display:block;min-width:0;width:100%;grid-column:1/-1;accent-color:var(--active);padding:0;margin:0}.slideNote{display:flex;grid-column:1/-1;gap:9px;font-size:12px;color:var(--muted);font-weight:470;line-height:1.25}.slideNote span:first-child{color:var(--active);font-weight:600}.slideNote span:last-child{margin-left:auto}
 #bodyQuick button{flex:1 1 auto}#rackPanel,#single,#slice{display:grid;gap:10px}
 #numbers h2{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#536974;margin-bottom:8px}
@@ -45,7 +51,13 @@ main.expanded .workspace{grid-template-columns:1fr;grid-template-rows:1fr}main.e
 @media(orientation:landscape) and (max-height:600px) and (min-width:641px){
  header{padding-block:calc(3px + env(safe-area-inset-top)) 3px;gap:4px}.brand svg{display:none}.brand strong{font-size:13px}.rev{font-size:11px}nav button{padding:4px 11px;min-height:36px;font-size:13px}.workspace{grid-template-columns:1fr calc(288px + env(safe-area-inset-right))}aside{padding-right:env(safe-area-inset-right)}.camtools{top:7px;left:max(7px,env(safe-area-inset-left));right:7px}#expand{bottom:7px;right:7px}#angleTag{bottom:7px;left:max(7px,env(safe-area-inset-left))}h1{font-size:18px}#intro{font-size:13px}.block{padding:11px 0;margin-inline:12px}#bodyPanel,#tirePanel,#motionPanel{margin-top:10px;gap:7px}.seg button{font-size:12px}.row button{padding-inline:5px}
 }
-@media(max-width:360px){.camera button{padding:5px 7px}.pick select{font-size:13px}.slideNote{font-size:11px}.brand strong{font-size:13px}.slider{font-size:13px}.slider output{font-size:12px}.markTools button{font-size:13px}}
+@media(max-width:360px){.camera button{padding:5px 7px}.pick select{font-size:13px}.slideNote{font-size:11px}.brand strong{font-size:13px}.slider{font-size:13px}#lightRow{grid-template-columns:auto 1fr auto;column-gap:7px}
+#lightRow input{grid-column:2/4;grid-row:2}
+#lightRow label,#lightO{font-size:13px;line-height:1.2}
+#lightRow #sweep{grid-column:1;grid-row:1/3;min-height:44px;font-size:13px;white-space:nowrap;min-width:106px;padding:5px 9px}
+#lightRow #sweep[aria-pressed=true]{color:var(--active);background:var(--tint);border-color:var(--active)}
+@media(max-width:360px){#lightRow #sweep{min-width:95px;padding-inline:5px}}
+.slider output{font-size:12px}.markTools button{font-size:13px}}
 @media(pointer:coarse){.check{min-height:42px}.slider input{height:38px}.row button{min-height:42px}.seg button{min-height:38px}}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 #sendPic svg{height:20px;width:20px;stroke-width:1.9;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -75,7 +87,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
  <noscript>JavaScript and WebGL 2 are required to explore this model.</noscript></section>
 <main hidden>
  <header>
-  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H8</span></div>
+  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H8.1</span></div>
   <nav id="tabs" aria-label="Study">
    <button data-mode="body">Body</button><button data-mode="cover">Covers</button><button data-mode="door">Doors</button><button data-mode="tire">Tires</button><button data-mode="wing">Wing</button>
   </nav>
@@ -94,7 +106,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
    <button id="expand" class="icon" title="Expand model" aria-label="Expand model"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsPath" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
    <div id="angleTag"></div>
    <div id="warnTag" hidden></div>
-   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H8</h2><p id="fail">Preparing the model.</p></div></div>
+   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H8.1</h2><p id="fail">Preparing the model.</p></div></div>
   </div>
   <aside id="controls">
    <section class="block titleRow">
@@ -102,8 +114,8 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
     <p id="intro"></p>
     <div id="bodyPanel">
      <div class="seg" id="compare" aria-label="Rear shoulder shape"><button data-shoulder="0">Original shoulder</button><button data-shoulder="1">Smoothed</button></div>
-     <div id="look" class="seg"><button data-look="0">Gloss</button><button data-look="1">Clay</button><button data-look="2">Zebra</button></div>
-     <div id="lightRow" class="slider"><label for="light">Light angle</label><output id="lightO" for="light"></output><input id="light" type="range" min="-90" max="90" value="0" step="1"></div>
+     <div id="look" class="seg"><button data-look="0">Gloss</button><button data-look="1">Clay</button><button data-look="2">Zebra</button><button data-look="3">Strips</button></div>
+     <div id="lightRow" class="slider"><button type="button" id="sweep" aria-pressed="false">Sweep light</button><label for="light">Light angle</label><output id="lightO" for="light"></output><input id="light" type="range" min="-90" max="90" value="0" step=".25"></div>
      <div id="bodyQuick" class="row"><button id="inspectSh">Rear shoulder</button><button id="inspectGr">Grille</button><button id="inspectLt">Tail light</button><button id="showCut" hidden>See section</button></div>
     </div>
     <div id="motionPanel" hidden>
@@ -153,7 +165,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
 <script>
 'use strict';
 
-const release={"dir":"024689f23ff5eb42","len":23951859,"step":737280,"parts":33,"rev":"H8"},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
+const release={"dir":"d872e29ec5426d7e","len":23957285,"step":737280,"parts":33,"rev":"H81"},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
 const tokenOK=/^[0-9a-zA-Z_-]{43}$/;
 function tokenIn(s){s=s.trim().split('#').pop().replace(/^key=/,'').split('&')[0];return tokenOK.test(s)?s:''}
 function unlockMsg(head,hint,canType=true){
@@ -245,7 +257,7 @@ function camera(){let {yaw:a,pitch:b}=st,t=[Math.cos(b)*Math.sin(a),Math.sin(b),
 function eye(n){let t=norm(n);st.yaw=Math.atan2(t[0],t[2]);st.pitch=Math.asin(t[1]);}
 let gl,pr,loc={},loaded=false,queued=false,paused=true,anim=0,shadow,shadowLoc;
 const vs="#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 p;\nlayout(location=1) in vec3 n;\nuniform vec3 lo,extent,center;\nuniform mat3 frame;\nuniform vec2 scale;\nuniform vec4 r0,r1,r2;\nout vec3 N;\nout vec3 worldN;\nout vec3 P;\nout vec3 sectionZ;\nvoid main(){\n vec4 x=vec4(lo+p*extent,1.);\n vec3 pos=vec3(dot(r0,x),dot(r1,x),dot(r2,x));\n sectionZ=pos;\n worldN=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));\n N=worldN*frame;P=(pos-center)*frame;\n gl_Position=vec4(P.xy*scale,-P.z/9000.,1.);\n}";
-const fs="#version 300 es\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nuniform int look;\nuniform vec2 lightVec;\nout vec4 frag;\nfloat bell(float t,float d){float a=t/d;return exp(-a*a);}\nvec3 spun(vec3 v){return vec3(v.xy*mat2(lightVec.x,lightVec.y,-lightVec.y,lightVec.x),v.z);}\nvoid main(){\n float cut=clipZ.z>1.5?sectionZ.z:clipZ.z>0.5?sectionZ.y:sectionZ.x;\n if(material==7){frag=vec4(paint,1.);return;}\n if((cut-clipZ.y)*clipZ.x>0.0||(clipZ.x!=0.0&&abs(cut-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float up=normalize(worldN).y;\n if(n.z<0.0){n=-n;up=-up;}\n vec3 R=spun(reflect(vec3(0,0,-1),n));\n vec3 L=spun(n);\n float fill=clamp(.50+.50*dot(L,normalize(vec3(-.41,.72,.585))),0.,1.);\n float sky=clamp(.5+.5*up,0.,1.);\n float edge=pow(clamp(1.-n.z,0.,1.),3.5);\n float light=.58*fill+.33*sky+.09*n.z;\n float s=R.y-.49-.09*R.x+.018*R.x*R.x;\n float l=R.x+.77+.11*R.y;\n float side=bell(l,.14)*smoothstep(-.8,.2,R.y);\n float band=bell(s,.091)*.68+bell(R.y+.75+R.x*.1,.043)*.26+bell(l,.064)*.22;\n float bowl=bell(s,.26)*.55+bell(R.y+.785,.19)*.15+side*.3;\n float h1=pow(clamp(dot(R,normalize(vec3(-.42,.685,.63))),0.,1.),11.);\n float h2=pow(clamp(dot(R,normalize(vec3(.63,.27,.645))),0.,1.),15.);\n float rim=pow(1.-n.z,2.);\n vec3 c=paint*(.36+.70*light)+vec3(.038,.042,.045)*fill;\n vec3 white=vec3(.96,.98,1.);\n if(material==1){\n  c=paint*(.29+.87*light)+white*(.013+.245*band+.31*bowl+.079*h2+.045*h1+.112*edge);\n  if(look==1)c=vec3(.73,.762,.79)*(.34+.72*light)+white*(.039*band+.12*bowl+.052*h2+.055*edge);\n  if(look==2){\n   float x=43.*(R.y+.14*R.x-.105*R.z);\n   float fw=fwidth(x);\n   float u=mix(.5,smoothstep(-.11-fw,.11+fw,sin(x)),1.-smoothstep(.75,2.8,fw));\n   c=mix(vec3(.064,.085,.11),vec3(.96,.972,.983),u)*(.81+.19*light);\n  }\n }else if(material==2){\n  c=paint*(.49+.55*light)+white*(.18*bowl+.068*band+.22*edge+.045*sky);\n }else if(material==3){\n  c=paint*(.37+.6*light)+white*(.16*band+.24*bowl+.078*edge+.12*h1+.063*h2);\n }else if(material==4){\n  c=paint*(.34+.87*light)+white*(.035+.11*band+.17*bowl+.055*h2+.1*edge);c.r+=.055;\n }else if(material==5){\n  c=paint*(.44+.55*light)+white*(.12*band+.44*bowl+.13*rim+.1*h1);\n }else if(material==6){\n  c=paint*(.55+.47*light)+white*(.028*bowl+.025*edge+.022*h1);\n }else{\n  c+=white*(.052*bowl+.069*edge+.026*h1+.032*h2);\n }\n frag=vec4(clamp(c,vec3(0.),vec3(1.)),1.);\n}";
+const fs="#version 300 es\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nuniform int look;\nuniform vec2 lightVec;\n\nuniform mat3 frame;\nfloat strip(float d,float fw){\n float s=2.7+.43*fw;\n float u=d/7.39;\n return .76*(1.-smoothstep(4.8-s,4.8+s,abs(d)))+.24*exp(-u*u);\n}\n\nout vec4 frag;\nfloat bell(float t,float d){float a=t/d;return exp(-a*a);}\nvec3 spun(vec3 v){return vec3(v.xy*mat2(lightVec.x,lightVec.y,-lightVec.y,lightVec.x),v.z);}\nvoid main(){\n float cut=clipZ.z>1.5?sectionZ.z:clipZ.z>0.5?sectionZ.y:sectionZ.x;\n if(material==7){frag=vec4(paint,1.);return;}\n if((cut-clipZ.y)*clipZ.x>0.0||(clipZ.x!=0.0&&abs(cut-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float up=normalize(worldN).y;\n if(n.z<0.0){n=-n;up=-up;}\n vec3 R=spun(reflect(vec3(0,0,-1),n));\n vec3 L=spun(n);\n float fill=clamp(.50+.50*dot(L,normalize(vec3(-.41,.72,.585))),0.,1.);\n float sky=clamp(.5+.5*up,0.,1.);\n float edge=pow(clamp(1.-n.z,0.,1.),3.5);\n float light=.58*fill+.33*sky+.09*n.z;\n float s=R.y-.49-.09*R.x+.018*R.x*R.x;\n float l=R.x+.77+.11*R.y;\n float side=bell(l,.14)*smoothstep(-.8,.2,R.y);\n float band=bell(s,.091)*.68+bell(R.y+.75+R.x*.1,.043)*.26+bell(l,.064)*.22;\n float bowl=bell(s,.26)*.55+bell(R.y+.785,.19)*.15+side*.3;\n float h1=pow(clamp(dot(R,normalize(vec3(-.42,.685,.63))),0.,1.),11.);\n float h2=pow(clamp(dot(R,normalize(vec3(.63,.27,.645))),0.,1.),15.);\n float rim=pow(1.-n.z,2.);\n vec3 c=paint*(.36+.70*light)+vec3(.038,.042,.045)*fill;\n vec3 white=vec3(.96,.98,1.);\n if(material==1){\n  c=paint*(.29+.87*light)+white*(.013+.245*band+.31*bowl+.079*h2+.045*h1+.112*edge);\n  if(look==1)c=vec3(.73,.762,.79)*(.34+.72*light)+white*(.039*band+.12*bowl+.052*h2+.055*edge);\n  if(look==2){\n   float x=43.*(R.y+.14*R.x-.105*R.z);\n   float fw=fwidth(x);\n   float u=mix(.5,smoothstep(-.11-fw,.11+fw,sin(x)),1.-smoothstep(.75,2.8,fw));\n   c=mix(vec3(.064,.085,.11),vec3(.96,.972,.983),u)*(.81+.19*light);\n  }\n\n  if(look==3){\n   vec3 ref=frame*reflect(vec3(0,0,-1),n);\n   float rz=(frame[2].z<0.) ? -ref.z : ref.z;\n   vec2 q=vec2(ref.y,rz);\n   float d=degrees(atan(dot(q,vec2(-lightVec.y,lightVec.x)),dot(q,lightVec)+1.e-7));\n   float vis=smoothstep(.015,.51,dot(q,q));\n   float softness=clamp(fwidth(d),.25,5.);\n   float three=.88*strip(d-17.,softness)+strip(d,softness)+.8*strip(d+17.,softness);\n   float bounce=.115+.048*pow(1.-n.z,3.);\n   vec3 tone=paint*(.42+.44*clamp(.55+.45*dot(n,normalize(vec3(-.4,.75,.64))),0.,1.));\n   vec3 env=vec3(.025,.03,.04)+vec3(bounce)*clamp(up*.78+.13,0.,1.);\n   c=tone+env+three*vis*(vec3(.49,.61,.67)+.25*edge);\n  }\n }else if(material==2){\n  c=paint*(.49+.55*light)+white*(.18*bowl+.068*band+.22*edge+.045*sky);\n }else if(material==3){\n  c=paint*(.37+.6*light)+white*(.16*band+.24*bowl+.078*edge+.12*h1+.063*h2);\n }else if(material==4){\n  c=paint*(.34+.87*light)+white*(.035+.11*band+.17*bowl+.055*h2+.1*edge);c.r+=.055;\n }else if(material==5){\n  c=paint*(.44+.55*light)+white*(.12*band+.44*bowl+.13*rim+.1*h1);\n }else if(material==6){\n  c=paint*(.55+.47*light)+white*(.028*bowl+.025*edge+.022*h1);\n }else{\n  c+=white*(.052*bowl+.069*edge+.026*h1+.032*h2);\n }\n frag=vec4(clamp(c,vec3(0.),vec3(1.)),1.);\n}";
 const shadowV=`#version 300 es
 precision highp float;
 uniform vec3 center;
@@ -401,7 +413,7 @@ async function boot(){
   program();let buf=rawBuffer;rawBuffer=null;
   if(buf.byteLength!==meta.bytes)throw Error('Incomplete geometry in this copy.');
   for(let p of meta.parts)upload(p,buf);
-  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('body');$('status').hidden=true;ask()
+  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('body');if(new URLSearchParams(location.search).get('inspect')==='shoulder'){st.look=3;st.light=22;focusView('shoulder')};$('status').hidden=true;ask()
  }catch(e){$('status').hidden=false;$('status').querySelector('h2').textContent='The model could not be drawn';$('fail').textContent=e.message;console.error(e)}
 }
 function rackPair(){
@@ -484,7 +496,7 @@ const exAll=Object.keys(cat).filter(k=>k!=='seats'&&k!=='wing');
 const partsAll=exAll.join(' '),tailSet='tail brake grille screen muffler rearHinges splitters rail headers wheel sills cab glass door',noseSet='hood lens duct vent liner bond frontHinges splitters rod radiator cockpit cab pad wheel sills door glass pivot';
 const presets={
  three:['Rear three-quarter',[-.91,.36,.88],[-1270,345,0],4780,1.80],
- shoulder:['Rear shoulder',[-.91,.25,.89],[-3110,438,867],911,1.26,tailSet],
+ shoulder:['Rear shoulder',[-1.,.19,.76],[-3077,450,886],799,1.24,tailSet],
  sideBody:['Side elevation',[0,0,1],[-1325,380,0],4860,2.33],
  rear:['Rear elevation',[-1,.001,0],[-2650,365,0],2530,1.54],
  top:['Overhead',[0,1,.00001],[-1320,360,0],5030,1.73],
@@ -547,7 +559,7 @@ function layers(v){
  for(const el of $$('[data-part]'))el.checked=st.vis[el.dataset.part];
 }
 function focusView(v,keep=false){
- st.v=v;$('view').value=v;
+ if(st.mode==='body'&&v!==st.v)stopSweep();st.v=v;$('view').value=v;
  let [heading,dir,center,w,ratio,parts,clip]=presets[v];
  dir=dir.slice();center=center.slice();clip=clip&&clip.slice();
  if(st.mode==='tire'&&st.axle!=='rack'&&st.sign===1){
@@ -614,8 +626,8 @@ function bodyReport(){
  write('lightO',degree(st.light));setRange($('light'),st.light);
  const views={shoulder:'inspectSh',grille:'inspectGr',light:'inspectLt'};
  for(let [k,id]of Object.entries(views))pressed($(id),v===k);
- let tag='H8   ·   '+['Gloss red','Clay','Zebra'][st.look];
- if(compare)tag=(st.current?'H8':'Before smoothing')+'   ·   '+['Gloss red','Clay','Zebra'][st.look];
+ let tag='H8.1   ·   '+['Gloss red','Clay','Zebra','Strips'][st.look];
+ if(compare)tag=(st.current?'H8.1':'Before smoothing')+'   ·   '+['Gloss red','Clay','Zebra','Strips'][st.look];
  if(v==='grille'){
   head('Stainless grille','Three flat pieces hold the mesh from the front.','Grille dimensions');
   say([['Outer frame','14 × 5⅝″'],['Corner radius','1⅞″'],['Frame and rings','⅛″ thick'],['Exhaust openings','Ø 4″'],['Tip projection','¾″']],
@@ -636,9 +648,9 @@ function bodyReport(){
   say([['Pin centers','1,012 mm apart'],['Height above splitter','12 mm'],['Pin diameter','¼″'],['Base footprint','33.6 × 32 mm']],
    'The pins leave the center of the inlet open. Select Front pin in Covers for the moving detail.',false,'The splitter is unchanged. Attachment holes and loads still need to be resolved.');
  }else{
-  head('Rear shoulder',v==='shoulder'?'Switch between the two surfaces at the same camera angle.':'Compare the previous shoulder with the new blend under the same light.','Section behind the wheel');
-  say([['Local radius before','109–276 mm'],['Local radius after','176–201 mm'],['Largest surface change','3.45 mm']],
-   st.look===2?'Move the light to see how the reflection bands cross the shoulder. Check the broad outer roll separately from the inner fastback crease.':'The outer shoulder rolls into the side more gradually. The wheel opening, tail lamps and fastback crease stay in place.',false,
+  head('Rear shoulder',v==='shoulder'?'Sweep the light or drag the slider. Switch shoulders to compare the same reflection.':'Compare the previous shoulder with the new blend under the same light.','Section behind the wheel');
+  say([['Local radius before','109–276 mm'],['Local radius after','179–194 mm'],['Largest sampled change','3.44 mm']],
+   st.look===3?'Follow the three highlights as they pass over the wheel and into the tail. The fastback crease is unchanged.':st.look===2?'Move the light to see how the reflection bands cross the shoulder. Check the broad outer roll separately from the inner fastback crease.':'The outer shoulder rolls into the side more gradually. The wheel opening, tail lamps and fastback crease stay in place.',false,
    'Radii are sampled across the marked part of the shoulder at X = −3,170 mm. The comparison changes only this blend on both sides.');
  }
  return tag
@@ -778,7 +790,37 @@ function update(){
  const tag=({body:bodyReport,cover:coverReport,door:doorReport,wing:wingReport,tire:tireReport})[mode]();
  write('angleTag',tag+(cov&&all&&st.d>0?'  ·  Doors '+degree(st.d):''));ask();
 }
-function stopPlay(){paused=true;cancelAnimationFrame(anim);write('play','Play');pressed($('play'),false)}
+
+let scanID=null;
+function stopSweep(){
+ if(scanID!==null)cancelAnimationFrame(scanID);
+ scanID=null;pressed($('sweep'),false);write('sweep','Sweep light');
+}
+function sweepLight(){
+ if(scanID!==null){stopSweep();return}
+ if(st.mode!=='body'||st.look===1)return;
+ const strips=st.look===3;
+ const mid=strips?22:0,amp=strips?36:53,angle0=Math.asin(clamp((st.light-mid)/amp,-1,1));
+ const startAt=performance.now(), begin=st.light;
+ let prev=-1e3;
+ pressed($('sweep'),true);write('sweep','Pause light');
+ const tick=t=>{
+  if(scanID===null)return;
+  if(document.hidden||st.mode!=='body'||st.look===1){stopSweep();return}
+  const progress=(t-startAt)/10400;
+  if(progress>=1){st.light=begin;write('lightO',degree(begin));setRange($('light'),begin);ask();stopSweep();return}
+  if(t-prev>27){
+   const q=mid+amp*Math.sin(2*Math.PI*progress+angle0);
+   const a=Math.min(1,Math.min(1-progress,progress)*15);
+   st.light=Math.round((begin+(q-begin)*a)*4)*.25;
+   setRange($('light'),st.light);write('lightO',degree(st.light));ask();prev=t
+  }
+  scanID=requestAnimationFrame(tick)
+ };
+ scanID=requestAnimationFrame(tick)
+}
+
+function stopPlay(){stopSweep();paused=true;cancelAnimationFrame(anim);write('play','Play');pressed($('play'),false)}
 function switchMode(mode){
  stopPlay();
  Object.assign(st,{mode,current:true,look:0,light:0,f:0,d:0,r:-6,w:60,doors:'both',spot:null,sign:-1,axle:'front',h:48,a:0,neutral:true});
@@ -822,6 +864,7 @@ function selectAxle(a){
  menu()
 }
 function connect(){
+ $('sweep').onclick=sweepLight;
  for(const [key,title]of Object.entries(cat)){
   const l=document.createElement('label'),k=document.createElement('input');
   k.type='checkbox';k.dataset.part=key;l.className='check';
@@ -829,7 +872,7 @@ function connect(){
   k.onchange=()=>{st.vis[key]=k.checked;update()}
  }
  for(const el of $$('[data-mode]'))el.onclick=()=>switchMode(el.dataset.mode);
- for(const el of $$('[data-look]'))el.onclick=()=>{st.look=+el.dataset.look;update()};
+ for(const el of $$('[data-look]'))el.onclick=()=>{stopSweep();st.look=+el.dataset.look;update()};
  for(const el of $$('[data-shoulder]'))el.onclick=()=>{st.current=!!(+el.dataset.shoulder);update()};
  $('showCut').onclick=()=>{
   if(st.v==='cabEnd'){switchMode('cover');focusView('seatCut')}else focusView(st.v==='light'?'lampCut':'light')
@@ -927,7 +970,7 @@ function sketch(){
  c.fillStyle='#172c37';c.fillRect(0,h,w,bar);
  const label=presets[st.v][0];
  const small=v=>Math.round(v*10)/10;
- captureTitle='Study 10 H8 · '+label+' · '+$('angleTag').textContent.replace(/^H8\s+·\s+/,'');
+ captureTitle='Study 10 H8.1 · '+label+' · '+$('angleTag').textContent.replace(/^H8\.1\s+·\s+/,'');
  let details=['View '+small(st.yaw/rad)+'° / '+small(st.pitch/rad)+'°','Center '+st.center.map(Math.round).join(', '),'Width '+Math.round(st.sz)+' mm'];
  if(st.mode==='body')details.push('Light '+st.light+'°');
  if(st.clip)details.push('Cut '+'XYZ'[st.ax]+' '+small(st.plane));
@@ -945,7 +988,7 @@ function storePicture(blob,file){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=file;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 async function saveSketch(share=false){
- const name='Study 10 H8 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
+ const name='Study 10 H8.1 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
  $('saveMark').disabled=$('sendPic').disabled=true;
  try{
   const blob=await new Promise(ok=>notes.toBlob(ok,'image/png'));if(!blob)throw Error('No capture');
