@@ -1,27 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Study 10 · H7 — Cover motion</title>
-<style>
-:root{color-scheme:light;--sheet:#fff;--paper:#f6f8f9;--ink:#182f3a;--muted:#4d6570;--border:#d5dfe3;--active:#0c6d72;--hint:#e3f2f0;--error:#a82a17;--tint:#fff0e8;--accent:#cc221b;--shadow:#142e3b12;--light:#fafcfc;--shade:#d6e0e5}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sheet:#18242c;--paper:#111c22;--ink:#e7f0f2;--muted:#adbec6;--border:#354a55;--active:#7bddd6;--hint:#243c3e;--error:#ffb69e;--tint:#3f2722;--accent:#ff7269;--shadow:#0002;--light:#435563;--shade:#25333c}}
-*{box-sizing:border-box}body,html{height:100%;margin:0}body{font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:-.3px;font-weight:600}header{display:flex;gap:15px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 22px;background:var(--sheet);border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:18px}.mark{font-weight:700;letter-spacing:1.4px;font-size:12px;border-left:5px solid var(--accent);padding:3px 0 3px 10px}button,select,input{font:inherit;color:inherit;accent-color:var(--active)}button,select{min-height:34px;padding:6px 13px;border:1px solid var(--border);border-radius:7px;background:var(--sheet);cursor:pointer}button{font-weight:500}button[aria-pressed=true]{color:var(--active);background:var(--hint);border-color:var(--active);font-weight:600}button:hover,select:hover{border-color:var(--active)}button:disabled{opacity:.52}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--active);outline-offset:2px}nav,.buttons,.cluster,.navset{display:flex;gap:6px;flex-wrap:wrap}.cluster{align-items:center}.layout{display:grid;grid-template-columns:minmax(0,1fr) 344px;min-height:0}#stage{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 52% 40%,var(--light) 0%,var(--shade) 120%)}#cad{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab;outline-offset:-4px}#cad:active{cursor:grabbing}
-#dock{position:absolute;left:15px;right:15px;top:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;align-items:flex-start;flex-wrap:wrap}#dock>*{pointer-events:auto}#dock button,#dock select{box-shadow:0 2px 7px var(--shadow);font-size:13px}#view{max-width:100%;font-weight:600}#status{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;gap:15px;text-align:center;background:var(--paper);padding:20px;z-index:5}#status [role=alert]{max-width:520px}#footnote{position:absolute;bottom:11px;left:15px;right:15px;display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;align-items:flex-end;pointer-events:none;color:var(--muted);font-size:12px}#footnote span{border-radius:6px;padding:5px 8px;background:var(--sheet)}aside{background:var(--sheet);border-left:1px solid var(--border);overflow:auto}section{padding:16px 18px}section+section{border-top:1px solid var(--border)}h2{font-size:16px;letter-spacing:-.2px;margin-bottom:6px}label{display:flex;align-items:center;gap:8px;cursor:pointer;line-height:1.4}input[type=checkbox]{margin:0;width:16px;height:16px;flex:none}input[type=range]{width:100%;margin:5px 0 8px;height:19px;cursor:pointer}output{font-weight:650;color:var(--active);white-space:nowrap}.row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.slider{font-weight:600;margin:10px 0 0}.small{font-size:13px;line-height:1.47;color:var(--muted)}.buttons button{flex:1;font-size:13px;padding:5px 9px;min-width:56px}.navset{margin:10px 0 5px}.navset button{font-size:13px}.check{display:grid;gap:9px}.toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.toggles label{font-size:13px}.readout{margin-top:10px;border-radius:7px;padding:10px 12px;color:var(--ink);background:var(--hint);font-size:13px;line-height:1.45}.readout.warn{color:var(--error);background:var(--tint)}.data{margin-top:10px;display:grid;gap:6px}.data .row{font-size:13px}.data b{font-weight:600}.bad{color:var(--error)}.cluster button{padding:5px 10px}.note{margin-top:9px}details{margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--active)}abbr{text-decoration:none}a{color:var(--active)}#play{background:var(--ink);color:var(--sheet);border-color:transparent}#focusText{margin-bottom:9px}#cutline{margin-top:9px}#cutline input{margin-bottom:0}#apply{margin-bottom:10px}.links{display:flex;gap:12px;flex-wrap:wrap}button,select{touch-action:manipulation}canvas{display:block}#angleTag{font-weight:600}#help{margin-bottom:9px}.hidden,[hidden]{display:none!important}
-@media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr) 304px}h1{font-size:16px}header{padding:10px 14px;gap:8px}nav button{padding:6px 9px;font-size:13px}section{padding:12px}.brand{gap:12px}#footnote span:nth-child(2){display:none}}
-@media(max-width:730px){main{height:auto;display:block}.layout{display:block}#stage{height:55vh;min-height:315px;max-height:620px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border)}aside{overflow:visible;border-left:0}header{flex-direction:column;align-items:stretch}h1{font-size:15px}.mark{font-size:11px;min-width:75px}nav button{flex:1;font-size:13px;white-space:nowrap;padding:5px 5px}#dock{left:8px;right:8px;top:8px}#dock select{max-width:60%;padding:6px 4px}#dock button{padding:5px 7px}#footnote{bottom:6px;left:7px;right:7px}.toggles{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}section{padding:15px 16px}#view{width:54%}#footnote span{font-size:11px}}
-@media(pointer:coarse){button,select,.toggles label,.check label{min-height:42px}input[type=range]{height:28px}.toggles,.check{gap:4px}}
-#witness{border:3px solid #ffcb31;box-shadow:0 0 0 2px #162432,inset 0 0 0 1.6px #152938;border-radius:50%;position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none}#witness:before{position:absolute;content:"";width:5px;height:5px;border-radius:50%;background:#ffcf38;box-shadow:0 0 0 1.5px #18242d;left:50%;top:50%;transform:translate(-50%,-50%)}
-</style>
-<style>@media(max-width:730px){.brand .mark{white-space:nowrap;min-width:0;padding-left:7px}.brand{gap:10px}.brand h1{font-size:14px}nav{gap:4px}nav button{padding:3px!important;font-size:13px!important;min-width:42px}}</style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-67ciDzgnXm0U0eUy5qTlAPu4s5RC5XGly1bOKwGe94A='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9faf9">
+<title>Study 10  ·  H8  |  Body and motion</title>
+<style>:root{color-scheme:light;--bg:#edf0f2;--ink:#142833;--muted:#526772;--border:#d9e1e5;--sheet:#fff;--accent:#bc1d1b;--active:#036c70;--tint:#dfefee;--bar:#eef1f2;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
+h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,select{border:1px solid var(--border);border-radius:8px;font-weight:570;background:var(--sheet);min-height:39px;padding:7px 12px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;white-space:nowrap}button:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #3784ce;outline-offset:-2px}button:disabled{opacity:.45}button[aria-pressed=true]{border-color:var(--active);background:var(--tint);color:#005d64}button.primary{background:var(--ink);border-color:var(--ink);color:white}button.secondary{border:0;color:var(--active);justify-content:start;padding-left:0}button.icon svg,.pick svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}button:active{transform:scale(.98)}
+@media(hover:hover){button:enabled:not([aria-pressed=true]):not(.primary):hover,select:hover{background:#f0f5f6;border-color:#a3b3bb}button.primary:hover{background:#254453}summary:hover{color:var(--active)}}
+main{display:flex;flex-direction:column;width:100%;height:100%;height:100dvh;overflow:hidden}
+header{display:flex;gap:32px;padding:10px max(env(safe-area-inset-right),20px) 10px max(env(safe-area-inset-left),20px);padding-top:calc(env(safe-area-inset-top) + 10px);align-items:center;justify-content:space-between;background:var(--sheet);border-bottom:1px solid var(--border);position:relative;z-index:3}
+.brand,.markTools,.ink,.row,.seg{display:flex;align-items:center}.brand{gap:10px;white-space:nowrap}.brand svg{color:var(--accent);width:70px}.brand strong{font-size:15px;letter-spacing:.11em;font-weight:730}.rev{font-size:12px;letter-spacing:.06em;font-weight:750;padding:3px 8px;border-radius:5px;background:#f9e5e4;color:#a31b19}
+nav{display:flex;gap:4px;align-items:stretch}nav button{min-width:64px;border:1px solid transparent;color:var(--muted);font-weight:610;padding:8px clamp(10px,1.7vw,26px)}nav button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,28.5vw,385px);min-height:0;flex:1}
+.stage{overflow:hidden;isolation:isolate;position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 44% 34%,#fafbfc 0,#edf1f3 57%,#dce3e7 100%);user-select:none;-webkit-user-select:none}
+#cad{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}#cad:active{cursor:grabbing}
+.camtools{position:absolute;top:16px;left:max(env(safe-area-inset-left),16px);right:16px;display:flex;justify-content:space-between;pointer-events:none;gap:10px;align-items:center}
+.pick,.camera,#expand{pointer-events:auto;display:flex;border:1px solid #d4dce0;background:#fffffff5;box-shadow:0 2px 7px #24343c0b;border-radius:9px}.pick{position:relative;flex:0 1 227px;min-width:0}.pick svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none}.pick select{appearance:none;padding-right:34px;text-overflow:ellipsis;outline-offset:2px;min-width:0;flex:1;width:100%;font-size:14px}select{cursor:pointer}
+.pick select,.camera button{border:0;background:transparent;min-height:39px}.camera button{padding:5px 12px;border-radius:7px}.camera button+button{position:relative}.camera button+button:before{position:absolute;top:11px;bottom:11px;left:0;content:"";width:1px;background:var(--border)}
+#expand{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));width:42px;height:42px;padding:0}
+#angleTag,#warnTag{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));border-radius:7px;background:#fffffff0;padding:7px 10px;max-width:calc(100% - 90px);font-size:13px;font-weight:560;font-variant-numeric:tabular-nums;pointer-events:none;box-shadow:0 1px 4px #00000008}
+#warnTag{top:67px;bottom:auto;color:#8f3512;background:#fff0d9;border:1px solid #e9cab0;font-weight:670}#angleTag:empty{display:none}
+#witness{position:absolute;width:23px;height:23px;border-radius:50%;border:3px solid #ffcc0d;box-shadow:0 0 0 1.5px #412709,0 0 5px #150f0599;transform:translate(-50%,-50%);pointer-events:none}
+#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--bg);z-index:3;padding:20px;color:var(--muted)}#status h2{font-size:20px;color:var(--ink);margin:7px 0}.spinner{display:inline-block;width:26px;height:26px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:roll .8s linear infinite}@keyframes roll{100%{transform:rotate(360deg)}}
+aside{position:relative;min-width:0;overflow:auto;background:var(--sheet);border-left:1px solid var(--border);padding-bottom:max(12px,env(safe-area-inset-bottom));overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.block{margin:0 20px;padding:18px 0}.block+.block{border-top:1px solid var(--border)}.titleRow{padding-top:22px}h1{font-size:21px;line-height:1.13;letter-spacing:-.02em;font-weight:690}p{line-height:1.49;color:var(--muted);font-size:14px}#intro{margin-top:8px}#bodyPanel,#tirePanel,#motionPanel{margin-top:15px;display:grid;gap:12px}
+.row{gap:6px;flex-wrap:wrap;align-items:stretch}.row button{flex:auto;min-width:0;padding-inline:8px;font-size:13px}
+.seg{gap:2px;padding:3px;border-radius:10px;background:var(--bar)}.seg button{flex:1;min-width:0;border:0;padding:6px 3px;min-height:34px;background:transparent;font-size:13px;color:var(--muted)}.seg button[aria-pressed=true]{background:white;color:var(--ink);font-weight:680;box-shadow:0 1px 4px #13294221}
+.slider{display:grid;align-items:center;grid-template-columns:auto 1fr;font-size:14px;font-weight:570;gap:0 7px}.slider output{font-variant-numeric:tabular-nums;font-weight:660;font-size:13px;color:var(--active);text-align:right;white-space:nowrap}
+input[type=range]{cursor:pointer;height:34px;display:block;min-width:0;width:100%;grid-column:1/-1;accent-color:var(--active);padding:0;margin:0}.slideNote{display:flex;grid-column:1/-1;gap:9px;font-size:12px;color:var(--muted);font-weight:470;line-height:1.25}.slideNote span:first-child{color:var(--active);font-weight:600}.slideNote span:last-child{margin-left:auto}
+#bodyQuick button{flex:1 1 auto}#rackPanel,#single,#slice{display:grid;gap:10px}
+#numbers h2{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#536974;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 0;font-size:14px;color:#314854}.line+.line{border-top:1px solid #f0f3f5}.line b{font-variant-numeric:tabular-nums;font-weight:630;white-space:nowrap;text-align:right;color:var(--ink)}.line.alert b{color:#a83b0f}#message{margin-top:11px;padding:10px 12px;color:#174a4c;background:#eaf4f3;border-radius:8px;font-size:13px}#message.alert{color:#903313;background:#fff1df}#message:empty,#note:empty{display:none}p.fine{font-size:12.5px;margin-top:9px;line-height:1.5}
+.detailBlock{padding:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}.grid button{font-size:13px;padding-inline:4px}#pickers{gap:6px}summary{display:flex;align-items:center;min-height:46px;font-size:14px;font-weight:600;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:20px;font-weight:450;color:var(--muted)}details[open]>summary:after{content:"−"}details+details{border-top:1px solid var(--border)}details[open]{padding-bottom:12px}details p{font-size:13px;margin-bottom:9px}.check{font-size:13px;display:flex;gap:8px;align-items:center;min-height:35px;cursor:pointer;line-height:1.18}.check input{margin:0;width:17px;height:17px;flex-shrink:0;accent-color:var(--active)}
+main.expanded .workspace{grid-template-columns:1fr;grid-template-rows:1fr}main.expanded aside{display:none}
+#markSheet{position:fixed;inset:0;display:flex;flex-direction:column;background:#121d25;z-index:7;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.markTools{justify-content:space-between;gap:6px;padding:9px 14px;background:var(--sheet)}.markTools button{padding:6px 10px}.ink{gap:4px}.ink button{min-height:38px;width:38px;border:1px solid var(--border);border-radius:50%;padding:3px}.ink button:before{content:"";background:var(--color);border-radius:50%;width:100%;height:100%;border:1px solid #00000010}.ink button[aria-pressed=true]{box-shadow:0 0 0 2px var(--muted);border-color:white}.capture{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}#notes{display:block;touch-action:none;max-width:100%;max-height:100%;cursor:crosshair}#markNote{color:#eef4f7;text-align:center;padding:8px;font-size:13px}
+@media(max-width:1000px){.brand svg{width:46px}header{gap:12px;padding-inline:max(env(safe-area-inset-left),14px) max(env(safe-area-inset-right),14px)}nav button{padding-inline:13px;min-width:0}#annotate span{display:none}#annotate{padding:7px 10px}.camtools{top:10px;left:10px;right:10px;gap:5px}.pick{flex-basis:197px}.camera button{padding-inline:10px}.block{margin:0 15px}}
+@media(max-width:880px) and (orientation:portrait),(max-width:640px){
+ header{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:calc(env(safe-area-inset-top) + 3px) 9px 6px}.brand{gap:9px;margin-left:4px}.brand svg{width:54px;height:24px}.brand strong{font-size:14px}.rev{font-size:11px;padding:2px 7px}nav{grid-column:1/-1;grid-row:2;gap:3px}nav button{font-size:14px;padding:5px 2px;flex:1;min-height:39px}#annotate{min-height:36px;border:0;padding:4px 6px;gap:6px;font-size:13px}#annotate span{display:inline}
+ .workspace{grid-template-rows:minmax(205px,53%) minmax(0,1fr);grid-template-columns:1fr}.stage{min-height:0}.pick{flex-basis:216px}.block{margin-inline:16px;padding:13px 0}.detailBlock{padding-top:0}h1{font-size:18px}#intro{font-size:13.5px;margin-top:5px}#bodyPanel,#tirePanel,#motionPanel{margin-top:10px;gap:8px}.pick select{padding-left:10px;padding-right:27px;font-size:14px}.pick svg{right:6px}.camera button{padding-inline:9px;font-size:13px}.camtools{gap:8px}#angleTag,#warnTag{font-size:12px;left:10px;bottom:10px;max-width:calc(100% - 70px);padding:6px 8px}#warnTag{top:59px;bottom:auto}#expand{bottom:9px;right:10px;width:39px;height:39px}aside{border-left:0;border-top:1px solid #cbd5db}.grid{gap:4px 9px}.check{font-size:14px}.ink button{width:33px;min-height:33px}.markTools{padding:7px}.markTools button{padding-inline:8px}.markTools .ink button{padding:3px}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:641px){
+ header{padding-block:calc(3px + env(safe-area-inset-top)) 3px;gap:4px}.brand svg{display:none}.brand strong{font-size:13px}.rev{font-size:11px}nav button{padding:4px 11px;min-height:36px;font-size:13px}.workspace{grid-template-columns:1fr calc(288px + env(safe-area-inset-right))}aside{padding-right:env(safe-area-inset-right)}.camtools{top:7px;left:max(7px,env(safe-area-inset-left));right:7px}#expand{bottom:7px;right:7px}#angleTag{bottom:7px;left:max(7px,env(safe-area-inset-left))}h1{font-size:18px}#intro{font-size:13px}.block{padding:11px 0;margin-inline:12px}#bodyPanel,#tirePanel,#motionPanel{margin-top:10px;gap:7px}.seg button{font-size:12px}.row button{padding-inline:5px}
+}
+@media(max-width:360px){.camera button{padding:5px 7px}.pick select{font-size:13px}.slideNote{font-size:11px}.brand strong{font-size:13px}.slider{font-size:13px}.slider output{font-size:12px}.markTools button{font-size:13px}}
+@media(pointer:coarse){.check{min-height:42px}.slider input{height:38px}.row button{min-height:42px}.seg button{min-height:38px}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+#sendPic svg{height:20px;width:20px;stroke-width:1.9;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ink button{aspect-ratio:1;display:grid;place-items:center}
+.ink button:before{width:22px;height:22px;box-shadow:inset 0 0 0 1px #13283a24}
+#sendPic{padding:6px 8px}
+#events button{color:var(--active);border-color:#c8dede}
+@media(max-width:390px){.markTools{gap:2px}.markTools button{font-size:13px;padding-inline:7px}.ink{gap:2px}.ink button{min-width:30px;width:30px;min-height:30px}.ink button:before{width:19px;height:19px}#sendPic{padding:6px}}
+@media(max-width:346px){.markTools{padding-inline:4px}.markTools button{padding-inline:6px}.ink button{min-width:27px;width:27px;min-height:27px}.ink button:before{width:17px;height:17px}}</style>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study 10"><link rel="icon" href="data:,">
 <style>
  #keyPanel{width:min(426px,calc(100% - 38px));margin:clamp(36px,16svh,160px) auto 0;padding:22px 4px;border:0}#keyPanel .lead8{display:flex;align-items:center;gap:16px;font-weight:750;letter-spacing:.12em;margin:0 0 24px}
  #keyPanel svg{color:var(--accent)}#keyPanel h1{font-size:clamp(22px,5.5vw,29px);margin:0 0 8px}#keyPanel p{font-size:16px;color:var(--muted);max-width:38ch;line-height:1.5}
  #keyPanel form{margin-top:26px;display:flex;flex-direction:column;gap:10px}#keyPanel label{font-weight:600;font-size:14px}#keyPanel input{background:var(--sheet);color:var(--ink);font-size:16px;padding:12px;border-radius:8px;border:1px solid var(--border)}#keyPanel button{margin-top:3px;min-height:46px;background:var(--ink);color:var(--sheet);font-size:16px;border:0;border-radius:8px}#keyPanel progress{margin-top:14px;accent-color:var(--active);width:100%;height:10px}
- @media (max-width:730px){#dock button,#dock select,nav button{min-height:42px}nav{padding-bottom:1px;display:flex;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;max-width:100%;scrollbar-width:thin}body{-webkit-text-size-adjust:100%}#stage{height:50svh;min-height:246px}header{padding-top:max(env(safe-area-inset-top),9px);gap:7px}#dock select{max-width:calc(100% - 155px);font-size:16px}aside{padding-bottom:env(safe-area-inset-bottom)}.readout,.small,.row{line-height:1.4}input[type=range]{height:34px}}
- @media(max-height:510px) and (orientation:landscape){main{display:grid;height:100svh;grid-template-rows:51px minmax(0,1fr)}header{padding:4px 12px;display:block}.layout{display:grid;grid-template-columns:minmax(0,1fr) min(300px,38vw)}.brand{display:none}aside{overflow:auto}#stage{height:auto;min-height:0;max-height:none;position:relative}nav{display:flex;flex-wrap:nowrap;overflow-x:auto}nav button{flex:auto;min-height:41px}#dock{left:9px;right:9px;top:8px}#dock button{padding:7px}#dock select{max-width:calc(100% - 155px)}}
-</style></head><body>
+body:has(#keyPanel:not([hidden])){overflow:auto}
+ @media (max-height:460px){#keyPanel{margin-top:12px;padding:9px 0}#keyPanel .lead8{margin-bottom:6px}#keyPanel form{margin-top:12px}}
+ </style></head>
+<body>
 <section id="keyPanel" aria-live="polite">
  <div class="lead8"><svg aria-hidden="true" viewBox="0 0 124 32" width="124" height="32"><path d="M2 21Q8 13 21 12L40 10C53 8 58 3 68 3S88 7 95 12Q113 13 121 22H106A10 10 0 0 0 86 22H38A10 10 0 0 0 18 22H2Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><g fill="currentColor"><circle cx="28" cy="22" r="6.5"/><circle cx="96" cy="22" r="6.5"/></g></svg> STUDY 10</div>
  <h1 id="secureTitle">Opening the viewer</h1><p id="secureHint">Checking your link…</p>
@@ -31,67 +74,86 @@
  <button type="submit">Open model</button></form>
  <noscript>JavaScript and WebGL 2 are required to explore this model.</noscript></section>
 <main hidden>
-<header>
-<div class="brand"><span class="mark">STUDY 10 &nbsp; / &nbsp; H7</span><h1>Body and wheel clearance</h1></div>
-<nav aria-label="Study"><button data-mode="cover" aria-pressed="true">Covers</button><button data-mode="tire" aria-pressed="false">Tire</button><button data-mode="rack" aria-pressed="false">Rack</button><button data-mode="door" aria-pressed="false">Doors</button><button data-mode="wing" aria-pressed="false">Wing</button></nav>
-</header>
-<div class="layout">
-<div id="stage">
-<canvas id="cad" tabindex="0" aria-label="Orbit view of Study 10. Arrow keys rotate. Plus and minus zoom. F fits the model."></canvas><span id="witness" aria-hidden="true" hidden></span>
-<div id="dock"><select id="view" aria-label="Inspection view"></select><div class="cluster"><button id="side">Side</button><button id="fit">Fit</button><button id="reset">Reset</button></div></div>
-<div id="footnote"><span id="angleTag"></span><span>Drag to orbit · Pinch to zoom · Two fingers to pan</span></div>
-<div id="status"><h2>Loading the H7 geometry…</h2><span id="fail" role="alert">Preparing the model.</span></div>
-</div>
-<aside aria-label="Motion controls">
-<section>
-<h2 id="title">Both covers</h2>
-<p id="focusText" class="small"></p>
-<div id="cCtrl">
-<div id="bonSec"><div class="row slider"><label for="bon">Bonnet</label><output id="bo" for="bon">60°</output></div><input id="bon" type="range" min="0" max="60" step=".25" value="60"></div>
-<div id="tailSec"><div class="row slider"><label for="rear">Engine cover</label><output id="ro" for="rear">60°</output></div><input id="rear" type="range" min="0" max="60" step=".25" value="60"></div>
-</div>
-<div id="tCtrl" hidden>
-<div class="buttons"><button data-sign="-1" aria-pressed="true">Driver · −Z</button><button data-sign="1" aria-pressed="false">Passenger · +Z</button></div>
-<div class="row slider"><label for="bump">Wheel bump</label><output id="boT" for="bump"></output></div><input id="bump" type="range" min="0" max="48" step="1" value="48">
-<div class="row slider"><label for="yaw">Wheel angle</label><output id="yo" for="yaw"></output></div><input id="yaw" type="range" min="-35" max="35" step=".5" value="0">
-<div class="buttons"><button data-t="0">Ride height</button><button data-t="1">Rack center</button><button data-t="2">Full bump</button></div>
-</div>
-<div id="rackCtrl" hidden>
-<div class="row slider"><label for="driverB">Driver bump</label><output id="dbO" for="driverB"></output></div><input id="driverB" type="range" min="0" max="48" step="1" value="48">
-<div class="row slider"><label for="passB">Passenger bump</label><output id="pbO" for="passB"></output></div><input id="passB" type="range" min="0" max="48" step="1" value="48">
-<div class="row slider"><label for="rackPos">Rack travel</label><output id="rackO" for="rackPos"></output></div><input id="rackPos" type="range" min="-60" max="60" step=".1" value="0">
-<div class="buttons"><button data-rack="0">Ride</button><button data-rack="1">Center rack</button><button data-rack="2">3 in both</button></div>
-<p class="small note" id="rLimits">Jump to a limit for this pair of bump heights</p>
-</div>
-<div id="dCtrl" hidden>
-<div class="row slider"><label for="door">Door angle</label><output id="do" for="door"></output></div><input id="door" type="range" min="0" max="65" step=".25" value="0">
-</div>
-<div id="wCtrl" hidden>
-<div class="row slider"><label for="wing">Uprights tilted aft</label><output id="wo" for="wing"></output></div><input id="wing" type="range" min="0" max="75" step="15" value="0">
-</div>
-<div class="buttons" id="quick"><button id="play">Play</button><button id="shut">Closed</button><button id="half">30°</button><button id="end">60°</button></div>
-<div id="pickers" class="navset"></div>
-<div class="check" id="compare"><label id="trialL"><input type="checkbox" id="trial">Try all clearance changes</label><label id="optL"><input type="checkbox" id="alt">Use alternate door pivots</label><label id="exL"><input type="checkbox" id="ex">Shift mufflers forward ½ in</label></div>
-</section>
-<section><h2 id="label">Clearance at this position</h2>
-<div class="data" id="data"></div><div id="feedback" class="readout" role="status"></div>
-<div id="lim" class="small note"></div></section>
-<section><h2>Visible parts</h2>
-<div class="toggles" id="layers"></div>
-<div id="cutline"><label><input id="clip" type="checkbox">Cut away near side</label>
-<div id="clipmore" hidden><div class="row slider"><label for="plane" id="plabel">Section at Z</label><output id="po"></output></div><input id="plane" type="range" min="-990" max="990" step="1" value="0"></div></div>
-</section>
-<section><p class="small" id="help">The view uses a lighter mesh. Dimensions come from separate geometry checks. Contacts do not stop playback.</p>
-
-<details><summary>Scope and controls</summary><p class="small note">Use two fingers to pan or pinch to zoom. With the model focused, arrow keys rotate, + and − zoom, and F fits the visible parts. Reset restores the selected view.</p>
-<p class="small note">The splitter and diffuser stay fixed. The upright envelopes and hinge layouts are separate study geometry. Visualizing an open position does not establish a clear path. These checks exclude laminate flex, growth of a rotating tire, mounting hardware beyond the displayed gauges and fabrication tolerances.</p></details></section>
-</aside></div>
+ <header>
+  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H8</span></div>
+  <nav id="tabs" aria-label="Study">
+   <button data-mode="body">Body</button><button data-mode="cover">Covers</button><button data-mode="door">Doors</button><button data-mode="tire">Tires</button><button data-mode="wing">Wing</button>
+  </nav>
+  <button id="annotate" class="icon" title="Mark up this view" aria-label="Mark up this view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5m-15 10 1-5L17.6 2.6a1.5 1.5 0 0 1 2 0l1.8 1.8a1.5 1.5 0 0 1 0 2L9 19l-5 1zm8 0h9"/></svg><span>Mark up</span></button>
+ </header>
+ <div class="workspace">
+  <div class="stage" id="stage">
+   <canvas id="cad" tabindex="0" aria-label="Interactive race car. Drag to orbit. Pinch or scroll to zoom. Two fingers or Shift and drag to pan. Arrow keys rotate."></canvas>
+   <div class="camtools">
+    <div class="pick"><select id="view" aria-label="Camera and detail"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+    <div class="camera">
+     <button id="side" title="Side view">Side</button><button id="fit" title="Fit all visible parts">Fit</button><button id="reset" title="Restore this view">Reset</button>
+    </div>
+   </div>
+   <div id="witness" hidden></div>
+   <button id="expand" class="icon" title="Expand model" aria-label="Expand model"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsPath" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+   <div id="angleTag"></div>
+   <div id="warnTag" hidden></div>
+   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H8</h2><p id="fail">Preparing the model.</p></div></div>
+  </div>
+  <aside id="controls">
+   <section class="block titleRow">
+    <h1 id="subject">Body and motion</h1>
+    <p id="intro"></p>
+    <div id="bodyPanel">
+     <div class="seg" id="compare" aria-label="Rear shoulder shape"><button data-shoulder="0">Original shoulder</button><button data-shoulder="1">Smoothed</button></div>
+     <div id="look" class="seg"><button data-look="0">Gloss</button><button data-look="1">Clay</button><button data-look="2">Zebra</button></div>
+     <div id="lightRow" class="slider"><label for="light">Light angle</label><output id="lightO" for="light"></output><input id="light" type="range" min="-90" max="90" value="0" step="1"></div>
+     <div id="bodyQuick" class="row"><button id="inspectSh">Rear shoulder</button><button id="inspectGr">Grille</button><button id="inspectLt">Tail light</button><button id="showCut" hidden>See section</button></div>
+    </div>
+    <div id="motionPanel" hidden>
+     <div id="wingRow" class="slider"><label for="wing">Fold wing</label><output id="wingO" for="wing"></output><input id="wing" type="range" min="0" max="75" step="1" value="60"></div>
+     <div id="bonRow" class="slider"><label for="bon">Bonnet</label><output id="bonO" for="bon"></output><input id="bon" type="range" min="0" max="60" step=".25" value="0"></div>
+     <div id="rearRow" class="slider"><label for="rear">Engine cover</label><output id="rearO" for="rear"></output><input id="rear" type="range" min="-6" max="60" step=".25" value="-6"><div class="slideNote"><span>Pull ⅜″</span><span>then tilt</span><span>60°</span></div></div>
+     <div id="doorRow" class="slider"><label for="door">Door swing</label><output id="doorO" for="door"></output><input id="door" type="range" min="0" max="65" step=".25" value="0"></div>
+     <div class="row" id="playbar"><button id="play" class="primary">Play</button><button id="shut">Closed</button><button id="slideEnd">Pulled</button><button id="half">30°</button><button id="end">60°</button></div>
+     <div id="events" class="row"><button id="eventOne">Tip gap</button><button id="eventTwo">Cab gap</button><button id="allOpen">Open all</button></div>
+     <div id="wingBar" class="row"><button data-fold="0">Upright</button><button data-fold="45">45°</button><button data-fold="60">60° fold</button></div>
+     <div id="doorBar" class="seg"><button data-doors="both">Both</button><button data-doors="d">Driver</button><button data-doors="p">Passenger</button></div>
+    </div>
+    <div id="tirePanel" hidden>
+     <div class="seg" id="wheelTabs"><button data-axle="front">Front</button><button data-axle="rack">Shared rack</button><button data-axle="rear">Rear</button></div>
+     <div class="seg" id="wheelSide"><button data-sign="-1">Driver</button><button data-sign="1">Passenger</button></div>
+     <div id="single">
+      <div class="slider"><label for="bump">Bump travel</label><output id="boT" for="bump"></output><input id="bump" type="range" min="0" max="48" step="1" value="48"></div>
+      <div class="slider" id="yawRow"><label for="yaw">Steering</label><output id="yo" for="yaw"></output><input id="yaw" type="range" min="-35" max="35" step=".5" value="0"></div>
+      <div class="row"><button data-t="0">Ride</button><button data-t="1" id="neutral">Centered</button><button data-t="2">Full bump</button></div>
+     </div>
+     <div id="rackPanel">
+      <div class="slider"><label for="driverB">Driver bump</label><output id="dbO" for="driverB"></output><input id="driverB" type="range" min="0" max="48" step="1" value="48"></div>
+      <div class="slider"><label for="passB">Passenger bump</label><output id="pbO" for="passB"></output><input id="passB" type="range" min="0" max="48" step="1" value="48"></div>
+      <div class="slider"><label for="rackPos">Rack travel</label><output id="rackO" for="rackPos"></output><input id="rackPos" type="range" min="-75" max="75" step=".1" value="0"></div>
+      <div class="row"><button data-rack="0">Ride</button><button data-rack="1">Centered</button><button data-rack="2">Full bump</button></div>
+      <div id="pickers" class="grid"><button></button><button></button><button></button><button></button></div>
+     </div>
+    </div>
+   </section>
+   <section class="block" id="numbers">
+    <h2 id="dataLabel">Clearances</h2><div id="report"></div>
+    <p id="message"></p><p class="fine" id="note"></p>
+   </section>
+   <div class="block detailBlock">
+    <details id="layers"><summary>Visible parts</summary><div id="show" class="grid"></div><button id="restore" class="secondary">Restore parts for this view</button></details>
+    <details id="cut"><summary>Section plane</summary><div id="slice"><label class="check"><input type="checkbox" id="clip"> Cut the model</label><div class="seg"><button data-axis="2">Across car</button><button data-axis="1">Height</button><button data-axis="0">Length</button></div><div class="slider"><label for="plane">Position</label><output id="planeO" for="plane"></output><input type="range" min="-1000" max="1000" step="1" id="plane"></div><div class="row"><button id="flipClip">Flip</button><button id="slab">Thin slice</button></div></div></details>
+    <details id="help"><summary>Controls and limits</summary><p>Drag to rotate, pinch to zoom, and drag with two fingers to pan. On a computer, use Shift and drag to pan, or scroll to zoom. F fits the car.</p><p>Choose Mark up to draw on the current view and save a picture for feedback. On supported phones, the share button sends only the picture you choose. Your marks stay on this device until you share the picture.</p><p>Distances are in millimeters. This viewer uses simplified graphics. Values come from separate CAD and mesh checks with rigid parts. They exclude flex, heat, tire growth and manufacturing tolerances.</p><p>The two previously identified front clashes remain. The chassis file includes older 18-inch seat references. The installed 15-inch seats have not been checked. The simulated wing is for clearance only.</p></details>
+   </div>
+  </aside>
+ </div>
 </main>
+<div id="markSheet" hidden role="dialog" aria-modal="true" aria-label="Mark up this view">
+ <div class="markTools"><button id="cancelMark" aria-label="Close markup">Close</button><div class="ink"><button data-ink="#064bf4" aria-label="Blue pen"></button><button data-ink="#ffcf03" aria-label="Yellow pen"></button><button data-ink="#ffffff" aria-label="White pen"></button></div><button id="undo">Undo</button><button id="sendPic" hidden title="Share picture" aria-label="Share picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-8 5-5 5 5M6 11H4v10h16V11h-2"/></svg></button><button id="saveMark" class="primary">Save</button></div>
+ <div class="capture" id="capture"><canvas id="notes" aria-label="Draw with a finger, stylus or mouse"></canvas></div><p id="markNote" role="status">Draw on the picture. Choose Save to keep a copy.</p>
+</div>
 
 <script>
 'use strict';
 
-const release={"dir":"f91e73daaa53f860","len":23469628,"step":737280,"parts":32,"rev":"H7"},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
+const release={"dir":"024689f23ff5eb42","len":23951859,"step":737280,"parts":33,"rev":"H8"},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
 const tokenOK=/^[0-9a-zA-Z_-]{43}$/;
 function tokenIn(s){s=s.trim().split('#').pop().replace(/^key=/,'').split('&')[0];return tokenOK.test(s)?s:''}
 function unlockMsg(head,hint,canType=true){
@@ -178,19 +240,44 @@ const $=id=>document.getElementById(id),cv=$('cad'), PI=Math.PI,rad=PI/180;
 const add=(a,b,d=1)=>a.map((x,i)=>x+d*b[i]),mul=(v,c)=>v.map(x=>x*c),dot=(a,b)=>a.reduce((q,x,i)=>q+x*b[i],0),norm=a=>mul(a,1/Math.hypot(...a)),cross=([x,y,z],[i,j,k])=>[y*k-z*j,z*i-x*k,x*j-y*i],clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const idT=[1,0,0,0,0,1,0,0,0,0,1,0],pt=(q,T)=>[0,4,8].map(j=>q[0]*T[j]+q[1]*T[j+1]+q[2]*T[j+2]+T[j+3]);
 const flip=T=>T.map((x,i)=>[2,6,8,9,11].includes(i)?-x:x);
-const palette={red:['d40000',1],lamp:['3b4f56',2],glass:['1a303c',2],blue:['2c617e',3],black:['19232c',0],tire:['22272c',0],wheel:['9fa8ac',3],liner:['178b90',0],soft:['94b6ba',0],metal:['87929b',3],inside:['375462',0],gray:['586672',0],yellow:['f6a62c',3],ochre:['b57241',3],purple:['7c60af',0],hot:['fb761e',0],cool:['31649d',0]};
+const palette={sectionRed:['d6312b',7],sectionGold:['ffb62b',7],sectionSilver:['93a5ae',7],sectionDark:['344452',7],sectionSlate:['607886',7],sectionWire:['647078',7],sectionBlue:['157c89',7],sectionOrange:['ee5732',7],red:['d40000',1],lamp:['475c63',2],glass:['1a303c',2],blue:['2c6687',3],black:['17212b',6],tire:['24272a',6],wheel:['adb4b8',3],liner:['178b90',0],soft:['94b6ba',0],metal:['87929b',3],inside:['375462',0],gray:['586673',0],yellow:['f6a62c',3],gold:['e9a523',3],ochre:['b57241',3],purple:['7961af',0],hot:['fb761e',0],cool:['31649d',0],lens:['b1000c',4],tip:['8a8884',5],nickel:['737d82',3],alloy:['b9c1c4',5],rubber:['1a242a',6],iron:['303f47',3],iron2:['536574',3],gasket:['23262c',6]};
 function camera(){let {yaw:a,pitch:b}=st,t=[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)],u=[Math.cos(a),0,-Math.sin(a)];return [u,cross(t,u),t]}
 function eye(n){let t=norm(n);st.yaw=Math.atan2(t[0],t[2]);st.pitch=Math.asin(t[1]);}
-let gl,pr,loc={},loaded=false,queued=false,paused=true,anim=0;
+let gl,pr,loc={},loaded=false,queued=false,paused=true,anim=0,shadow,shadowLoc;
 const vs="#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 p;\nlayout(location=1) in vec3 n;\nuniform vec3 lo,extent,center;\nuniform mat3 frame;\nuniform vec2 scale;\nuniform vec4 r0,r1,r2;\nout vec3 N;\nout vec3 worldN;\nout vec3 P;\nout vec3 sectionZ;\nvoid main(){\n vec4 x=vec4(lo+p*extent,1.);\n vec3 pos=vec3(dot(r0,x),dot(r1,x),dot(r2,x));\n sectionZ=pos;\n worldN=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));\n N=worldN*frame;P=(pos-center)*frame;\n gl_Position=vec4(P.xy*scale,-P.z/9000.,1.);\n}";
-const fs="#version 300 es\n\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nout vec4 frag;\nfloat bell(float q,float w){return exp(-pow(abs(q)/w,2.));}\nvoid main(){\n float sxi=mix(sectionZ.z,sectionZ.y,clipZ.z); if((sxi-clipZ.y)*clipZ.x>0.||(clipZ.x!=0.&&abs(sxi-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float sky=normalize(worldN).y;\n if(n.z<0.){n=-n;sky=-sky;}\n vec3 dir=normalize(vec3(-.39,.64,.68));\n vec3 r=reflect(vec3(0,0,-1),n);\n float soft=clamp(dot(n,dir)*.5+.5,0.,1.);\n float rim=pow(1.-clamp(n.z,0.,1.),3.);\n float studio=.65*soft+.22*(sky*.5+.5)+.11*n.z;\n float line=bell(r.y-.44-.08*r.x,.061)*.75+bell(r.x+.68,.04)*.33+bell(r.y+.75+r.x*.08,.14)*.28;\n float softbox=bell(r.y-.43-.08*r.x,.27)*.4+bell(r.x+.61,.22)*.16+bell(r.y+.78,.26)*.13;\n float h1=pow(max(0.,dot(r,normalize(vec3(-.42,.65,.63)))),12.);\n float h2=pow(max(0.,dot(r,normalize(vec3(.53,.20,.68)))),14.);\n vec3 body=paint*(.43+.65*studio)+vec3(.022,.027,.031)*soft;\n if(material==1){\n  body=paint*(.37+.77*studio)+vec3(.94,.985,1.)*(.021+.39*line+.24*softbox+.079*h2+.046*h1+.13*rim);\n }else if(material==2){\n  body=paint*(.69+.34*studio)+vec3(.89,.96,.99)*(.21*softbox+.09*line+.27*rim);\n }else if(material==3){\n  body=paint*(.4+.63*studio)+vec3(.18*line+.2*softbox+.09*rim+.11*h1);\n }else{\n  body+=vec3(.05*softbox+.085*rim+.05*h1+.035*h2);\n }\n frag=vec4(body,1.);\n}\n";
+const fs="#version 300 es\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nuniform int look;\nuniform vec2 lightVec;\nout vec4 frag;\nfloat bell(float t,float d){float a=t/d;return exp(-a*a);}\nvec3 spun(vec3 v){return vec3(v.xy*mat2(lightVec.x,lightVec.y,-lightVec.y,lightVec.x),v.z);}\nvoid main(){\n float cut=clipZ.z>1.5?sectionZ.z:clipZ.z>0.5?sectionZ.y:sectionZ.x;\n if(material==7){frag=vec4(paint,1.);return;}\n if((cut-clipZ.y)*clipZ.x>0.0||(clipZ.x!=0.0&&abs(cut-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float up=normalize(worldN).y;\n if(n.z<0.0){n=-n;up=-up;}\n vec3 R=spun(reflect(vec3(0,0,-1),n));\n vec3 L=spun(n);\n float fill=clamp(.50+.50*dot(L,normalize(vec3(-.41,.72,.585))),0.,1.);\n float sky=clamp(.5+.5*up,0.,1.);\n float edge=pow(clamp(1.-n.z,0.,1.),3.5);\n float light=.58*fill+.33*sky+.09*n.z;\n float s=R.y-.49-.09*R.x+.018*R.x*R.x;\n float l=R.x+.77+.11*R.y;\n float side=bell(l,.14)*smoothstep(-.8,.2,R.y);\n float band=bell(s,.091)*.68+bell(R.y+.75+R.x*.1,.043)*.26+bell(l,.064)*.22;\n float bowl=bell(s,.26)*.55+bell(R.y+.785,.19)*.15+side*.3;\n float h1=pow(clamp(dot(R,normalize(vec3(-.42,.685,.63))),0.,1.),11.);\n float h2=pow(clamp(dot(R,normalize(vec3(.63,.27,.645))),0.,1.),15.);\n float rim=pow(1.-n.z,2.);\n vec3 c=paint*(.36+.70*light)+vec3(.038,.042,.045)*fill;\n vec3 white=vec3(.96,.98,1.);\n if(material==1){\n  c=paint*(.29+.87*light)+white*(.013+.245*band+.31*bowl+.079*h2+.045*h1+.112*edge);\n  if(look==1)c=vec3(.73,.762,.79)*(.34+.72*light)+white*(.039*band+.12*bowl+.052*h2+.055*edge);\n  if(look==2){\n   float x=43.*(R.y+.14*R.x-.105*R.z);\n   float fw=fwidth(x);\n   float u=mix(.5,smoothstep(-.11-fw,.11+fw,sin(x)),1.-smoothstep(.75,2.8,fw));\n   c=mix(vec3(.064,.085,.11),vec3(.96,.972,.983),u)*(.81+.19*light);\n  }\n }else if(material==2){\n  c=paint*(.49+.55*light)+white*(.18*bowl+.068*band+.22*edge+.045*sky);\n }else if(material==3){\n  c=paint*(.37+.6*light)+white*(.16*band+.24*bowl+.078*edge+.12*h1+.063*h2);\n }else if(material==4){\n  c=paint*(.34+.87*light)+white*(.035+.11*band+.17*bowl+.055*h2+.1*edge);c.r+=.055;\n }else if(material==5){\n  c=paint*(.44+.55*light)+white*(.12*band+.44*bowl+.13*rim+.1*h1);\n }else if(material==6){\n  c=paint*(.55+.47*light)+white*(.028*bowl+.025*edge+.022*h1);\n }else{\n  c+=white*(.052*bowl+.069*edge+.026*h1+.032*h2);\n }\n frag=vec4(clamp(c,vec3(0.),vec3(1.)),1.);\n}";
+const shadowV=`#version 300 es
+precision highp float;
+uniform vec3 center;
+uniform mat3 frame;
+uniform vec2 scale;
+out vec2 X;
+void main(){
+ vec2 pos[4]=vec2[](vec2(-4600.,-2000.),vec2(1760.,-2000.),vec2(-4600.,2000.),vec2(1760.,2000.));
+ X=pos[gl_VertexID];
+ vec3 p=(vec3(X.x,-179.4,X.y)-center)*frame;
+ gl_Position=vec4(p.xy*scale,-p.z/9000.,1.);
+}`;
+const shadowF=`#version 300 es
+precision highp float;
+in vec2 X;
+out vec4 frag;
+void main(){
+ vec2 d=abs(X-vec2(-1350.,0.));
+ vec2 q=max((d-vec2(1550.,570.)),vec2(0.))/vec2(575.,370.);
+ float a=.175*exp(-dot(q,q));
+ vec2 e=vec2(min(abs(X.x+2746.76),abs(X.x)),max(0.,d.y-862.)+max(0.,652.-d.y))/vec2(215.,99.);
+ a+=.36*exp(-dot(e,e))+.09*exp(-dot(e,e)*.33);
+ frag=vec4(.09,.134,.175,a);
+}`;
 function program(){
  gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:false});
- if(!gl)throw Error('Please open this file in a browser with WebGL 2. Try the latest Safari or Chrome.');
+ if(!gl)throw Error('Please open this viewer in a browser that supports WebGL 2.');
  function sh(type,code){let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
- pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
- gl.useProgram(pr);for(let k of ['lo','extent','frame','center','scale','clipZ','r0','r1','r2','paint','material'])loc[k]=gl.getUniformLocation(pr,k);
+ function compile(v,f){let a=gl.createProgram();gl.attachShader(a,sh(gl.VERTEX_SHADER,v));gl.attachShader(a,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(a);if(!gl.getProgramParameter(a,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(a));return a}
+ pr=compile(vs,fs);shadow=compile(shadowV,shadowF);
+ shadowLoc=Object.fromEntries(['scale','frame','center'].map(k=>[k,gl.getUniformLocation(shadow,k)]));
+ gl.useProgram(pr);for(let k of ['lo','extent','frame','center','scale','clipZ','r0','r1','r2','paint','material','lightVec','look'])loc[k]=gl.getUniformLocation(pr,k);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
 }
 function upload(p,buf){
@@ -205,25 +292,30 @@ function upload(p,buf){
  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(buf,p.start+p.count*12,p.indices),gl.STATIC_DRAW);
  p.vao=vao;
 }
-function wingT(){let [x,y]=motion.wing.pin,a=st.w*rad,c=Math.cos(a),s=Math.sin(a);return [c,-s,0,x*(1-c)+y*s,s,c,0,y*(1-c)-x*s,0,0,1,0]}
+
+function rzAt(x,y,deg,pull=0){const a=deg*rad,s=Math.sin(a),c=Math.cos(a);return [c,-s,0,x*(1-c)+y*s-pull*c,s,c,0,y*(1-c)-x*s-pull*s,0,0,1,0]}
 function transforms(){
- const m=motion.tilt[st.r*4],b=motion.tilt[st.f*4],d=motion.doors[st.d*4][+st.alt],q=st.mode==='tire'?tyre().slice(0,12):idT;
- return {Fixed:idT,Bonnet:b.Bonnet,Cover:m.Cover,Upper:m.Upper,Lower:m.Lower,Dplus:d,Dminus:flip(d),TyreP:st.mode==='rack'?rackWheel(1):st.sign>0?q:idT,TyreM:st.mode==='rack'?rackWheel(-1):st.sign<0?q:idT,Exhaust:st.ex?[1,0,0,12.7,0,1,0,0,0,0,1,0]:idT,Wing:wingT()};
+ const wt=st.mode==='tire',fw=wt&&st.axle==='front',rw=wt&&st.axle==='rear',rack=wt&&st.axle==='rack',d=motion.doors[Math.round(st.d*4)];
+ const q=fw?tyre().slice(0,12):idT,tail=rw?rearState().slice(0,12):idT;
+ return {Fixed:idT,Bonnet:rzAt(770,-70.55,-st.f),Cover:rzAt(-3343.275,43.18,Math.max(st.r,0),pull()),
+ Dplus:st.doors==='d'?idT:d,Dminus:st.doors==='p'?idT:flip(d),
+ TyreP:rack?rackWheel(1):st.sign>0?q:idT,TyreM:rack?rackWheel(-1):st.sign<0?q:idT,
+ RearP:st.sign>0?tail:idT,RearM:st.sign<0?tail:idT,Wing:rzAt(...motion.wing.pin,st.w)}
 }
 function each(fn){
- const poses=transforms(),c=st.mode;
+ const poses=transforms();
  for(const p of meta.parts){
-  const k=p.cat;
-  if(st.trial?['813','776','771'].includes(p.id):p.id.startsWith('read'))continue;
-  if(k==='pivot'&&st.alt||k==='alternate'&&!st.alt)continue;
-  if(k==='seals'&&st.d>0)continue;
-  if(k==='wing'&&c!=='wing')continue;
-  if(k==='spot'){if(c==='rack'&&st.spot&&st.vis.hood){let[x,y,z]=st.spot;fn(p,[1,0,0,x,0,1,0,y,0,0,1,z])}continue;}
-  if(!st.vis[p.layer])continue;
-  if(st.only&&!st.only.includes(k)&&!st.only.includes(({readDuct2:'771',readfrontStudy:'813',readrearStudy:'776'})[p.id]||p.id))continue;
-  if(c==='rack'&&p.cat==='wheel'&&p.m==='Fixed')continue;
-  if(c==='tire'&&p.cat==='wheel'&&p.m!==(st.sign===1?'TyreP':'TyreM'))continue;
-  if(c==='tire'&&['liner','bond','vent'].includes(k)&&st.sign*(p.lo[2]+p.range[2]/2)<0)continue;
+  if(!st.vis[group(p)])continue;
+  if(p.sec!=null&&(!st.clip||st.ax!==2||Math.abs(p.sec-st.plane)>.001))continue;
+  if(st.v==='rackView'&&p.cat==='hood'&&st.clip&&st.ax===0&&st.plane===60&&st.cutSide===1&&!st.reversed&&p.lo[0]>st.plane)continue;
+  if(p.cat==='tail'&&((p.id==='before')===!!st.current))continue;
+  if(st.mode==='tire'){
+   if(p.cat==='wheel'){
+    if(st.axle==='rack'){if(!p.m.startsWith('Tyre'))continue}
+    else if(p.m!==(st.axle==='rear'?'Rear':'Tyre')+(st.sign===1?'P':'M'))continue
+   }
+   if(st.axle==='front'&&['liner','bond','vent'].includes(p.cat)&&st.sign*(p.lo[2]+p.range[2]/2)<0)continue;
+  }
   fn(p,poses[p.m]||idT);
  }
 }
@@ -234,34 +326,54 @@ function fit(expand=1.11){
   a.forEach((axis,k)=>{const q=dot(x,axis);lo[k]=Math.min(lo[k],q);hi[k]=Math.max(hi[k],q)})
  }});
  if(!isFinite(lo[0]))return;
- st.center=a.reduce((q,v,k)=>add(q,v,(lo[k]+hi[k])/2),[0,0,0]);st.sz=clamp(expand*Math.max(hi[0]-lo[0],(hi[1]-lo[1])*st.aspect),25,12800);ask()
+ st.center=a.reduce((q,v,k)=>add(q,v,(lo[k]+hi[k])/2),[0,0,0]);st.sz=clamp(expand*Math.max(hi[0]-lo[0],(hi[1]-lo[1])*st.aspect),25,14300);ask()
+}
+function pointOnScreen(point){
+ const rel=add(point,st.center,-1),[a,b]=camera();
+ return [.5+dot(rel,a)/st.sz,.5-dot(rel,b)*st.aspect/st.sz];
 }
 function draw(){
  queued=false;if(!loaded)return;
  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
- gl.uniform2f(loc.scale,2/st.sz,2*st.aspect/st.sz);
- gl.uniformMatrix3fv(loc.frame,false,camera().flat());gl.uniform3fv(loc.center,st.center);
- gl.uniform4f(loc.clipZ,st.clip?(st.ycut?1:Math.cos(st.yaw)>0?1:-1):0,st.plane,st.ycut?1:0,st.depth);
+ const frame=camera(),m=frame.flat(),cutSign=st.clip?(st.reversed?-1:1)*st.cutSide:0;
+ function setCamera(q){
+  gl.uniform2f(q.scale,2/st.sz,2*st.aspect/st.sz);
+  gl.uniformMatrix3fv(q.frame,false,m);gl.uniform3fv(q.center,st.center);
+ }
+ if(st.vis.wheel&&st.vis.sills&&st.mode!=='tire'&&!st.clip&&st.pitch>.016&&st.sz>1900){
+  gl.useProgram(shadow);gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  setCamera(shadowLoc);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST)
+ }
+ gl.useProgram(pr);setCamera(loc);
+ gl.uniform4f(loc.clipZ,cutSign,st.plane,st.ax,st.depth);
+ gl.uniform1i(loc.look,st.look);
+ gl.uniform2f(loc.lightVec,Math.cos(st.light*rad),Math.sin(st.light*rad));
  let seen=0;
  each((p,T)=>{
   gl.uniform3fv(loc.lo,p.lo);gl.uniform3fv(loc.extent,p.range);
   gl.uniform4fv(loc.r0,T.slice(0,4));gl.uniform4fv(loc.r1,T.slice(4,8));gl.uniform4fv(loc.r2,T.slice(8,12));
-  gl.uniform3fv(loc.paint,p.paint);gl.uniform1i(loc.material,p.mat);gl.bindVertexArray(p.vao);
+  const pinDetail=st.mode==='cover'&&(st.v.includes('Link')||st.v.includes('Slot'))&&['834','835','840','841'].includes(p.id);
+  gl.uniform3fv(loc.paint,pinDetail?[1,.72,.22]:p.paint);gl.uniform1i(loc.material,p.mat);gl.bindVertexArray(p.vao);
   gl.drawElements(gl.TRIANGLES,p.indices,gl.UNSIGNED_INT,0);seen++;
  });
- const ring=$('witness');
- ring.hidden=true;
- if(st.mode==='rack'&&st.spot&&st.vis.hood){
-  let g=add(st.spot,st.center,-1),[a,b,n]=camera(),f=st.spot[st.ycut?1:2]-st.plane;
-  if(!st.clip||((st.ycut||Math.cos(st.yaw)>0?1:-1)*f<=0&&Math.abs(f)<=st.depth)){
-   ring.style.left=(50+100*dot(g,a)/st.sz)+'%';ring.style.top=(50-100*dot(g,b)*st.aspect/st.sz)+'%';ring.hidden=false;
+ const ring=$('witness');ring.hidden=true;
+ if(st.spot){
+  const [x,y]=pointOnScreen(st.spot),f=st.spot[st.ax]-st.plane;
+  if(x>.012&&x<.988&&y>.02&&y<.98&&(!st.clip||(cutSign*f<=0&&Math.abs(f)<=st.depth))){
+   ring.style.left=(100*x)+'%';ring.style.top=(100*y)+'%';ring.hidden=false;
   }
  }
- cv.dataset.parts=seen;cv.dataset.mode=st.mode;cv.dataset.f=st.f;cv.dataset.r=st.r;
+ cv.dataset.parts=seen;cv.dataset.mode=st.mode;cv.dataset.f=st.f;cv.dataset.r=st.r;cv.dataset.d=st.d;
  if(!seen)$('angleTag').textContent='Select parts to display';
 }
 function ask(){if(!queued){queued=true;requestAnimationFrame(draw)}}
-function size(){let w=cv.clientWidth,h=cv.clientHeight,prior=st.aspect,d=Math.min(1.7,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);st.aspect=w/Math.max(h,1);if(loaded&&prior>0)st.sz*=Math.max(1,st.aspect)/Math.max(1,prior);ask()}
+function size(){
+ let w=cv.clientWidth,h=cv.clientHeight,prior=st.aspect,d=Math.min(2,devicePixelRatio||1,Math.sqrt(4900000/(w*h||1)));
+ if(!w||!h)return;
+ cv.width=Math.round(w*d);cv.height=Math.round(h*d);st.aspect=w/h;
+ if(loaded&&prior>0)st.sz*=Math.max(1,st.aspect/st.aspectRef)/Math.max(1,prior/st.aspectRef);ask()
+}
 const active=new Map();
 function pan(x,y){let [u,v]=camera(),factor=st.sz/cv.clientWidth;st.center=add(add(st.center,u,-x*factor),v,y*factor)}
 function orbit(dx,dy){st.yaw-=.008*dx;st.pitch=clamp(st.pitch+dy*.008,-1.557,1.557)}
@@ -289,191 +401,9 @@ async function boot(){
   program();let buf=rawBuffer;rawBuffer=null;
   if(buf.byteLength!==meta.bytes)throw Error('Incomplete geometry in this copy.');
   for(let p of meta.parts)upload(p,buf);
-  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('cover');$('status').hidden=true;ask()
+  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('body');$('status').hidden=true;ask()
  }catch(e){$('status').hidden=false;$('status').querySelector('h2').textContent='The model could not be drawn';$('fail').textContent=e.message;console.error(e)}
 }
-
-const st={mode:'cover',db:48,pb:48,rack:0,trial:false,f:60,r:60,d:0,w:0,alt:false,ex:false,sign:-1,h:48,a:0,neutral:true,clip:false,plane:0,center:[-1350,770,0],yaw:.48,pitch:.27,sz:5620,aspect:1,vis:{},only:null,view:0};
-const sets={
-cover:[
- ['Both covers','Both covers','The bonnet tips forward on a fixed axis. Two links per side move the rear cover aft. The splitter and diffuser stay on the chassis.',[.5,.33,1],[-1380,766,0,5540,2900],{f:60,r:60}],
- ['Front hinge','Bonnet hinge','Two short coaxial pins flank the intake. The blue tab and gold arm show mounting space only.',[.58,.32,1],[777,0,430,410,255],{f:32,r:0,plane:492,clip:true,only:['hood','gauge','splitters','braces','rod','771','568']}],
- ['Rear linkage','Engine cover links','Blue stays on the chassis. The two gold links drive the teal carrier on the cover.',[-.13,.13,1],[-3278,183,485,660,510],{f:0,r:30,clip:true,plane:560,only:['gauge','tail','splitters','exhaust','muffler','base']}],
- ['Vent bond','Vent and collar','Gold shows the adhesive on the teal collar. Turn on the louvers to see how the panel seats over the opening.',[.22,.97,.38],[-202,600,727,748,556],{f:0,r:0,only:['liner','bond','vent','hood'],off:['hood','vent']}],
- ['Front brace','Splitter rod contact','The fixed rod clevis projects through the lower nose. Follow the first 16° to see the skin pass over it.',[.1,.06,1],[660.,-37,719,176,125],{f:6,r:0,clip:true,plane:721,depth:37,only:['hood','rod','splitters','base']}],
- ['Radiator duct','Radiator contact','The moving duct touches the radiator at closure. The radiator itself stays fixed.',[.0,.06,1],[464,198,302,108,83],{f:0,r:0,clip:true,plane:310,depth:32,only:['radiator','intake']}],
- ['Door socket','Lower door socket','Compare the current socket and alternate axis with the doors closed. The red panel sweeps upward past the socket.',[.03,1,.07],[-742,295,889,241,148],{f:4.5,r:0,plane:295,depth:22,ycut:true,clip:true,only:['hood','pivot','alternate','775','788','785']}],
- ['Tailpipe exit','Tailpipe passage','Switch on the half-inch correction to the mufflers. The pipes need a passage for the full arc of the cover.',[.07,.04,1],[-3447,416,89,393,314],{f:0,r:5,ex:true,clip:true,plane:89,depth:73,only:['tail','muffler','headers']}],
- ['Rear tire','Closest rear tire pass','The tire is closest to the cover early in the lift. The rear wheels stay at ride height for this service check.',[.25,.11,-1],[-2406,221,-828,696,545],{f:0,r:5.25,only:['wheel','tail','777','778']}],
- ['Closed exterior','Closed body','All exterior contours and wheel openings stay as they were on H6.',[.78,.32,1],[-1350,348,0,5320,2060],{f:0,r:0,off:['gauge']}]
-],
-tire:[
- ['Wheel opening','Painted arch','One wheel at a time, with the bonnet shut. Positive steering turns the front of this tire outwards.',[.35,.16,-1],[-203,241,-770,1140,994],{off:[]}],
- ['Tread cover','Liner from inboard','The liner has no inside wall. The gold band around the vent represents the adhesive.',[.58,.53,.98],[-210,291,-751,1200,1050],{off:['hood']}],
- ['Crown section','Crown at full bump','The section cuts through the tire and liner. The liner can clear even when the outer arch rubs.',[0,.065,-1],[-136,489,-786,760,445],{clip:true,plane:-786,depth:100}],
- ['Vent underside','Vent seat','The collar bonds to the underside of the existing bonnet shelf around the vent.',[.34,-.92,.48],[-218,531,-726,614,516],{off:['wheel']}]
-],
-rack:[
- ['Both wheels','Two wheels, one steering rack','Move each wheel up separately. The same rack travel drives both tie rods. Gaps below are to the original painted arches.',[-1,-.22,-.06],[-210,276,0,2520,1520],{only:['wheel','hood','liner','bond','vent','lamp','lens']}],
- ['From below','Under the arches','Looking up from the front. The inner edge of each liner stays open.',[.6,-.97,.02],[-207,259,0,2510,1540],{only:['wheel','hood','liner','bond','vent']}],
- ['Driver arch','Driver side','Positive wheel angle points the tire outward. At contact the readout locates the first touch in vehicle coordinates.',[.31,.18,-1],[-207,300,-770,1150,1040],{only:['wheel','hood','liner','bond','vent']}],
- ['Passenger arch','Passenger side','The other wheel follows the same rack shift. At contact the readout locates the first touch in vehicle coordinates.',[.31,.18,1],[-207,300,770,1150,1040],{only:['wheel','hood','liner','bond','vent']}]
-],
-door:[
- ['Door swing','Door swing to 65°','The bonnet stays shut. Compare the original axis with the separate H7 pivot option.',[-.82,1.5,1],[-1210,520,0,5680,4330],{d:52,alt:true}],
- ['Web and socket','Door arm clearance','The gold arms pivot on fixed ball centers. Both pads stay in their original position.',[.42,.43,-1],[-810,326,868,482,372],{d:12,alt:true,only:['pivot','alternate','775','788','785','hood'],clip:true,plane:721}],
- ['Leading edge','Front seam','The door skin passes very close to the bonnet. The small-angle samples are most important here.',[.26,.28,1],[-821,425,919,226,178],{d:1.25,alt:true,only:['775','788','hood','alternate','pivot']}]
-],
-wing:[
- ['Wing and opening','Folding wing study','The assumed wing is a clearance box. Fold it with the cover shut, then open the cover. The rear stays pass above the fixed diffuser.',[-.17,.06,1],[-3200,759,0,3590,2630],{w:0,r:0,ex:true}],
- ['Pivot section','Space above the diffuser','Cut through the proposed support. Check the blue beam between the cover and the top of the diffuser at 60°.',[0,.04,1],[-3495,217,280,942,601],{w:60,r:60,ex:true,clip:true,plane:280,only:['wing','tail','splitters','headers','muffler','gauge']}],
- ['Through the U','Fixed support rails','The blue supports remain in the U-shaped opening as the purple wing envelope tilts back.',[-1,.16,.32],[-3440,392,0,2740,1900],{w:60,r:0,ex:true}]
-]};
-const layers={hood:'Bonnet',tail:'Rear cover',body:'Cab & doors',cockpit:'Interior',liner:'Liners & bond',vent:'Louvers',wheel:'Wheels',splitters:'Fixed aero',gauge:'Hinge layouts',pivot:'Door hinges',duct:'Duct & cooler',braces:'Clevises',exhaust:'Exhaust',base:'Chassis',wing:'Wing envelope'};
-const degree=n=>String(+n.toFixed(2))+'°',mm=(x,cap=36)=>x>=cap-.0001?'≥ '+cap+' mm':x<.01?'Contact':x.toFixed(1)+' mm';
-const front0=4,tail0=7;
-function tyre(){return motion.tyres[st.sign][st.h][st.neutral?141:Math.round((st.a+35)*2)]}
-function setRange(e,v){if(+e.value!==v)e.value=v}
-function pressed(el,a){el.setAttribute('aria-pressed',a?'true':'false')}
-function setQuick(v){stop();if(st.view===9&&st.mode==='cover'&&v>0)selectView(0);if(st.mode==='cover'){if(st.view===0||st.view===9||st.view===3)st.f=st.r=v;else if([1,4,5,6].includes(st.view))st.f=v;else st.r=v}else if(st.mode==='door')st.d=v;else if(st.mode==='wing')st.r=v;update()}
-function switchMode(mode){
- stop();st.mode=mode;
- document.querySelectorAll('[data-mode]').forEach(el=>pressed(el,el.dataset.mode===mode));
- $('view').replaceChildren(...sets[mode].map(([x],i)=>new Option(x,i)));
- selectView(0,true)
-}
-function toggleView(){
- $('plabel').textContent=st.ycut?'Section at Y':'Section at Z';$('clipmore').hidden=!st.clip;$('clip').checked=st.clip;
- $('po').textContent=st.plane+' mm';setRange($('plane'),st.plane)
-}
-function selectView(i,restart=false){
- stop();
- const m=st.mode;st.view=i;
- let [key,title,hint,n,c,cfg]=sets[m][i];
- $('view').value=i;$('title').textContent=title;$('focusText').textContent=hint;
- const rack=m==='rack',tire=m==='tire',wing=m==='wing',door=m==='door',cov=m==='cover';
- Object.assign(st,{f:0,r:0,d:0,w:0,clip:false,plane:0,alt:false,ex:false,only:null,off:[],depth:5000,ycut:false},cfg);
- st.trial=!!(st.trial&&cov&&!restart);
- if(st.trial){st.alt=true;st.ex=true;if(st.ycut)st.plane=281}
- if(rack&&restart)Object.assign(st,{db:48,pb:48,rack:0});
- if(tire){
-  if(restart)Object.assign(st,{sign:-1,h:48,a:0,neutral:true});
-  st.only=['wheel','hood','liner','bond','vent','lamp','lens','777','778','splitters'];
-  if(i===2)st.plane=786*st.sign;if(i===1||i===3)st.only=['wheel','hood','liner','bond','vent'];
-  n=[n[0],n[1],-n[2]*st.sign];c=[c[0],c[1],-c[2]*st.sign,...c.slice(3)]
- }
- if(wing)st.only=st.only||['wing','tail','wheel','headers','muffler','base','gauge','splitters','777','778'];
- if(door)st.only=st.only||['hood','lens','tail','body','cockpit','wheel','vent','pivot','alternate','liner','splitters'];
- st.vis={};$('layers').replaceChildren();
- for(const [k,name]of Object.entries(layers)){
-  let allow=meta.parts.some(p=>p.layer===k&&(!st.only||st.only.includes(p.id)||st.only.includes(p.cat)));
-  if(k==='wing'&&!wing||!allow)continue;
-  const label=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=st.vis[k]=!st.off.includes(k);b.dataset.part=k;
-  b.onchange=()=>{st.vis[k]=b.checked;update()};
-  label.append(b,name);$('layers').append(label)
- }
- const vis=(id,a)=>$(id).hidden=!a;
- vis('cCtrl',cov||wing);vis('bonSec',cov);vis('tailSec',cov||wing);vis('tCtrl',tire);vis('wCtrl',wing);vis('dCtrl',door);vis('rackCtrl',rack);vis('quick',!tire&&!rack);vis('compare',!tire&&!wing&&!rack);vis('trialL',cov);vis('optL',cov||door);vis('exL',cov);
- $('end').textContent=door?'65°':'60°';
- $('pickers').replaceChildren();
- let clicks=cov?[[1.5,'Duct'],[4.5,'Socket'],[7.5,'Brace'],[5.25,'Rear tire'],[9.5,'Outlets']]:door?[[.25,'0.25°'],[1.25,'1.25°'],[5,'5°'],[37.5,'37.5°']]:wing?[[0,'Wing upright'],[60,'Folded 60°']]:[[-35,'35° in'],[-8.5,'8.5° in'],[4.5,'4.5° out'],[35,'35° out']];
- if(rack)clicks=[[0,''],[1,''],[2,''],[3,'']];
- clicks.forEach(([a,label],j)=>{
-  const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{stop();if(cov){selectView([5,6,4,8,7][j]);if(j<3)st.f=a;else st.r=a}
-   else if(door)st.d=a;else if(wing)st.w=a;else if(rack){const val=rackPair()[j>>1][j%2===0?3:0];st.rack=Math.round(val*10)/10}else{st.a=a;st.neutral=false}update()};$('pickers').append(btn)
- });
- eye(n);st.center=c.slice(0,3);st.sz=Math.max(c[3],c[4]*st.aspect);
- $('label').textContent=rack?'Painted wheel openings':tire?'One-wheel clearance':wing?'Assumed wing envelope':door?'Doors with bonnet shut':'Clearance at this position';
- toggleView();update()
-}
-const say=(rows,text,warn,note)=>{
- $('data').innerHTML=rows.map(([k,v,b])=>'<div class="row"><span>'+k+'</span><b class="'+(b?'bad':'')+'">'+v+'</b></div>').join('');
- if($('feedback').textContent!==text)$('feedback').textContent=text;$('feedback').className=warn?'readout warn':'readout';$('lim').textContent=note
-};
-function update(){
- const c=st.trial?motion.trial:motion.clear,f=st.f*4,r=st.r*4,door=st.d*4;
- for(const [v,num,id]of [['bon',st.f,'bo'],['rear',st.r,'ro'],['door',st.d,'do'],['wing',st.w,'wo']]){setRange($(v),num);$(id).textContent=degree(num)}
- $('trial').checked=st.trial;
- $('alt').disabled=$('ex').disabled=st.trial;
- $('alt').checked=st.alt;$('ex').checked=st.ex;
- let tag='',rows=[],problems=[],note='';
- const row=(name,x,min=.01,cap=36)=>rows.push([name,mm(x,cap),x<min]);
- if(st.mode==='cover'){
-  tag=(st.trial?'Trial   /   ':'')+'Front '+degree(st.f)+'   /   Rear '+degree(st.r);
-  const a=c.rad[f],b=c.rod[f],d=c.door[f],q=st.trial?c.passage[r]:(st.ex?c.tip:c.original)[r];
-  let tips={0:'The trial combines the optional door pivots, radiator duct trim, two lower nose clearances and tailpipe passages. Only this study shifts the mufflers ½ in forward.',
-   4:'Two small reliefs at the bottom edge of the nose let it pass over the fixed rod ends. The splitter and rods stay in place.',
-   5:'The trial trims the moving duct and relieves two locations at the radiator tabs. Allow for a flexible perimeter seal.',
-   6:'In the trial, the lower pivot moves forward and inboard to clear the bonnet. The bonded pads stay on the door.',
-   7:'Trial slots follow the sweep of the outlets. Cans and tips sit ½ in forward. Thermal movement and a grille are outside this check.',
-   9:'Small openings for the splitter braces and tailpipes appear only in this separate fit study. All four wheel openings keep their original shape.'};
-  $('focusText').textContent=st.trial&&tips[st.view]?tips[st.view]:sets.cover[st.view][2];
-  if(a<.01)problems.push('radiator duct');if(b<.01)problems.push('splitter clevises');if(!st.alt&&d<.01)problems.push('door hardware');if(q<.01)problems.push(st.ex?'tailpipes':'exhaust');
-  row('Duct to radiator',a);row('Nose to clevis',b);
-  if(!st.alt||st.trial)row('Bonnet to door hardware',d);else rows.push(['Alternate pivots','4.34 mm min']);
-  row('Bonnet to front tires',c.bonnetTyre[f],6.35);row('Cover to rear tires',c.rearTyre[r],6.35);
-  row('Cover to cab',c.glass[r]);row(st.trial?'Silencers & tips to cover':st.ex?'Outlets to fascia':'Exhaust to cover',q);
-  if(st.ex&&!st.trial)row('Muffler cans to cover',c.muff[r]);
-  note='Rigid parts at ride height, doors shut. Layout markers omit final brackets. The first 16° contain the front conflicts. The rear outlets need a passage.';
-  if(st.trial){
-   const a=c.rodBody[f];
-   row('Nose to brace nuts',a);
-   note='Separate fit study only. Both doors shut, wheels centered at static height. The nose and cowl seat at 0°. Brackets, thermal movement, panel flex and build tolerances still need checking.';
-  }
-  say(rows,problems.length?'Contact here with '+problems.join(', ')+'.':st.trial?'Trial geometry clears these pairs at this angle.':'These pairs clear here. The path from closed still crosses existing parts.',!!problems.length,note);
- }else if(st.mode==='rack'){
-  tag=rackUpdate();
- }else if(st.mode==='tire'){
-  let T=tyre(),g=T[12],lower=T[13],rq=T[14],yaw=T[15];tag=(st.sign>0?'Passenger':'Driver')+'   /   '+(st.h/16).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' in bump';
-  document.querySelectorAll('[data-sign]').forEach(b=>pressed(b,+b.dataset.sign===st.sign));
-  document.querySelectorAll('[data-t]').forEach(b=>pressed(b,[st.h===0,st.neutral,st.h===48][+b.dataset.t]));
-  setRange($('bump'),st.h);setRange($('yaw'),st.neutral?Math.round(yaw*2)/2:st.a);
-  $('boT').textContent=(+(st.h/16).toFixed(4))+' in';
-  $('yo').textContent=degree(Math.abs(yaw))+(yaw<-.001?' inward':yaw>.001?' outward':'')+(st.neutral?' · center':'');
-  rows.push(['Tire to liner','≥ '+(Math.floor(lower*10)/10).toFixed(1)+' mm*']);
-  rows.push(['Tire to painted arch',g<-.03?'Contact':g<.15?'At limit':'≈ '+g.toFixed(1)+' mm',g<6.35]);
-  rows.push(['Modeled rack position',rq.toFixed(1)+' mm']);
-  let text=g<-.03?'The tire reaches the original painted arch. The tread cover still clears.':g<.15?'Within the contact tolerance of the painted arch.':g<6.35?'Less than the ¼ in target at the painted opening.':'Both checked parts have more than ¼ in modeled clearance here.';
-  if(Math.abs(g-6.35)<.15)text='Near the ¼ in target at the painted opening.';
-  say(rows,text,g<6.5,'* Conservative sampled bound for the liner. The arch uses a signed surface estimate. One corner follows the wishbones and tie rod. The rest of the suspension is hidden.');
- }else if(st.mode==='door'){
-  tag=degree(st.d)+'   /   '+(st.alt?'Alternate':'Original')+' door axis';
-  if(st.alt){row('Door to bonnet',motion.samples['panels/finalFrontA'][door],.01,15);row('Arms to bonnet',motion.samples['hardware/finalFrontA'][door],.01,15);row('Door to cab',motion.samples['panels/787'][door],.01,15)}
-  rows.push(['Bonnet lifting past pivots',st.alt?'4.34 mm min':'Contact',!st.alt]);
-  say(rows,st.alt?'Both mounting pads stay put. Minimum skin gap to the bonnet is 1.53 mm at 1.3° of door swing.':'The lower sockets cross the lifting bonnet at about 2.5° to 6.3°. The positions shown here move only the doors.',!st.alt,'Study hardware only. Seals are not simulated. Donor seats are 18-inch placeholders and intersect the shut doors. Actual 15-inch seats still need a fit check.');
- }else{
-  const w=motion.wing,u=st.w/15;
-  tag='Wing '+degree(st.w)+'   /   Cover '+degree(st.r);
-  let post=w.post[u][r],blade=w.chord[u][r],stay=w.support[r];
-  row('Uprights to cover',post,6.35,700);row('Wing to cover',blade,6.35,900);row('Stays to cover',stay,6.35,500);rows.push(['Stays to diffuser','11.8 mm']);
-  let a=Math.min(...w.post[u],...w.chord[u],...w.support);
-  say(rows,a<.01?'This wing position blocks the cover within its 60° sweep.':a<6.35?'These envelopes narrowly miss. Allow more room for actual brackets.':'For this example, fold the wing first with the cover shut. The exhaust still needs a passage.',a<6.35,'Illustrative only. Wing box 1,920 × 300 × 65 mm, 900 mm above the pivots. Supports at Z ±280 mm. Placement envelopes share the pivot region. No wing is included in the car STEP.');
- }
- $('angleTag').textContent=tag;ask()
-}
-function stop(){paused=true;cancelAnimationFrame(anim);$('play').textContent='Play'}
-function play(){
- if(!paused)return stop();
- let door=st.mode==='door',wing=st.mode==='wing',cap=door?65:60;
- let onlyF=!door&&!wing&&[1,4,5,6].includes(st.view),onlyR=wing||!door&&[2,7,8].includes(st.view);
- let a=door?st.d:onlyR?st.r:st.f;
- let delta=a>=cap? -1:1;
- if(!door&&!wing&&[0,9].includes(st.view)){eye([.5,.33,1]);st.center=[-1380,766,0];st.sz=Math.max(5540,2900*st.aspect)}
- let prev=performance.now(),v=a;paused=false;$('play').textContent='Pause';
- function move(now){if(paused)return;let dt=Math.min(100,now-prev);prev=now;v=clamp(v+delta*(v<16?4.1:10)*dt/1000,0,cap);
- let q=Math.round(v*4)/4;if(door)st.d=q;else{if(!onlyR)st.f=q;if(!onlyF)st.r=q}
- update();if(v<=0&&delta<0||v>=cap&&delta>0)stop();else anim=requestAnimationFrame(move)}
- anim=requestAnimationFrame(move)
-}
-document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>switchMode(el.dataset.mode));
-document.querySelectorAll('[data-sign]').forEach(el=>el.onclick=()=>{st.sign=+el.dataset.sign;selectView(st.view)});
-document.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{let n=+el.dataset.t;if(n===0)st.h=0;if(n===1)st.neutral=true;if(n===2)st.h=48;update()});
-$('view').onchange=e=>selectView(+e.target.value);$('play').onclick=play;
-$('shut').onclick=()=>setQuick(0);$('half').onclick=()=>setQuick(30);$('end').onclick=()=>setQuick(st.mode==='door'?65:60);
-for(let [k,id]of Object.entries({f:'bon',r:'rear',w:'wing',d:'door',a:'yaw',h:'bump',db:'driverB',pb:'passB',rack:'rackPos',plane:'plane'}))$(id).oninput=e=>{stop();st[k]=+e.target.value;if(k==='a')st.neutral=false;if(st.mode==='cover'&&st.view===9&&(k==='r'||k==='f')&&st[k]>10){st.center=[-1380,766,0];st.sz=Math.max(5540,2900*st.aspect)}if(k==='plane')toggleView();update()};
-$('trial').onchange=e=>{stop();st.trial=e.target.checked;st.ex=st.trial||st.view===7;st.alt=st.trial;if(st.ycut)st.plane=st.alt?281:295;toggleView();update()};
-for(const k of ['alt','ex','clip'])$(k).onchange=e=>{st[k]=e.target.checked;if(k==='alt'&&st.ycut)st.plane=st.alt?281:295;toggleView();update()};
-$('fit').onclick=()=>{fit()};$('reset').onclick=()=>selectView(st.view,true);$('side').onclick=()=>{eye([0,0,st.mode==='tire'?st.sign:st.mode==='rack'&&st.view===2?-1:1]);ask()};
 function rackPair(){
  const b=2*(49*st.db+st.pb);
  return [motion.rack[b],motion.rack[b+1]];
@@ -528,9 +458,524 @@ function rackUpdate(){
  return 'D '+(st.db/16)+' in   /   P '+(st.pb/16)+' in   /   Rack '+st.rack.toFixed(1)+' mm';
 }
 document.querySelectorAll('[data-rack]').forEach(el=>el.onclick=()=>{let k=+el.dataset.rack;if(k!==1)st.db=st.pb=k===0?0:48;else st.rack=0;update()});
-
+const st={
+ mode:'body',v:'three',axle:'front',doors:'both',vis:{},current:true,look:0,light:0,
+ pitch:.15,yaw:-.9,center:[-1320,352,0],sz:5000,aspect:1,aspectRef:1.6,
+ cutSide:1,ax:2,reversed:false,clip:false,plane:0,depth:1e5,spot:null,
+ f:0,r:-6,d:0,w:60,db:48,pb:48,rack:0,sign:-1,h:48,a:0,neutral:true
+};
+const $$=s=>Array.from(document.querySelectorAll(s));
+const pressed=(q,v)=>q.setAttribute('aria-pressed',!!v);
+function setRange(el,v){
+ if(!el.disabled&&el.valueAsNumber!==v)el.value=v;
+ el.style.setProperty('--progress',(100*(v-Number(el.min))/(Number(el.max)-Number(el.min)))+'%');
+}
+const hide=(id,h=true)=>$(id).hidden=h;
+const write=(id,s)=>$(id).textContent=s;
+const choose=(attr,key)=>$$('button[data-'+attr+']').forEach(el=>pressed(el,el.dataset[attr]===String(key)));
+const mm=(v,p=2)=>Number(v).toFixed(p)+' mm',degree=x=>Number(x.toFixed(2))+'°',inch=(v,p=3)=>Number(v.toFixed(p))+'″';
+const pull=()=>9.525*(1+Math.min(st.r,0)/6);
+const tyre=()=>motion.tyres[st.sign][st.h][st.neutral?141:Math.round((st.a+35)*2)];
+const rearState=()=>motion.rear[st.sign][st.h];
+const sideName=()=>st.sign<0?'Driver':'Passenger';
+const cat={hood:'Bonnet',lens:'Headlamps',vent:'Vent blades',liner:'Tread liners',bond:'Vent bonds',duct:'Outlet duct',frontHinges:'Front hinges',cab:'Cab surround',pad:'Bonnet seat',glass:'Windshield',cockpit:'Closeouts',door:'Doors',pivot:'Door pivots',sills:'Rockers',tail:'Rear cover',brake:'Tail lamps',grille:'Grille frame',screen:'Wire mesh',muffler:'Mufflers',rearHinges:'Rear hinges',splitters:'Aero panels',rod:'Clevises',rail:'Rear rails',frame:'Chassis',radiator:'Radiator',headers:'Exhaust',base:'Mechanical',wheel:'Wheels',seats:'18″ reference',wing:'Test wing'};
+function group(p){return p.cat==='sill'?'sills':p.cat}
+const exAll=Object.keys(cat).filter(k=>k!=='seats'&&k!=='wing');
+const partsAll=exAll.join(' '),tailSet='tail brake grille screen muffler rearHinges splitters rail headers wheel sills cab glass door',noseSet='hood lens duct vent liner bond frontHinges splitters rod radiator cockpit cab pad wheel sills door glass pivot';
+const presets={
+ three:['Rear three-quarter',[-.91,.36,.88],[-1270,345,0],4780,1.80],
+ shoulder:['Rear shoulder',[-.91,.25,.89],[-3110,438,867],911,1.26,tailSet],
+ sideBody:['Side elevation',[0,0,1],[-1325,380,0],4860,2.33],
+ rear:['Rear elevation',[-1,.001,0],[-2650,365,0],2530,1.54],
+ top:['Overhead',[0,1,.00001],[-1320,360,0],5030,1.73],
+ grille:['Grille and tips',[-1,.035,.071],[-3440,411,0],524,1.61,tailSet],
+ light:['Recessed lamp',[-1,.18,.42],[-3340,386,736],422,1.15,tailSet],
+ lampCut:['Tail light section',[0,0,1],[-3368,382,748],251,1.09,'tail brake',[2,748,1,7]],
+ front:['Front three-quarter',[1,.36,.89],[-1315,327,0],4770,1.81],
+ inlet:['Air inlet',[1,.135,.012],[770,0,0],1450,2,noseSet],
+ cabEnd:['End of cab channel',[.77,.62,.88],[-939,529,696],242,1.18,'cab pad glass cockpit'],
+ vent:['Underside of vent',[.2,-1,-.3],[-217,601,737],677,1.36,'hood vent liner bond'],
+ all:['Whole car',[-.82,.32,1],[-1380,850,0],5530,1.47],
+ rearFull:['Engine cover',[-.4,.23,1],[-2935,730,172],3290,1.34],
+ rearLink:['Rear pivot',[-.22,.32,1],[-3285,53,210],311,1.45,'rail rearHinges splitters',[2,258,1,112]],
+ rearSlot:['Rear slot section',[0,0,1],[-3332,46,215],91,1.32,'rail rearHinges splitters',[2,215,1,5.7]],
+ rearLinkEnd:['Rail attachment',[.33,.26,1],[-3302,215,215],788,1.21,'rearHinges tail splitters rail frame',[2,258,1,111]],
+ rearSide:['Grille section',[0,0,1],[-3434,411,89],264,1.03,'tail grille screen muffler',[2,88.9,1,9]],
+ rearJamb:['Front of rear cover',[.55,.47,1],[-2010,265,847],731,1.14,'cab tail sills cockpit pivot frame'],
+ rearAero:['Over the diffuser',[-.06,.09,1],[-3290,164,210],969,1.47,'rearHinges tail splitters rail muffler grille screen',[2,265,1,315]],
+ frontFull:['Bonnet',[.38,.25,1],[-28,770,60],3480,1.28],
+ frontLink:['Front pin',[.29,.23,-1],[765,-59,505],119,1.08,'frontHinges splitters hood',[2,470,-1,120]],
+ frontCut:['Front pin section',[0,0,1],[770,-61,506],124,1.22,'frontHinges splitters hood',[2,506,1,3.8]],
+ seatCut:['Channel section',[0,0,1],[-934,536,696],144,1.47,'cab cockpit pad hood',[2,696,1,1.3]],
+ frontSeat:['Bonnet return',[.94,.6,1],[-928,544,704],274,1.16,'cab cockpit pad hood glass'],
+ doorView:['Both doors',[.56,.52,1],[-1275,435,0],5250,1.64],
+ inside:['Cab opening',[.14,.3,1],[-1322,486,710],2300,1.44],
+ post:['Door pivots',[1,.47,.52],[-757,350,855],486,1.23,'pivot door cab cockpit pad'],
+ noseDoor:['Bonnet and door',[-.61,.46,-1],[-754,353,845],531,1.24,'pivot door cab hood pad cockpit sills',[2,708,-1,330]],
+ lower:['Sill and rear seal',[.64,.43,1],[-1818,242,779],823,1.16,'cab door cockpit sills pivot frame'],
+ frontWheel:['Front wheel',[0,.008,-1],[-196,256,-782],1220,1.15,'wheel hood liner vent bond sills'],
+ frontLiner:['Tread cover',[-.26,.61,-1],[-80,253,-721],1230,1.12,'wheel liner bond vent sills'],
+ frontSlice:['Arch section',[1,.1,0],[0,329,-790],925,1.11,'hood wheel liner vent bond sills',[0,0,1,64]],
+ rackView:['Both fronts',[1,.02,.005],[-208,238,0],2490,1.86,'wheel hood liner sills lens vent bond',[0,60,1,10000]],
+ rackTop:['Steering plan',[0,1,.00001],[-205,210,0],2020,0.7,'wheel sills'],
+ rearWheel:['Rear wheel',[0,.015,-1],[-2747,270,-735],1300,1.15,'wheel tail sills'],
+ rearGap:['Closest approach',[.19,.05,-1],[-2481,411,-882],492,1.11,'tail wheel sills'],
+ rearSlice:['Rear section',[1,0,0],[-2472,422,-888],258,1.07,'tail wheel sills',[0,-2461,1,7]],
+ wingView:['Wing clearance',[0,.035,1],[-2950,741,0],4120,1.56,partsAll+' wing'],
+ wingRear:['Folded wing',[-.81,.44,1],[-2940,707,0],4590,1.45,partsAll+' wing'],
+ wingBase:['Support path',[-.5,.33,1],[-3420,158,191],1240,1.37,'rearHinges splitters rail wing frame']
+};
+const choices={
+ body:['three','shoulder','rear','grille','light','lampCut','sideBody','top','front','inlet','cabEnd','vent'],
+ cover:['all','rearFull','rearLink','rearSlot','rearLinkEnd','rearSide','rearJamb','rearAero','frontFull','inlet','frontLink','frontCut','frontSeat','seatCut'],
+ door:['doorView','inside','post','noseDoor','lower','all'],wing:['wingView','wingRear','wingBase'],
+ tire:{front:['frontWheel','frontLiner','frontSlice'],rack:['rackView','rackTop'],rear:['rearWheel','rearGap','rearSlice']}
+};
+const cutExtents=[[-4900,2650],[-200,2530],[-2080,2080]];
+function setSlice(ax=2,plane=0,cutSide=1,depth=1e5){
+ Object.assign(st,{ax,plane,cutSide,depth,clip:arguments.length!==0,reversed:false});
+}
+function showSlice(){
+ let el=$('plane'),[a,b]=cutExtents[st.ax];el.min=a;el.max=b;el.step=.1;
+ st.plane=clamp(st.plane,a,b);setRange(el,st.plane);
+ $('clip').checked=st.clip;choose('axis',st.ax);pressed($('flipClip'),st.reversed);pressed($('slab'),st.depth<5000);
+ write('planeO','XYZ'[st.ax]+' '+mm(st.plane,1));$('slab').textContent=st.depth<5000?mm(st.depth,0)+' slice':'Thin slice';
+}
+function layers(v){
+ const keys=(presets[v][5]||partsAll).split(' ');
+ st.vis=Object.fromEntries(Object.keys(cat).map(k=>[k,keys.includes(k)]));
+ for(const el of $$('[data-part]'))el.checked=st.vis[el.dataset.part];
+}
+function focusView(v,keep=false){
+ st.v=v;$('view').value=v;
+ let [heading,dir,center,w,ratio,parts,clip]=presets[v];
+ dir=dir.slice();center=center.slice();clip=clip&&clip.slice();
+ if(st.mode==='tire'&&st.axle!=='rack'&&st.sign===1){
+  dir[2]*=-1;center[2]*=-1;
+  if(clip&&clip[0]===2){clip[1]*=-1;clip[2]*=-1}
+ }
+ if(st.mode==='door'&&st.doors==='d'&&v!=='all'){dir[2]*=-1;center[2]*=-1;if(clip&&clip[0]===2){clip[1]*=-1;clip[2]*=-1}}
+ if(!keep){
+  layers(v);
+  setSlice(...(clip||[]));
+  if(clip)$('cut').open=false;
+ }
+ eye(dir);st.center=center;st.aspectRef=ratio;st.sz=w*Math.max(1,st.aspect/ratio);
+ st.tracker=null;showSlice();update();
+}
+function menu(key){
+ const options=st.mode==='tire'?choices.tire[st.axle]:choices[st.mode];
+ $('view').replaceChildren(...options.map(k=>new Option(presets[k][0],k)));
+ focusView(options.includes(key)?key:options[0])
+}
+function say(rows,message,warn=false,note=''){
+ const q=$('report');q.replaceChildren();
+ for(const [label,x,bad] of rows){
+  const r=document.createElement('div'),n=document.createElement('span'),v=document.createElement('b');
+  n.textContent=label;v.textContent=x;r.className='line'+(bad?' alert':'');r.append(n,v);q.append(r)
+ }
+ write('message',message);hide('message',!message);$('message').classList.toggle('alert',Boolean(warn));
+ write('note',note);hide('note',!note);hide('numbers',!rows.length&&!message&&!note)
+}
+function head(title,intro,label){
+ write('subject',title);write('intro',intro);hide('intro',!intro);write('dataLabel',label);hide('dataLabel',!label)
+}
+function warn(text){hide('warnTag',!text);write('warnTag',text||'')}
+function gap(a,max=15){return a<=.002?'Contact':a>=max-.0001?'≥ '+mm(max,0):mm(a)}
+function rearText(){
+ return st.r<-5.999?'Closed':st.r<=0?mm(pull(),2)+' aft':degree(st.r)
+}
+function setPlaybar(type,half='30°',end='60°'){
+ hide('slideEnd',type==='front'||type==='door');write('half',half);write('end',end)
+}
+function detailTrack(){
+ let offset=[0,0,0],factor=1;
+ if(st.v==='rearSide'){
+  const point=[-3442,411.48,88.9],q=pt(point,transforms().Cover),dx=add(q,point,-1);
+  offset=mul(dx,.5);factor=Math.max(1,(Math.abs(dx[0])+126)/264,(Math.abs(dx[1])+229)/255);
+ }else if(st.v==='rearSlice'||st.v==='rearGap'){
+  const p=rearState(),shift=p[15]+2472,dy=p[16]-422;
+  offset=[shift,dy,0];
+  if(st.v==='rearSlice'&&st.ax===0&&st.clip)st.plane=Number((p[15]+3.9).toFixed(1));
+ }else return;
+ if(!st.tracker)st.tracker={offset:[0,0,0],factor:1};
+ st.center=add(add(st.center,offset),st.tracker.offset,-1);
+ st.sz=clamp(st.sz*factor/st.tracker.factor,19,15000);
+ st.tracker={offset,factor};
+ if(st.v==='rearSlice')showSlice();
+}
+const focusedMotion=()=>st.mode==='wing'?'rear':st.mode==='door'?'door':(st.v.startsWith('rear')?'rear':st.v==='all'?'both':'front');
+function bodyReport(){
+ hide('showCut',!['light','lampCut','cabEnd'].includes(st.v));write('showCut',st.v==='lampCut'?'See lamp':st.v==='cabEnd'?'Channel section':'See section');
+ const v=st.v;
+ const compare=['three','shoulder','rear','top','sideBody'].includes(v);
+ hide('compare',!compare);hide('lightRow',st.look===1);
+ choose('look',st.look);choose('shoulder',+st.current);
+ write('lightO',degree(st.light));setRange($('light'),st.light);
+ const views={shoulder:'inspectSh',grille:'inspectGr',light:'inspectLt'};
+ for(let [k,id]of Object.entries(views))pressed($(id),v===k);
+ let tag='H8   ·   '+['Gloss red','Clay','Zebra'][st.look];
+ if(compare)tag=(st.current?'H8':'Before smoothing')+'   ·   '+['Gloss red','Clay','Zebra'][st.look];
+ if(v==='grille'){
+  head('Stainless grille','Three flat pieces hold the mesh from the front.','Grille dimensions');
+  say([['Outer frame','14 × 5⅝″'],['Corner radius','1⅞″'],['Frame and rings','⅛″ thick'],['Exhaust openings','Ø 4″'],['Tip projection','¾″']],
+   'The wire mesh is welded to the back of the frame and both rings. The grille lifts with the cover.',false,'The mufflers sit ½″ farther forward than the reference CAD. The opening size is measured through the rings.');
+ }else if(v==='light'||v==='lampCut'){
+  head('Recessed tail light','One flat red lens on each side.','Lamp position');
+  say([['Reference lamp','Betts SR4FG453S'],['Grommet opening','Ø 4½″'],['Spacing','1,496 mm'],['Above chassis datum','380 mm']],
+   v==='lampCut'?'The skin turns into a 4½″ opening. The red lens sits in front of the housing, inside the recess.':'The flat lens sits below the surrounding paint. Choose Tail light section to inspect the pocket.',false,'The modeled grommet and installed lens height are provisional until a sample is measured.');
+ }else if(v==='cabEnd'){
+  head('Cab channel','The U-shaped return and its support strip continue to the edge of the cab.','Bonnet support');
+  say([['Nominal panel gap','⅛″'],['Strip width','¼″'],['Closest rigid gap','1.48 mm']],
+   'The bonnet is hidden here. In Covers, select Bonnet return to watch the lip leave the channel.',false,'The minimum gap is between hard surfaces with the bonnet closed. The compressed strip sits between the parts.');
+ }else if(v==='vent'){
+  head('Louver panel','The tread liner bonds around the vent opening below the recessed blades.','');
+  say([],'The inner edge stays open. Use Tires to inspect the wheel through steering and bump.');
+ }else if(v==='front'||v==='inlet'){
+  head('Bonnet hinges','Two small pins just outside the radiator inlet.','Splitter mounts');
+  say([['Pin centers','1,012 mm apart'],['Height above splitter','12 mm'],['Pin diameter','¼″'],['Base footprint','33.6 × 32 mm']],
+   'The pins leave the center of the inlet open. Select Front pin in Covers for the moving detail.',false,'The splitter is unchanged. Attachment holes and loads still need to be resolved.');
+ }else{
+  head('Rear shoulder',v==='shoulder'?'Switch between the two surfaces at the same camera angle.':'Compare the previous shoulder with the new blend under the same light.','Section behind the wheel');
+  say([['Local radius before','109–276 mm'],['Local radius after','176–201 mm'],['Largest surface change','3.45 mm']],
+   st.look===2?'Move the light to see how the reflection bands cross the shoulder. Check the broad outer roll separately from the inner fastback crease.':'The outer shoulder rolls into the side more gradually. The wheel opening, tail lamps and fastback crease stay in place.',false,
+   'Radii are sampled across the marked part of the shoulder at X = −3,170 mm. The comparison changes only this blend on both sides.');
+ }
+ return tag
+}
+function interp(x,s){
+ let i=s.findIndex(t=>t>=x);
+ if(i<=0)return i===0?[0,0,0]:[s.length-1,s.length-1,0];
+ return [i-1,i,(x-s[i-1])/(s[i]-s[i-1])]
+}
+function joint(q,d=st.d,f=st.f){
+ const j=motion.joint,[a,b,u]=interp(d,j.door),[c,h,v]=interp(f,j.front);
+ const col=i=>j[q][i][c]*(1-v)+j[q][i][h]*v;
+ return col(a)*(1-u)+col(b)*u
+}
+function coverReport(){
+ const which=focusedMotion(),front=which!=='rear',back=which!=='front',v=st.v;
+ const i=Math.round(st.f*4),j=Math.round((st.r+6)*4),q=motion;
+ setPlaybar(which);hide('bonRow',!front);hide('rearRow',!back);
+ const conflicts=[];
+ if(front&&q.rad[i]<.001)conflicts.push('duct');
+ if(front&&q.clevis[i]<.001)conflicts.push('clevis');
+ const hits=conflicts.length>0;
+ const exclusion='The existing rod clevis touches the bonnet to about 21½°. The radiator outlet duct touches the radiator to about 4°. Both were left as supplied.';
+ const closed='The revised sockets clear the bonnet. The splitter and diffuser stay fixed.';
+ const desc='Pull the cover back ⅜″, then tilt about the line through both pins.';
+ const rrows=[['Cab to cover',gap(q.rcab[j])],['Ring to tip',gap(q.ring[j],12)],['Rear tire',gap(q.rtyre[j])],['Diffuser to moving parts',gap(q.diff[j])]];
+ const frows=[['Cab to bonnet',st.f===0?'1.48 mm':gap(q.fcab[i])],['Door socket',gap(q.socket[i])],['Tire at ride height',gap(q.ftyre[i])],['Radiator mount',gap(q.stand[i])]];
+ if(which==='both'){
+  head('Open both covers',desc,'Current gaps');
+  say([['Front to cab',frows[0][1]],['Bonnet to socket',frows[1][1]],['Rear to cab',rrows[0][1]],rrows[1],rrows[3]],hits?'Known front contact at the '+conflicts.join(' and ')+'.':closed,hits,exclusion)
+ }else if(front){
+  const pin=v==='frontLink'||v==='frontCut',seat=v==='frontSeat'||v==='seatCut';
+  head(pin?'Front pivot':seat?'Bonnet return':'Bonnet motion',pin?'The shoe rotates about a ¼″ pin 12 mm above the splitter.':seat?'Watch the downturned edge lift out of the channel.':'The bonnet rotates forward with the liners and louver panels attached.','Current gaps');
+  const rows=pin?[['Bonnet to fixed mount',gap(q.hinge[i])],['Pin spacing','1,012 mm'],['Base footprint','33.6 × 32 mm']]:frows;
+  rows.push(['Bonnet to clevis',gap(q.clevis[i]),q.clevis[i]<.001],['Duct to radiator',gap(q.rad[i]),q.rad[i]<.001]);
+  say(rows,hits?'Known front contact at the '+conflicts.join(' and ')+'.':closed,hits,exclusion+(pin?' Splitter shown undrilled.':''))
+ }else if(v==='rearSide'){
+  head('Tip clearance','Longitudinal cut through one exhaust tip. The muffler stays fixed.','Current gaps');
+  say([['Ring to trimmed tip',gap(q.ring[j],12)],['Mesh to exhaust',gap(q.grid[j],12)],['Pocket to exhaust',gap(q.wall[j],12)],['Ring with old tip length',gap(q.uncut[j],12),q.uncut[j]<=.001]],
+   'The ring passes the end of the tip at about 2.4°. The closest gap to the ring is 7.36 mm at 2°.',false,'The modeled tip projects ¾″. The old tip length is shown as a numerical comparison only.')
+ }else{
+  const slot=v==='rearLink'||v==='rearLinkEnd'||v==='rearSlot',aero=v==='rearAero';
+  head(slot?'Slotted rear pivot':aero?'Fixed diffuser':v==='rearJamb'?'Cab clearance':'Engine cover',desc,'Current gaps');
+  let rows=rrows.slice();
+  if(slot)rows.unshift(['Aft movement',mm(pull(),3)]);
+  if(aero)rows=[['Cover skin to diffuser',gap(q.bodyDiff[j],12)],rrows[3],['Fixed bracket to diffuser','5.56 mm'],rrows[2]];
+  if(v==='rearJamb')rows.splice(1,0,['Rocker',gap(q.rrock[j])]);
+  say(rows,'The cab sets the slot length. Its closest gap is 2.31 mm at about 6.6° of lift.',false,slot?'The pin is gold in this view. The guide attaches at the end of the lower chassis rail. The motion assumes both pins stay at the aft stops while tilting.':'The diffuser stays in place. The wing is hidden here. Use Wing to see why the uprights must fold first.')
+ }
+ if(hits&&v!=='frontSeat'&&v!=='seatCut'&&v!=='frontCut'&&v!=='frontLink')warn('Known contact · '+conflicts.join(' + '));
+ return [front?'Bonnet '+degree(st.f):'',back?'Rear '+rearText().toLowerCase():''].filter(Boolean).join('   ·   ')
+}
+function doorReport(){
+ let i=Math.round(st.d*4),j=Math.round(st.f*4),q=motion;
+ const active=st.doors==='both'?'Both doors':st.doors==='d'?'Driver door':'Passenger door';
+ const hw=joint('hardware'),pan=joint('panels');
+ hide('doorRow',false);hide('bonRow',false);hide('rearRow',true);
+ setPlaybar('door','30°','65°');choose('doors',st.doors);
+ head(active,'Set the bonnet and door angles independently to check the leading edge.','Current gaps');
+ say([['Door to bonnet',gap(pan,12)],['Moving hinge to bonnet',gap(hw,12)],['Fixed socket to bonnet',gap(q.socket[j])],['Door to cab',gap(q.toCab[i])],['Door to rocker',gap(q.toSill[i])],['Front closeout',gap(q.toPanel[i])]],
+ 'The revised sockets move the pivot line forward and inward to clear the opening bonnet.',false,'The old 18″ seat references are hidden. They overlap the door glass. The installed 15″ seats still need a separate fit check. Door and bonnet gaps interpolate the sampled motion.');
+ return active+' '+degree(st.d)+'   ·   Bonnet '+degree(st.f)
+}
+function wingReport(){
+ const k=st.r<0?Math.round((st.r+6)*8/6):8+Math.round(st.r*4);
+ const {support,post,chord,tilts}=motion.wing;
+ const test=i=>Math.min(support[i],post[st.w][i],chord[st.w][i]);
+ let low=Infinity,first=-1;
+ for(let i=0;i<tilts.length;i++){let g=test(i);if(g<low)low=g;if(first===-1&&g<=.002)first=i}
+ const hit=test(k)<=.002,blocked=first!==-1&&k>=first;
+ head('Wing clearance','Fold the wing first. Then pull and lift the rear cover.','Assumed wing envelope');
+ setPlaybar('rear');hide('rearRow',false);hide('bonRow',true);
+ $$('[data-fold]').forEach(q=>pressed(q,+q.dataset.fold===st.w));
+ let rows=[['Moving uprights',gap(post[st.w][k],50),post[st.w][k]<6.35],['Wing section',gap(chord[st.w][k],50),chord[st.w][k]<6.35],['Fixed supports',gap(support[k],50),support[k]<6.35],['Least gap to 60°',gap(low,50),low<6.35]];
+ if(first>=0)rows.push(['First contact','≈ '+degree(tilts[first]),true]);
+ if(blocked)warn(hit?'Wing contact':'Past first contact');
+ say(rows,first>=0?(blocked?'The cover has reached or passed a contact point. ':'The cover cannot reach 60° at this setting. ')+'Try a 60° fold.':low<6.35?'The modeled gap falls below ¼″.':'At a 60° fold the cover clears the uprights by 31.85 mm at full lift. Allow about 1.11 m behind the diffuser.',first>=0||low<6.35,'Reference only. The 1,920 × 300 × 65 mm wing envelope and uprights are omitted from the STEP files. The pivot is 111 mm aft of the diffuser lip.');
+ return 'Fold '+degree(st.w)+'   ·   Cover '+rearText().toLowerCase()
+}
+function tireReport(){
+ const rack=st.axle==='rack',rear=st.axle==='rear',s=st.sign;
+ choose('axle',st.axle);choose('sign',s);hide('wheelSide',rack);hide('single',rack);hide('rackPanel',!rack);
+ if(rack){
+  head('Shared steering rack','Set both front suspension heights, then move the rack.','Painted arch');
+  const tag=rackUpdate();
+  if($('message').classList.contains('alert'))warn($('message').textContent.includes('contact')?'Arch contact':'Below ¼″ target');
+  return tag
+ }
+ const max=rear?96:48,range=rear?32:16,amt=st.h/range;
+ $('bump').max=max;setRange($('bump'),st.h);write('boT',inch(amt,5));hide('yawRow',rear);
+ write('neutral',rear?'Closest gap':'Centered');
+ $$('[data-t]').forEach(el=>pressed(el,[st.h===0,rear?st.h===57:st.neutral,st.h===max][+el.dataset.t]));
+ if(rear){
+  const pose=rearState(),a=motion.rear[s],g=pose[12],m=s<0?11.07039979:10.30103666;
+  if(st.vis.tail)st.spot=pose.slice(15,18);
+  head('Rear suspension','The wheel follows the suspension geometry from ride height to 3″ of bump.','Tire to rear cover');
+  say([['Current gap',mm(g)],['Least gap',mm(m)],['Gap at full bump',mm(a[96][12])],['Inboard travel',mm(pose[13])],['Camber',degree(pose[14])]],
+    'The closest approach is at '+inch((s<0?44.9124184:45.1753317)/25.4,2)+' of bump. Both sides keep more than ¼″ of modeled clearance.',false,
+    'The gold ring marks the nearest point on the cover, even when hidden. Positions use 1⁄32″ increments. The current gap uses the reimported rear panel.');
+ }else{
+  const p=tyre(),g=p[12],lower=p[13],u=p[15],q=motion.bounds[s][st.h];
+  setRange($('yaw'),st.neutral?Math.round(u*2)/2:st.a);
+  write('yo',degree(Math.abs(u))+(Math.abs(u)>.002?(u<0?' in':' out'):'')+(st.neutral?' · center':''));
+  const lim=key=>q[key]===undefined?'Clear to 35°':degree(Math.abs(q[key]));
+  head('Front suspension','Steer one front wheel relative to straight ahead. The painted arch is unchanged.','Rigid tire gaps');
+  const dir=u<0?'in':'out',hit=g<-.03||q[dir+'0']!==undefined&&Math.abs(u)+.001>=Math.abs(q[dir+'0']);
+  let msg=hit?'The tire reaches the painted arch. The inner liner still clears.':g<.15?'At the approximate limit of the painted arch.':g<6.35?'The gap to the painted arch is below ¼″.':'Both the liner and painted opening clear by at least ¼″ here.';
+  if(g<6.35||hit){
+   const pos=motion.contact[s][st.h][dir+(hit?'0':'6')];
+   if(pos&&st.vis.hood){st.spot=pos;msg+=' The gold ring shows the first '+(hit?'contact.':'¼″ position.')}
+   warn(hit?'Arch contact':'Below ¼″ target');
+  }
+  say([['Painted arch',g<-.03?'Contact':g<.15?'At limit':'≈ '+mm(g,1),g<6.35],['Tread liner','≥ '+mm(Math.floor(lower*10)/10,1)],['First touch inward',lim('in0')],['First touch outward',lim('out0')]],
+   msg,hit||g<6.35,'The arch gap is a signed surface estimate. The liner uses a conservative sampled bound. The wishbones and tie rod set the wheel path.')
+ }
+ return sideName()+'   ·   '+inch(amt,5)+' bump'
+}
+function update(){
+ const mode=st.mode,body=mode==='body',tire=mode==='tire',motionMode=!body&&!tire,wing=mode==='wing',door=mode==='door';
+ choose('mode',mode);
+ hide('bodyPanel',!body);hide('motionPanel',!motionMode);hide('tirePanel',!tire);
+ hide('doorBar',!door);hide('doorRow',!door);hide('wingBar',!wing);hide('wingRow',!wing);
+ warn('');st.spot=null;
+ detailTrack();
+ const cov=mode==='cover',all=st.v==='all',aft=cov&&focusedMotion()!=='front';
+ hide('events',!aft);hide('allOpen',!all);if(cov)choose('doors',st.doors);
+ if(cov&&all)hide('doorRow',false);
+ if(cov&&all&&st.d!==0)hide('doorBar',false);
+ if(aft){
+  write('eventOne','Tip gap · 2°');write('eventTwo','Cab gap · 6.6°')
+ }
+ if(motionMode){
+  for(const [id,value] of [['bon',st.f],['rear',st.r],['door',st.d],['wing',st.w]]){
+   setRange($(id),value);write(id+'O',id==='rear'?rearText():degree(value))
+  }
+ }
+ const tag=({body:bodyReport,cover:coverReport,door:doorReport,wing:wingReport,tire:tireReport})[mode]();
+ write('angleTag',tag+(cov&&all&&st.d>0?'  ·  Doors '+degree(st.d):''));ask();
+}
+function stopPlay(){paused=true;cancelAnimationFrame(anim);write('play','Play');pressed($('play'),false)}
+function switchMode(mode){
+ stopPlay();
+ Object.assign(st,{mode,current:true,look:0,light:0,f:0,d:0,r:-6,w:60,doors:'both',spot:null,sign:-1,axle:'front',h:48,a:0,neutral:true});
+ if(mode==='door')st.d=65;
+ if(mode==='wing')st.r=60;
+ $('controls').scrollTop=0;menu()
+}
+function poseButton(x){
+ stopPlay();const kind=focusedMotion();
+ if(kind==='door'){st.d=x<0?0:x===60?65:x}
+ if(kind==='rear'||kind==='both')st.r=x;
+ if(kind==='front'||kind==='both')st.f=Math.max(0,x);
+ if(x<0&&kind==='both')st.d=0;
+ update()
+}
+function play(){
+ if(!paused){stopPlay();return}
+ let kind=focusedMotion(),rear=kind==='rear'||kind==='both',front=kind==='front'||kind==='both',door=kind==='door';
+ const last=door?65:60,first=rear?-6:0;
+ let pos=door?st.d:rear?st.r:st.f;
+ let end=pos>=last-.25?first:last;
+ let from=performance.now(),hold=Math.max(160,Math.abs(end-pos)*95);
+ const alternate=kind==='both'&&Math.abs(st.f-Math.max(0,pos))>.26;
+ const initial=st.f;if(alternate)hold=Math.max(hold,Math.abs(Math.max(0,end)-initial)*95);
+ paused=false;write('play','Pause');pressed($('play'),true);
+ const tick=t=>{
+  if(paused)return;
+  const h=clamp((t-from)/hold,0,1),x=Math.round((pos+(end-pos)*h)*4)/4;
+  if(rear)st.r=x;if(front)st.f=alternate?Math.round((initial+(Math.max(0,end)-initial)*h)*4)/4:Math.max(0,x);
+  if(door)st.d=x;
+  update();
+  if(h<1)anim=requestAnimationFrame(tick);else stopPlay()
+ };
+ anim=requestAnimationFrame(tick)
+}
+function selectAxle(a){
+ const h=st.axle==='rear'?st.h/2:st.h;
+ st.axle=a;st.h=a==='rear'?Math.round(h*2):Math.round(h);
+ if(a==='rear'){st.h=57;st.sign=1}
+ if(a==='front'){st.neutral=true;st.a=0}
+ menu()
+}
+function connect(){
+ for(const [key,title]of Object.entries(cat)){
+  const l=document.createElement('label'),k=document.createElement('input');
+  k.type='checkbox';k.dataset.part=key;l.className='check';
+  l.append(k,document.createTextNode(title));$('show').append(l);
+  k.onchange=()=>{st.vis[key]=k.checked;update()}
+ }
+ for(const el of $$('[data-mode]'))el.onclick=()=>switchMode(el.dataset.mode);
+ for(const el of $$('[data-look]'))el.onclick=()=>{st.look=+el.dataset.look;update()};
+ for(const el of $$('[data-shoulder]'))el.onclick=()=>{st.current=!!(+el.dataset.shoulder);update()};
+ $('showCut').onclick=()=>{
+  if(st.v==='cabEnd'){switchMode('cover');focusView('seatCut')}else focusView(st.v==='light'?'lampCut':'light')
+ };
+ $('eventOne').onclick=()=>{stopPlay();st.r=2;focusView('rearSide')};
+ $('eventTwo').onclick=()=>{stopPlay();st.r=6.640625;focusView('rearJamb')};
+ $('allOpen').onclick=()=>{stopPlay();Object.assign(st,{f:60,r:60,d:65,doors:'both'});focusView('all')};
+ for(const [k,v]of Object.entries({inspectSh:'shoulder',inspectGr:'grille',inspectLt:'light'}))$(k).onclick=()=>focusView(v);
+ for(const [k,v]of Object.entries({light:'light',bon:'f',rear:'r',door:'d',wing:'w',bump:'h',yaw:'a',driverB:'db',passB:'pb',rackPos:'rack'})){
+  $(k).oninput=e=>{stopPlay();st[v]=e.target.valueAsNumber;if(k==='yaw')st.neutral=false;update()}
+ }
+ $$('[data-fold]').forEach(el=>el.onclick=()=>{stopPlay();st.w=+el.dataset.fold;update()});
+ $$('[data-doors]').forEach(el=>el.onclick=()=>{st.doors=el.dataset.doors;focusView(st.v,true)});
+ $$('[data-axle]').forEach(el=>el.onclick=()=>selectAxle(el.dataset.axle));
+ $$('[data-sign]').forEach(el=>el.onclick=()=>{st.sign=+el.dataset.sign;focusView(st.v)});
+ $$('[data-t]').forEach(el=>el.onclick=()=>{
+  if(+el.dataset.t===1){if(st.axle==='rear')st.h=57;else{st.neutral=true;st.a=0}}
+  else st.h=+el.dataset.t===0?0:st.axle==='rear'?96:48;
+  update()
+ });
+ $$('[data-axis]').forEach(el=>el.onclick=()=>{
+  let axis=+el.dataset.axis;setSlice(axis,Math.round(st.center[axis]),camera()[2][axis]<-.02?-1:1,st.depth);
+  showSlice();ask()
+ });
+ $$('#pickers button').forEach((el,j)=>el.onclick=()=>{
+  let x=rackPair()[j>>1][j%2===0?3:0];
+  st.rack=Math.sign(x)*(j%2===0?Math.floor(Math.abs(x)*10):Math.ceil(Math.abs(x)*10))/10;update()
+ });
+ $('clip').onchange=()=>{st.clip=$('clip').checked;if(st.clip){st.cutSide=camera()[2][st.ax]<-.02?-1:1;st.reversed=false}showSlice();ask()};
+ $('plane').oninput=()=>{st.clip=true;st.plane=$('plane').valueAsNumber;showSlice();ask()};
+ $('slab').onclick=()=>{st.clip=true;st.depth=st.depth<5000?1.e5:40;showSlice();ask()};
+ $('flipClip').onclick=()=>{st.clip=true;st.reversed=!st.reversed;showSlice();ask()};
+ $('restore').onclick=()=>{layers(st.v);update()};
+ $('view').onchange=e=>{stopPlay();focusView(e.target.value)};
+ $('side').onclick=()=>{const sign=st.mode==='tire'&&st.axle!=='rack'?st.sign:Math.cos(st.yaw)<-.01?-1:1;eye([0,0,sign]);ask()};
+ $('fit').onclick=()=>fit();$('reset').onclick=()=>{stopPlay();focusView(st.v)};
+ $('play').onclick=play;$('shut').onclick=()=>poseButton(-6);$('slideEnd').onclick=()=>poseButton(0);$('half').onclick=()=>poseButton(30);$('end').onclick=()=>poseButton(60);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlay()});
+ const root=document.querySelector('main');
+ function expand(val){
+  root.classList.toggle('expanded',val);let t=(val?'Show controls':'Expand model');
+  $('expand').title=t;$('expand').setAttribute('aria-label',t);
+  $('fsPath').setAttribute('d',val?'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
+  pressed($('expand'),val);requestAnimationFrame(size)
+ }
+ $('expand').onclick=()=>expand(!root.classList.contains('expanded'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('markSheet').hidden)cancelSketch();else expand(false)}});
+ cv.addEventListener('webglcontextlost',e=>{
+  e.preventDefault();stopPlay();loaded=false;hide('status',false);$('status').querySelector('h2').textContent='Graphics paused';
+  write('fail','Reload this page to free up graphics memory and reopen the model.')
+ });
+}
+let shots=[],markNow=null,backdrop=null,ink='#064bf4',captureTitle;
+const notes=$('notes'),g=notes.getContext('2d');
+function resizeSketch(){
+ if(!backdrop)return;
+ const s=Math.min($('capture').clientWidth/notes.width,$('capture').clientHeight/notes.height);
+ notes.style.width=notes.width*s+'px';notes.style.height=notes.height*s+'px'
+}
+function repaint(){
+ if(!backdrop)return;
+ g.drawImage(backdrop,0,0);
+ for(const pen of shots){
+  g.strokeStyle=g.fillStyle=pen.ink;g.lineWidth=pen.width;g.lineCap='round';g.lineJoin='round';
+  const t=pen.pts;
+  g.beginPath();g.arc(t[0][0],t[0][1],pen.width/2,0,2*PI);g.fill();
+  if(t.length>1){
+   g.beginPath();g.moveTo(...t[0]);for(let i=1;i<t.length;i++)g.lineTo(...t[i]);g.stroke()
+  }
+ }
+ $('undo').disabled=!shots.length;
+}
+function cancelSketch(){
+ if(!backdrop)return;
+ hide('markSheet');backdrop.width=1;backdrop=null;
+ notes.width=notes.height=1;shots.length=0;markNow=null;
+ document.querySelector('main').inert=false;$('annotate').focus({preventScroll:true})
+}
+function selectInk(s){ink=s;choose('ink',s)}
+function sketch(){
+ if(!loaded)return;
+ stopPlay();active.clear();
+ const w=cv.width,h=cv.height,q=Math.max(1,w/1550);
+ const font=Math.max(15,Math.round(19*q)),bar=font*4;
+ notes.width=w;notes.height=h+bar;
+ const bg=document.createElement('canvas');bg.width=w;bg.height=notes.height;backdrop=bg;
+ const c=bg.getContext('2d');
+ let grad=c.createRadialGradient(w*.44,h*.34,w*.03,w*.44,h*.34,Math.max(w,h)*.83);
+ grad.addColorStop(0,'#fafbfc');grad.addColorStop(.54,'#edf1f3');grad.addColorStop(1,'#dce3e7');
+ c.fillStyle=grad;c.fillRect(0,0,w,h);draw();c.drawImage(cv,0,0);
+ if(!$('witness').hidden&&st.spot){
+  const [x,y]=pointOnScreen(st.spot);
+  c.beginPath();c.arc(w*x,h*y,q*13,0,Math.PI*2);c.lineWidth=4*q;c.strokeStyle='#ffe571';c.stroke()
+ }
+ c.fillStyle='#172c37';c.fillRect(0,h,w,bar);
+ const label=presets[st.v][0];
+ const small=v=>Math.round(v*10)/10;
+ captureTitle='Study 10 H8 · '+label+' · '+$('angleTag').textContent.replace(/^H8\s+·\s+/,'');
+ let details=['View '+small(st.yaw/rad)+'° / '+small(st.pitch/rad)+'°','Center '+st.center.map(Math.round).join(', '),'Width '+Math.round(st.sz)+' mm'];
+ if(st.mode==='body')details.push('Light '+st.light+'°');
+ if(st.clip)details.push('Cut '+'XYZ'[st.ax]+' '+small(st.plane));
+ if(st.mode==='tire'&&st.axle==='front')details.push('Steer '+small(tyre()[15])+'°');
+ c.fillStyle='#f9fafb';c.font='600 '+font+'px sans-serif';
+ c.fillText(captureTitle,font,h+font*1.65,w-font*2);
+ c.font='500 '+Math.round(.85*font)+'px sans-serif';c.fillStyle='#c1d5dc';
+ c.fillText(details.join('  ·  '),font,h+font*3.05,w-font*2);
+ shots.length=0;markNow=null;hide('markSheet',false);document.querySelector('main').inert=true;
+ const shareable=!!(navigator.share&&navigator.canShare&&matchMedia('(pointer:coarse)').matches);
+ hide('sendPic',!shareable);write('markNote',shareable?'Draw on the picture, then save or share it.':'Draw on the picture, then save a copy.');resizeSketch();repaint();selectInk(ink);$('cancelMark').focus({preventScroll:true})
+}
+function inkPoint(e){let r=notes.getBoundingClientRect();return [(e.clientX-r.x)*notes.width/r.width,(e.clientY-r.y)*notes.height/r.height]}
+function storePicture(blob,file){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=file;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+async function saveSketch(share=false){
+ const name='Study 10 H8 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
+ $('saveMark').disabled=$('sendPic').disabled=true;
+ try{
+  const blob=await new Promise(ok=>notes.toBlob(ok,'image/png'));if(!blob)throw Error('No capture');
+  const obj={files:[new File([blob],name,{type:'image/png'})]};
+  if(share&&navigator.share&&navigator.canShare&&navigator.canShare(obj)&&matchMedia('(pointer:coarse)').matches){
+   try{await navigator.share(obj);write('markNote','Picture sent to the selected destination.');return}
+   catch(e){if(e.name==='AbortError'){write('markNote','Sharing canceled. Your marks are still here.');return}}
+  }
+  storePicture(blob,name);write('markNote','Check Downloads for the picture. Share it in this chat to describe changes.')
+ }catch(e){write('markNote','Could not save this view. Take a screenshot to keep your drawing.')}
+ finally{$('saveMark').disabled=$('sendPic').disabled=false}
+}
+function hookInk(){
+ $('annotate').onclick=sketch;$('cancelMark').onclick=cancelSketch;
+ $('undo').onclick=()=>{markNow=null;shots.pop();repaint()};
+ $('saveMark').onclick=()=>saveSketch(false);$('sendPic').onclick=()=>saveSketch(true);
+ for(let el of $$('[data-ink]')){el.style.setProperty('--color',el.dataset.ink);el.onclick=()=>selectInk(el.dataset.ink)}
+ notes.onpointerdown=e=>{
+  if(markNow||e.button!==0)return;
+  e.preventDefault();notes.setPointerCapture(e.pointerId);markNow={id:e.pointerId,ink,width:Math.max(3,notes.width/notes.clientWidth*4),pts:[inkPoint(e)]};
+  shots.push(markNow);repaint()
+ };
+ notes.onpointermove=e=>{
+  if(markNow&&e.pointerId===markNow.id){let pts=e.getCoalescedEvents?.();for(let z of (pts?.length?pts:[e]))markNow.pts.push(inkPoint(z));repaint()}
+ };
+ notes.onpointerup=notes.onpointercancel=notes.onlostpointercapture=e=>{if(markNow&&e.pointerId===markNow.id)markNow=null};
+ new ResizeObserver(resizeSketch).observe($('capture'));
+}
+connect();hookInk();
 await boot();
 }
-
 </script>
 </body></html>
