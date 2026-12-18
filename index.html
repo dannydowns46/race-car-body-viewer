@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study 10 · H7 — Cover motion</title>
+<style>
+:root{color-scheme:light;--sheet:#fff;--paper:#f6f8f9;--ink:#182f3a;--muted:#4d6570;--border:#d5dfe3;--active:#0c6d72;--hint:#e3f2f0;--error:#a82a17;--tint:#fff0e8;--accent:#cc221b;--shadow:#142e3b12;--light:#fafcfc;--shade:#d6e0e5}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sheet:#18242c;--paper:#111c22;--ink:#e7f0f2;--muted:#adbec6;--border:#354a55;--active:#7bddd6;--hint:#243c3e;--error:#ffb69e;--tint:#3f2722;--accent:#ff7269;--shadow:#0002;--light:#435563;--shade:#25333c}}
+*{box-sizing:border-box}body,html{height:100%;margin:0}body{font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}main{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:-.3px;font-weight:600}header{display:flex;gap:15px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px 22px;background:var(--sheet);border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:18px}.mark{font-weight:700;letter-spacing:1.4px;font-size:12px;border-left:5px solid var(--accent);padding:3px 0 3px 10px}button,select,input{font:inherit;color:inherit;accent-color:var(--active)}button,select{min-height:34px;padding:6px 13px;border:1px solid var(--border);border-radius:7px;background:var(--sheet);cursor:pointer}button{font-weight:500}button[aria-pressed=true]{color:var(--active);background:var(--hint);border-color:var(--active);font-weight:600}button:hover,select:hover{border-color:var(--active)}button:disabled{opacity:.52}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--active);outline-offset:2px}nav,.buttons,.cluster,.navset{display:flex;gap:6px;flex-wrap:wrap}.cluster{align-items:center}.layout{display:grid;grid-template-columns:minmax(0,1fr) 344px;min-height:0}#stage{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 52% 40%,var(--light) 0%,var(--shade) 120%)}#cad{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab;outline-offset:-4px}#cad:active{cursor:grabbing}
+#dock{position:absolute;left:15px;right:15px;top:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;align-items:flex-start;flex-wrap:wrap}#dock>*{pointer-events:auto}#dock button,#dock select{box-shadow:0 2px 7px var(--shadow);font-size:13px}#view{max-width:100%;font-weight:600}#status{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;gap:15px;text-align:center;background:var(--paper);padding:20px;z-index:5}#status [role=alert]{max-width:520px}#footnote{position:absolute;bottom:11px;left:15px;right:15px;display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;align-items:flex-end;pointer-events:none;color:var(--muted);font-size:12px}#footnote span{border-radius:6px;padding:5px 8px;background:var(--sheet)}aside{background:var(--sheet);border-left:1px solid var(--border);overflow:auto}section{padding:16px 18px}section+section{border-top:1px solid var(--border)}h2{font-size:16px;letter-spacing:-.2px;margin-bottom:6px}label{display:flex;align-items:center;gap:8px;cursor:pointer;line-height:1.4}input[type=checkbox]{margin:0;width:16px;height:16px;flex:none}input[type=range]{width:100%;margin:5px 0 8px;height:19px;cursor:pointer}output{font-weight:650;color:var(--active);white-space:nowrap}.row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.slider{font-weight:600;margin:10px 0 0}.small{font-size:13px;line-height:1.47;color:var(--muted)}.buttons button{flex:1;font-size:13px;padding:5px 9px;min-width:56px}.navset{margin:10px 0 5px}.navset button{font-size:13px}.check{display:grid;gap:9px}.toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.toggles label{font-size:13px}.readout{margin-top:10px;border-radius:7px;padding:10px 12px;color:var(--ink);background:var(--hint);font-size:13px;line-height:1.45}.readout.warn{color:var(--error);background:var(--tint)}.data{margin-top:10px;display:grid;gap:6px}.data .row{font-size:13px}.data b{font-weight:600}.bad{color:var(--error)}.cluster button{padding:5px 10px}.note{margin-top:9px}details{margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--active)}abbr{text-decoration:none}a{color:var(--active)}#play{background:var(--ink);color:var(--sheet);border-color:transparent}#focusText{margin-bottom:9px}#cutline{margin-top:9px}#cutline input{margin-bottom:0}#apply{margin-bottom:10px}.links{display:flex;gap:12px;flex-wrap:wrap}button,select{touch-action:manipulation}canvas{display:block}#angleTag{font-weight:600}#help{margin-bottom:9px}.hidden,[hidden]{display:none!important}
+@media(max-width:930px){.layout{grid-template-columns:minmax(0,1fr) 304px}h1{font-size:16px}header{padding:10px 14px;gap:8px}nav button{padding:6px 9px;font-size:13px}section{padding:12px}.brand{gap:12px}#footnote span:nth-child(2){display:none}}
+@media(max-width:730px){main{height:auto;display:block}.layout{display:block}#stage{height:55vh;min-height:315px;max-height:620px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--border)}aside{overflow:visible;border-left:0}header{flex-direction:column;align-items:stretch}h1{font-size:15px}.mark{font-size:11px;min-width:75px}nav button{flex:1;font-size:13px;white-space:nowrap;padding:5px 5px}#dock{left:8px;right:8px;top:8px}#dock select{max-width:60%;padding:6px 4px}#dock button{padding:5px 7px}#footnote{bottom:6px;left:7px;right:7px}.toggles{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}section{padding:15px 16px}#view{width:54%}#footnote span{font-size:11px}}
+@media(pointer:coarse){button,select,.toggles label,.check label{min-height:42px}input[type=range]{height:28px}.toggles,.check{gap:4px}}
+#witness{border:3px solid #ffcb31;box-shadow:0 0 0 2px #162432,inset 0 0 0 1.6px #152938;border-radius:50%;position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none}#witness:before{position:absolute;content:"";width:5px;height:5px;border-radius:50%;background:#ffcf38;box-shadow:0 0 0 1.5px #18242d;left:50%;top:50%;transform:translate(-50%,-50%)}
+</style>
+<style>@media(max-width:730px){.brand .mark{white-space:nowrap;min-width:0;padding-left:7px}.brand{gap:10px}.brand h1{font-size:14px}nav{gap:4px}nav button{padding:3px!important;font-size:13px!important;min-width:42px}}</style><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study 10"><link rel="icon" href="data:,">
+<style>
+ #keyPanel{width:min(426px,calc(100% - 38px));margin:clamp(36px,16svh,160px) auto 0;padding:22px 4px;border:0}#keyPanel .lead8{display:flex;align-items:center;gap:16px;font-weight:750;letter-spacing:.12em;margin:0 0 24px}
+ #keyPanel svg{color:var(--accent)}#keyPanel h1{font-size:clamp(22px,5.5vw,29px);margin:0 0 8px}#keyPanel p{font-size:16px;color:var(--muted);max-width:38ch;line-height:1.5}
+ #keyPanel form{margin-top:26px;display:flex;flex-direction:column;gap:10px}#keyPanel label{font-weight:600;font-size:14px}#keyPanel input{background:var(--sheet);color:var(--ink);font-size:16px;padding:12px;border-radius:8px;border:1px solid var(--border)}#keyPanel button{margin-top:3px;min-height:46px;background:var(--ink);color:var(--sheet);font-size:16px;border:0;border-radius:8px}#keyPanel progress{margin-top:14px;accent-color:var(--active);width:100%;height:10px}
+ @media (max-width:730px){#dock button,#dock select,nav button{min-height:42px}nav{padding-bottom:1px;display:flex;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;max-width:100%;scrollbar-width:thin}body{-webkit-text-size-adjust:100%}#stage{height:50svh;min-height:246px}header{padding-top:max(env(safe-area-inset-top),9px);gap:7px}#dock select{max-width:calc(100% - 155px);font-size:16px}aside{padding-bottom:env(safe-area-inset-bottom)}.readout,.small,.row{line-height:1.4}input[type=range]{height:34px}}
+ @media(max-height:510px) and (orientation:landscape){main{display:grid;height:100svh;grid-template-rows:51px minmax(0,1fr)}header{padding:4px 12px;display:block}.layout{display:grid;grid-template-columns:minmax(0,1fr) min(300px,38vw)}.brand{display:none}aside{overflow:auto}#stage{height:auto;min-height:0;max-height:none;position:relative}nav{display:flex;flex-wrap:nowrap;overflow-x:auto}nav button{flex:auto;min-height:41px}#dock{left:9px;right:9px;top:8px}#dock button{padding:7px}#dock select{max-width:calc(100% - 155px)}}
+</style></head><body>
+<section id="keyPanel" aria-live="polite">
+ <div class="lead8"><svg aria-hidden="true" viewBox="0 0 124 32" width="124" height="32"><path d="M2 21Q8 13 21 12L40 10C53 8 58 3 68 3S88 7 95 12Q113 13 121 22H106A10 10 0 0 0 86 22H38A10 10 0 0 0 18 22H2Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><g fill="currentColor"><circle cx="28" cy="22" r="6.5"/><circle cx="96" cy="22" r="6.5"/></g></svg> STUDY 10</div>
+ <h1 id="secureTitle">Opening the viewer</h1><p id="secureHint">Checking your link…</p>
+ <progress id="progress" max="1" value="0"></progress>
+ <form id="unlock" hidden><label for="access">Personal viewer link</label>
+ <input id="access" name="link" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the complete link" autocapitalize="none" inputmode="url">
+ <button type="submit">Open model</button></form>
+ <noscript>JavaScript and WebGL 2 are required to explore this model.</noscript></section>
+<main hidden>
+<header>
+<div class="brand"><span class="mark">STUDY 10 &nbsp; / &nbsp; H7</span><h1>Body and wheel clearance</h1></div>
+<nav aria-label="Study"><button data-mode="cover" aria-pressed="true">Covers</button><button data-mode="tire" aria-pressed="false">Tire</button><button data-mode="rack" aria-pressed="false">Rack</button><button data-mode="door" aria-pressed="false">Doors</button><button data-mode="wing" aria-pressed="false">Wing</button></nav>
+</header>
+<div class="layout">
+<div id="stage">
+<canvas id="cad" tabindex="0" aria-label="Orbit view of Study 10. Arrow keys rotate. Plus and minus zoom. F fits the model."></canvas><span id="witness" aria-hidden="true" hidden></span>
+<div id="dock"><select id="view" aria-label="Inspection view"></select><div class="cluster"><button id="side">Side</button><button id="fit">Fit</button><button id="reset">Reset</button></div></div>
+<div id="footnote"><span id="angleTag"></span><span>Drag to orbit · Pinch to zoom · Two fingers to pan</span></div>
+<div id="status"><h2>Loading the H7 geometry…</h2><span id="fail" role="alert">Preparing the model.</span></div>
+</div>
+<aside aria-label="Motion controls">
+<section>
+<h2 id="title">Both covers</h2>
+<p id="focusText" class="small"></p>
+<div id="cCtrl">
+<div id="bonSec"><div class="row slider"><label for="bon">Bonnet</label><output id="bo" for="bon">60°</output></div><input id="bon" type="range" min="0" max="60" step=".25" value="60"></div>
+<div id="tailSec"><div class="row slider"><label for="rear">Engine cover</label><output id="ro" for="rear">60°</output></div><input id="rear" type="range" min="0" max="60" step=".25" value="60"></div>
+</div>
+<div id="tCtrl" hidden>
+<div class="buttons"><button data-sign="-1" aria-pressed="true">Driver · −Z</button><button data-sign="1" aria-pressed="false">Passenger · +Z</button></div>
+<div class="row slider"><label for="bump">Wheel bump</label><output id="boT" for="bump"></output></div><input id="bump" type="range" min="0" max="48" step="1" value="48">
+<div class="row slider"><label for="yaw">Wheel angle</label><output id="yo" for="yaw"></output></div><input id="yaw" type="range" min="-35" max="35" step=".5" value="0">
+<div class="buttons"><button data-t="0">Ride height</button><button data-t="1">Rack center</button><button data-t="2">Full bump</button></div>
+</div>
+<div id="rackCtrl" hidden>
+<div class="row slider"><label for="driverB">Driver bump</label><output id="dbO" for="driverB"></output></div><input id="driverB" type="range" min="0" max="48" step="1" value="48">
+<div class="row slider"><label for="passB">Passenger bump</label><output id="pbO" for="passB"></output></div><input id="passB" type="range" min="0" max="48" step="1" value="48">
+<div class="row slider"><label for="rackPos">Rack travel</label><output id="rackO" for="rackPos"></output></div><input id="rackPos" type="range" min="-60" max="60" step=".1" value="0">
+<div class="buttons"><button data-rack="0">Ride</button><button data-rack="1">Center rack</button><button data-rack="2">3 in both</button></div>
+<p class="small note" id="rLimits">Jump to a limit for this pair of bump heights</p>
+</div>
+<div id="dCtrl" hidden>
+<div class="row slider"><label for="door">Door angle</label><output id="do" for="door"></output></div><input id="door" type="range" min="0" max="65" step=".25" value="0">
+</div>
+<div id="wCtrl" hidden>
+<div class="row slider"><label for="wing">Uprights tilted aft</label><output id="wo" for="wing"></output></div><input id="wing" type="range" min="0" max="75" step="15" value="0">
+</div>
+<div class="buttons" id="quick"><button id="play">Play</button><button id="shut">Closed</button><button id="half">30°</button><button id="end">60°</button></div>
+<div id="pickers" class="navset"></div>
+<div class="check" id="compare"><label id="trialL"><input type="checkbox" id="trial">Try all clearance changes</label><label id="optL"><input type="checkbox" id="alt">Use alternate door pivots</label><label id="exL"><input type="checkbox" id="ex">Shift mufflers forward ½ in</label></div>
+</section>
+<section><h2 id="label">Clearance at this position</h2>
+<div class="data" id="data"></div><div id="feedback" class="readout" role="status"></div>
+<div id="lim" class="small note"></div></section>
+<section><h2>Visible parts</h2>
+<div class="toggles" id="layers"></div>
+<div id="cutline"><label><input id="clip" type="checkbox">Cut away near side</label>
+<div id="clipmore" hidden><div class="row slider"><label for="plane" id="plabel">Section at Z</label><output id="po"></output></div><input id="plane" type="range" min="-990" max="990" step="1" value="0"></div></div>
+</section>
+<section><p class="small" id="help">The view uses a lighter mesh. Dimensions come from separate geometry checks. Contacts do not stop playback.</p>
+
+<details><summary>Scope and controls</summary><p class="small note">Use two fingers to pan or pinch to zoom. With the model focused, arrow keys rotate, + and − zoom, and F fits the visible parts. Reset restores the selected view.</p>
+<p class="small note">The splitter and diffuser stay fixed. The upright envelopes and hinge layouts are separate study geometry. Visualizing an open position does not establish a clear path. These checks exclude laminate flex, growth of a rotating tire, mounting hardware beyond the displayed gauges and fabrication tolerances.</p></details></section>
+</aside></div>
+</main>
+
+<script>
+'use strict';
+
+const release={"dir":"f91e73daaa53f860","len":23469628,"step":737280,"parts":32,"rev":"H7"},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
+const tokenOK=/^[0-9a-zA-Z_-]{43}$/;
+function tokenIn(s){s=s.trim().split('#').pop().replace(/^key=/,'').split('&')[0];return tokenOK.test(s)?s:''}
+function unlockMsg(head,hint,canType=true){
+ pane.hidden=false;run.hidden=!canType;alertBox.textContent=head;info.textContent=hint;progress.hidden=canType
+}
+function setBar(n){progress.value=n}
+async function decoded(keyString){
+ if(!crypto.subtle||!window.DecompressionStream)throw Error('This viewer needs a current browser with secure storage and gzip streaming. Try Safari, Chrome or Edge over HTTPS.');
+ const asB64=atob(keyString.replace(/-/g,'+').replace(/_/g,'/')+'=');
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(asB64,v=>v.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const block=new Uint8Array(release.len);
+ let cnt=0,j=0;
+ const loading=async()=>{
+  while(j<release.parts){
+   const k=j++,path=release.dir+'/'+('00'+k).slice(-3)+'.bin';
+   let buf=null;
+   for(let attempt=0;attempt<3;attempt++){
+    try{
+     const u=await fetch(path,{credentials:'omit',cache:attempt?'reload':'default',referrerPolicy:'no-referrer'});
+     if(!u.ok)throw Error('Server returned '+u.status);
+     buf=await u.arrayBuffer();
+     if(buf.byteLength!==Math.min(release.step,release.len-release.step*k))throw Error('Incomplete download');
+     break
+    }catch(e){
+     if(attempt===2)throw Error('The download stopped. Check your connection and try again.');
+     await new Promise(resolve=>setTimeout(resolve,450*(attempt+1)))
+    }
+   }
+   block.set(new Uint8Array(buf),release.step*k);
+   cnt+=buf.byteLength;setBar(.05+.74*cnt/release.len);
+   info.textContent='Loading '+(cnt/1e6).toFixed(1)+' of '+(release.len/1e6).toFixed(1)+' MB'
+  }
+ };
+ await Promise.all(Array.from({length:4},loading));
+ let clear;
+ try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:new TextEncoder().encode('study10-body-v1')},key,block.subarray(12))}
+ catch(e){throw Error('This link did not unlock the model. Open the full link including the part after # or paste it below.')}
+ info.textContent='Preparing the car…';setBar(.82);
+ const data=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ const bytes=new DataView(data).getUint32(0,true);
+ const [meta,motion]=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,bytes)));
+ let loc=4+bytes;const body=new ArrayBuffer(meta.bytes);
+ for(const p of meta.parts){
+  for(const [cols,n,size,start] of [[6,p.count,2,p.start],[1,p.indices,4,p.start+p.count*12]]){
+   const X=size===2?Uint16Array:Uint32Array;
+   const out=new X(body,start,n*cols),q=new Uint8Array(data,loc,n*cols*size),L=n*cols;
+   for(let c=0;c<cols;c++){
+    let a=0,j=c;const off=c*n;
+    if(size===2){
+     for(let i=0;i<n;i++,j+=cols){a+=q[i+off]|q[i+off+L]<<8;out[j]=a}
+    }else{
+     for(let i=0;i<n;i++,j+=cols){a+=q[i]|q[i+L]<<8|q[i+2*L]<<16|q[i+3*L]<<24;out[j]=a}
+    }
+   }
+   loc+=n*cols*size;
+  }
+ }
+ if(loc!==data.byteLength)throw Error('The model files do not match. Please refresh the page.');
+ if(meta.hash){
+   const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),q=>q.toString(16).padStart(2,'0')).join('');
+   if(actual!==meta.hash)throw Error('The data check failed. Please reload the viewer.')
+ }
+ setBar(.96);return [meta,motion,body]
+}
+let busy=false;
+async function openModel(token){
+ if(busy)return;
+ if(!tokenOK.test(token)){unlockMsg('Open your viewer link','This model is protected. Use the complete link you received or paste it here.');return}
+ busy=true;
+ try{
+  unlockMsg('Opening Study 10  ·  '+release.rev,'Getting the model ready…',false);setBar(.02);
+  const [meta,motion,data]=await decoded(token);
+  if(!tokenIn(location.hash))history.replaceState(null,'',location.pathname+'#'+token);
+  pass.value='';document.querySelector('main').hidden=false;await launchCar(meta,motion,data);pane.hidden=true
+ }catch(e){unlockMsg('Unable to open the car',e.message||'Try reopening your link in a current browser.');busy=false;run.querySelector('button').textContent='Try again'}
+}
+run.onsubmit=e=>{e.preventDefault();openModel(tokenIn(pass.value||location.hash))};
+window.addEventListener('hashchange',()=>{if(!busy)openModel(tokenIn(location.hash))});
+openModel(tokenIn(location.hash));
+
+
+async function launchCar(meta,motion,rawBuffer){
+const $=id=>document.getElementById(id),cv=$('cad'), PI=Math.PI,rad=PI/180;
+const add=(a,b,d=1)=>a.map((x,i)=>x+d*b[i]),mul=(v,c)=>v.map(x=>x*c),dot=(a,b)=>a.reduce((q,x,i)=>q+x*b[i],0),norm=a=>mul(a,1/Math.hypot(...a)),cross=([x,y,z],[i,j,k])=>[y*k-z*j,z*i-x*k,x*j-y*i],clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const idT=[1,0,0,0,0,1,0,0,0,0,1,0],pt=(q,T)=>[0,4,8].map(j=>q[0]*T[j]+q[1]*T[j+1]+q[2]*T[j+2]+T[j+3]);
+const flip=T=>T.map((x,i)=>[2,6,8,9,11].includes(i)?-x:x);
+const palette={red:['d40000',1],lamp:['3b4f56',2],glass:['1a303c',2],blue:['2c617e',3],black:['19232c',0],tire:['22272c',0],wheel:['9fa8ac',3],liner:['178b90',0],soft:['94b6ba',0],metal:['87929b',3],inside:['375462',0],gray:['586672',0],yellow:['f6a62c',3],ochre:['b57241',3],purple:['7c60af',0],hot:['fb761e',0],cool:['31649d',0]};
+function camera(){let {yaw:a,pitch:b}=st,t=[Math.cos(b)*Math.sin(a),Math.sin(b),Math.cos(b)*Math.cos(a)],u=[Math.cos(a),0,-Math.sin(a)];return [u,cross(t,u),t]}
+function eye(n){let t=norm(n);st.yaw=Math.atan2(t[0],t[2]);st.pitch=Math.asin(t[1]);}
+let gl,pr,loc={},loaded=false,queued=false,paused=true,anim=0;
+const vs="#version 300 es\nprecision highp float;\nlayout(location=0) in vec3 p;\nlayout(location=1) in vec3 n;\nuniform vec3 lo,extent,center;\nuniform mat3 frame;\nuniform vec2 scale;\nuniform vec4 r0,r1,r2;\nout vec3 N;\nout vec3 worldN;\nout vec3 P;\nout vec3 sectionZ;\nvoid main(){\n vec4 x=vec4(lo+p*extent,1.);\n vec3 pos=vec3(dot(r0,x),dot(r1,x),dot(r2,x));\n sectionZ=pos;\n worldN=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));\n N=worldN*frame;P=(pos-center)*frame;\n gl_Position=vec4(P.xy*scale,-P.z/9000.,1.);\n}";
+const fs="#version 300 es\n\nprecision highp float;\nin vec3 N;\nin vec3 worldN;\nin vec3 P;\nin vec3 sectionZ;\nuniform vec4 clipZ;\nuniform vec3 paint;\nuniform int material;\nout vec4 frag;\nfloat bell(float q,float w){return exp(-pow(abs(q)/w,2.));}\nvoid main(){\n float sxi=mix(sectionZ.z,sectionZ.y,clipZ.z); if((sxi-clipZ.y)*clipZ.x>0.||(clipZ.x!=0.&&abs(sxi-clipZ.y)>clipZ.w))discard;\n vec3 n=normalize(N);\n float sky=normalize(worldN).y;\n if(n.z<0.){n=-n;sky=-sky;}\n vec3 dir=normalize(vec3(-.39,.64,.68));\n vec3 r=reflect(vec3(0,0,-1),n);\n float soft=clamp(dot(n,dir)*.5+.5,0.,1.);\n float rim=pow(1.-clamp(n.z,0.,1.),3.);\n float studio=.65*soft+.22*(sky*.5+.5)+.11*n.z;\n float line=bell(r.y-.44-.08*r.x,.061)*.75+bell(r.x+.68,.04)*.33+bell(r.y+.75+r.x*.08,.14)*.28;\n float softbox=bell(r.y-.43-.08*r.x,.27)*.4+bell(r.x+.61,.22)*.16+bell(r.y+.78,.26)*.13;\n float h1=pow(max(0.,dot(r,normalize(vec3(-.42,.65,.63)))),12.);\n float h2=pow(max(0.,dot(r,normalize(vec3(.53,.20,.68)))),14.);\n vec3 body=paint*(.43+.65*studio)+vec3(.022,.027,.031)*soft;\n if(material==1){\n  body=paint*(.37+.77*studio)+vec3(.94,.985,1.)*(.021+.39*line+.24*softbox+.079*h2+.046*h1+.13*rim);\n }else if(material==2){\n  body=paint*(.69+.34*studio)+vec3(.89,.96,.99)*(.21*softbox+.09*line+.27*rim);\n }else if(material==3){\n  body=paint*(.4+.63*studio)+vec3(.18*line+.2*softbox+.09*rim+.11*h1);\n }else{\n  body+=vec3(.05*softbox+.085*rim+.05*h1+.035*h2);\n }\n frag=vec4(body,1.);\n}\n";
+function program(){
+ gl=cv.getContext('webgl2',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:false});
+ if(!gl)throw Error('Please open this file in a browser with WebGL 2. Try the latest Safari or Chrome.');
+ function sh(type,code){let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));
+ gl.useProgram(pr);for(let k of ['lo','extent','frame','center','scale','clipZ','r0','r1','r2','paint','material'])loc[k]=gl.getUniformLocation(pr,k);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+}
+function upload(p,buf){
+ const k=p.id;
+ let [paint,m]=palette[p.c]||palette.metal;
+ p.paint=paint.match(/../g).map(c=>parseInt(c,16)/255);p.mat=m;
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(buf,p.start,p.count*12),gl.STATIC_DRAW);
+ gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,12,0);gl.enableVertexAttribArray(0);
+ gl.vertexAttribPointer(1,3,gl.SHORT,true,12,6);gl.enableVertexAttribArray(1);
+ const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(buf,p.start+p.count*12,p.indices),gl.STATIC_DRAW);
+ p.vao=vao;
+}
+function wingT(){let [x,y]=motion.wing.pin,a=st.w*rad,c=Math.cos(a),s=Math.sin(a);return [c,-s,0,x*(1-c)+y*s,s,c,0,y*(1-c)-x*s,0,0,1,0]}
+function transforms(){
+ const m=motion.tilt[st.r*4],b=motion.tilt[st.f*4],d=motion.doors[st.d*4][+st.alt],q=st.mode==='tire'?tyre().slice(0,12):idT;
+ return {Fixed:idT,Bonnet:b.Bonnet,Cover:m.Cover,Upper:m.Upper,Lower:m.Lower,Dplus:d,Dminus:flip(d),TyreP:st.mode==='rack'?rackWheel(1):st.sign>0?q:idT,TyreM:st.mode==='rack'?rackWheel(-1):st.sign<0?q:idT,Exhaust:st.ex?[1,0,0,12.7,0,1,0,0,0,0,1,0]:idT,Wing:wingT()};
+}
+function each(fn){
+ const poses=transforms(),c=st.mode;
+ for(const p of meta.parts){
+  const k=p.cat;
+  if(st.trial?['813','776','771'].includes(p.id):p.id.startsWith('read'))continue;
+  if(k==='pivot'&&st.alt||k==='alternate'&&!st.alt)continue;
+  if(k==='seals'&&st.d>0)continue;
+  if(k==='wing'&&c!=='wing')continue;
+  if(k==='spot'){if(c==='rack'&&st.spot&&st.vis.hood){let[x,y,z]=st.spot;fn(p,[1,0,0,x,0,1,0,y,0,0,1,z])}continue;}
+  if(!st.vis[p.layer])continue;
+  if(st.only&&!st.only.includes(k)&&!st.only.includes(({readDuct2:'771',readfrontStudy:'813',readrearStudy:'776'})[p.id]||p.id))continue;
+  if(c==='rack'&&p.cat==='wheel'&&p.m==='Fixed')continue;
+  if(c==='tire'&&p.cat==='wheel'&&p.m!==(st.sign===1?'TyreP':'TyreM'))continue;
+  if(c==='tire'&&['liner','bond','vent'].includes(k)&&st.sign*(p.lo[2]+p.range[2]/2)<0)continue;
+  fn(p,poses[p.m]||idT);
+ }
+}
+function fit(expand=1.11){
+ let a=camera(),lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x);
+ each((p,T)=>{for(let j=0;j<8;j++){
+  const x=pt(p.lo.map((r,k)=>r+(((j>>k)&1)?p.range[k]:0)),T);
+  a.forEach((axis,k)=>{const q=dot(x,axis);lo[k]=Math.min(lo[k],q);hi[k]=Math.max(hi[k],q)})
+ }});
+ if(!isFinite(lo[0]))return;
+ st.center=a.reduce((q,v,k)=>add(q,v,(lo[k]+hi[k])/2),[0,0,0]);st.sz=clamp(expand*Math.max(hi[0]-lo[0],(hi[1]-lo[1])*st.aspect),25,12800);ask()
+}
+function draw(){
+ queued=false;if(!loaded)return;
+ gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
+ gl.uniform2f(loc.scale,2/st.sz,2*st.aspect/st.sz);
+ gl.uniformMatrix3fv(loc.frame,false,camera().flat());gl.uniform3fv(loc.center,st.center);
+ gl.uniform4f(loc.clipZ,st.clip?(st.ycut?1:Math.cos(st.yaw)>0?1:-1):0,st.plane,st.ycut?1:0,st.depth);
+ let seen=0;
+ each((p,T)=>{
+  gl.uniform3fv(loc.lo,p.lo);gl.uniform3fv(loc.extent,p.range);
+  gl.uniform4fv(loc.r0,T.slice(0,4));gl.uniform4fv(loc.r1,T.slice(4,8));gl.uniform4fv(loc.r2,T.slice(8,12));
+  gl.uniform3fv(loc.paint,p.paint);gl.uniform1i(loc.material,p.mat);gl.bindVertexArray(p.vao);
+  gl.drawElements(gl.TRIANGLES,p.indices,gl.UNSIGNED_INT,0);seen++;
+ });
+ const ring=$('witness');
+ ring.hidden=true;
+ if(st.mode==='rack'&&st.spot&&st.vis.hood){
+  let g=add(st.spot,st.center,-1),[a,b,n]=camera(),f=st.spot[st.ycut?1:2]-st.plane;
+  if(!st.clip||((st.ycut||Math.cos(st.yaw)>0?1:-1)*f<=0&&Math.abs(f)<=st.depth)){
+   ring.style.left=(50+100*dot(g,a)/st.sz)+'%';ring.style.top=(50-100*dot(g,b)*st.aspect/st.sz)+'%';ring.hidden=false;
+  }
+ }
+ cv.dataset.parts=seen;cv.dataset.mode=st.mode;cv.dataset.f=st.f;cv.dataset.r=st.r;
+ if(!seen)$('angleTag').textContent='Select parts to display';
+}
+function ask(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+function size(){let w=cv.clientWidth,h=cv.clientHeight,prior=st.aspect,d=Math.min(1.7,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);st.aspect=w/Math.max(h,1);if(loaded&&prior>0)st.sz*=Math.max(1,st.aspect)/Math.max(1,prior);ask()}
+const active=new Map();
+function pan(x,y){let [u,v]=camera(),factor=st.sz/cv.clientWidth;st.center=add(add(st.center,u,-x*factor),v,y*factor)}
+function orbit(dx,dy){st.yaw-=.008*dx;st.pitch=clamp(st.pitch+dy*.008,-1.557,1.557)}
+function zoom(f,fx,fy){
+ const prev=st.sz;st.sz=clamp(st.sz*f,28,15000);
+ if(fx!==undefined){
+  const r=cv.getBoundingClientRect(),dx=fx-r.left-.5*r.width,dy=fy-r.top-.5*r.height;pan(dx*(1-prev/st.sz),dy*(1-prev/st.sz))
+ }
+ ask()
+}
+function pair(){
+ const [p,q]=[...active.values()];return [(p[0]+q[0])/2,(p[1]+q[1])/2,Math.hypot(p[0]-q[0],p[1]-q[1])]
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});active.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointermove=e=>{
+ let a=active.get(e.pointerId);if(!a)return;let two=active.size>1?pair():null,b=[e.clientX,e.clientY];active.set(e.pointerId,b);
+ if(two){let q=pair();pan(q[0]-two[0],q[1]-two[1]);if(q[2]>5&&two[2]>5)zoom(two[2]/q[2],q[0],q[1])}
+ else if(e.shiftKey||e.buttons!==1)pan(b[0]-a[0],b[1]-a[1]);else orbit(b[0]-a[0],b[1]-a[1]);ask()
+};
+cv.onpointerup=cv.onlostpointercapture=cv.onpointercancel=e=>active.delete(e.pointerId);
+cv.oncontextmenu=e=>e.preventDefault();cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-240,240)*.0012),e.clientX,e.clientY)},{passive:false});
+cv.onkeydown=e=>{switch(e.key.toLowerCase()){case 'f':fit();break;case '+':case '=':zoom(.8);break;case '-':zoom(1.25);break;case 'arrowleft':orbit(-9,0);break;case 'arrowright':orbit(9,0);break;case 'arrowup':orbit(0,-9);break;case 'arrowdown':orbit(0,9);break;default:return}e.preventDefault();ask()};
+async function boot(){
+ try{
+  program();let buf=rawBuffer;rawBuffer=null;
+  if(buf.byteLength!==meta.bytes)throw Error('Incomplete geometry in this copy.');
+  for(let p of meta.parts)upload(p,buf);
+  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('cover');$('status').hidden=true;ask()
+ }catch(e){$('status').hidden=false;$('status').querySelector('h2').textContent='The model could not be drawn';$('fail').textContent=e.message;console.error(e)}
+}
+
+const st={mode:'cover',db:48,pb:48,rack:0,trial:false,f:60,r:60,d:0,w:0,alt:false,ex:false,sign:-1,h:48,a:0,neutral:true,clip:false,plane:0,center:[-1350,770,0],yaw:.48,pitch:.27,sz:5620,aspect:1,vis:{},only:null,view:0};
+const sets={
+cover:[
+ ['Both covers','Both covers','The bonnet tips forward on a fixed axis. Two links per side move the rear cover aft. The splitter and diffuser stay on the chassis.',[.5,.33,1],[-1380,766,0,5540,2900],{f:60,r:60}],
+ ['Front hinge','Bonnet hinge','Two short coaxial pins flank the intake. The blue tab and gold arm show mounting space only.',[.58,.32,1],[777,0,430,410,255],{f:32,r:0,plane:492,clip:true,only:['hood','gauge','splitters','braces','rod','771','568']}],
+ ['Rear linkage','Engine cover links','Blue stays on the chassis. The two gold links drive the teal carrier on the cover.',[-.13,.13,1],[-3278,183,485,660,510],{f:0,r:30,clip:true,plane:560,only:['gauge','tail','splitters','exhaust','muffler','base']}],
+ ['Vent bond','Vent and collar','Gold shows the adhesive on the teal collar. Turn on the louvers to see how the panel seats over the opening.',[.22,.97,.38],[-202,600,727,748,556],{f:0,r:0,only:['liner','bond','vent','hood'],off:['hood','vent']}],
+ ['Front brace','Splitter rod contact','The fixed rod clevis projects through the lower nose. Follow the first 16° to see the skin pass over it.',[.1,.06,1],[660.,-37,719,176,125],{f:6,r:0,clip:true,plane:721,depth:37,only:['hood','rod','splitters','base']}],
+ ['Radiator duct','Radiator contact','The moving duct touches the radiator at closure. The radiator itself stays fixed.',[.0,.06,1],[464,198,302,108,83],{f:0,r:0,clip:true,plane:310,depth:32,only:['radiator','intake']}],
+ ['Door socket','Lower door socket','Compare the current socket and alternate axis with the doors closed. The red panel sweeps upward past the socket.',[.03,1,.07],[-742,295,889,241,148],{f:4.5,r:0,plane:295,depth:22,ycut:true,clip:true,only:['hood','pivot','alternate','775','788','785']}],
+ ['Tailpipe exit','Tailpipe passage','Switch on the half-inch correction to the mufflers. The pipes need a passage for the full arc of the cover.',[.07,.04,1],[-3447,416,89,393,314],{f:0,r:5,ex:true,clip:true,plane:89,depth:73,only:['tail','muffler','headers']}],
+ ['Rear tire','Closest rear tire pass','The tire is closest to the cover early in the lift. The rear wheels stay at ride height for this service check.',[.25,.11,-1],[-2406,221,-828,696,545],{f:0,r:5.25,only:['wheel','tail','777','778']}],
+ ['Closed exterior','Closed body','All exterior contours and wheel openings stay as they were on H6.',[.78,.32,1],[-1350,348,0,5320,2060],{f:0,r:0,off:['gauge']}]
+],
+tire:[
+ ['Wheel opening','Painted arch','One wheel at a time, with the bonnet shut. Positive steering turns the front of this tire outwards.',[.35,.16,-1],[-203,241,-770,1140,994],{off:[]}],
+ ['Tread cover','Liner from inboard','The liner has no inside wall. The gold band around the vent represents the adhesive.',[.58,.53,.98],[-210,291,-751,1200,1050],{off:['hood']}],
+ ['Crown section','Crown at full bump','The section cuts through the tire and liner. The liner can clear even when the outer arch rubs.',[0,.065,-1],[-136,489,-786,760,445],{clip:true,plane:-786,depth:100}],
+ ['Vent underside','Vent seat','The collar bonds to the underside of the existing bonnet shelf around the vent.',[.34,-.92,.48],[-218,531,-726,614,516],{off:['wheel']}]
+],
+rack:[
+ ['Both wheels','Two wheels, one steering rack','Move each wheel up separately. The same rack travel drives both tie rods. Gaps below are to the original painted arches.',[-1,-.22,-.06],[-210,276,0,2520,1520],{only:['wheel','hood','liner','bond','vent','lamp','lens']}],
+ ['From below','Under the arches','Looking up from the front. The inner edge of each liner stays open.',[.6,-.97,.02],[-207,259,0,2510,1540],{only:['wheel','hood','liner','bond','vent']}],
+ ['Driver arch','Driver side','Positive wheel angle points the tire outward. At contact the readout locates the first touch in vehicle coordinates.',[.31,.18,-1],[-207,300,-770,1150,1040],{only:['wheel','hood','liner','bond','vent']}],
+ ['Passenger arch','Passenger side','The other wheel follows the same rack shift. At contact the readout locates the first touch in vehicle coordinates.',[.31,.18,1],[-207,300,770,1150,1040],{only:['wheel','hood','liner','bond','vent']}]
+],
+door:[
+ ['Door swing','Door swing to 65°','The bonnet stays shut. Compare the original axis with the separate H7 pivot option.',[-.82,1.5,1],[-1210,520,0,5680,4330],{d:52,alt:true}],
+ ['Web and socket','Door arm clearance','The gold arms pivot on fixed ball centers. Both pads stay in their original position.',[.42,.43,-1],[-810,326,868,482,372],{d:12,alt:true,only:['pivot','alternate','775','788','785','hood'],clip:true,plane:721}],
+ ['Leading edge','Front seam','The door skin passes very close to the bonnet. The small-angle samples are most important here.',[.26,.28,1],[-821,425,919,226,178],{d:1.25,alt:true,only:['775','788','hood','alternate','pivot']}]
+],
+wing:[
+ ['Wing and opening','Folding wing study','The assumed wing is a clearance box. Fold it with the cover shut, then open the cover. The rear stays pass above the fixed diffuser.',[-.17,.06,1],[-3200,759,0,3590,2630],{w:0,r:0,ex:true}],
+ ['Pivot section','Space above the diffuser','Cut through the proposed support. Check the blue beam between the cover and the top of the diffuser at 60°.',[0,.04,1],[-3495,217,280,942,601],{w:60,r:60,ex:true,clip:true,plane:280,only:['wing','tail','splitters','headers','muffler','gauge']}],
+ ['Through the U','Fixed support rails','The blue supports remain in the U-shaped opening as the purple wing envelope tilts back.',[-1,.16,.32],[-3440,392,0,2740,1900],{w:60,r:0,ex:true}]
+]};
+const layers={hood:'Bonnet',tail:'Rear cover',body:'Cab & doors',cockpit:'Interior',liner:'Liners & bond',vent:'Louvers',wheel:'Wheels',splitters:'Fixed aero',gauge:'Hinge layouts',pivot:'Door hinges',duct:'Duct & cooler',braces:'Clevises',exhaust:'Exhaust',base:'Chassis',wing:'Wing envelope'};
+const degree=n=>String(+n.toFixed(2))+'°',mm=(x,cap=36)=>x>=cap-.0001?'≥ '+cap+' mm':x<.01?'Contact':x.toFixed(1)+' mm';
+const front0=4,tail0=7;
+function tyre(){return motion.tyres[st.sign][st.h][st.neutral?141:Math.round((st.a+35)*2)]}
+function setRange(e,v){if(+e.value!==v)e.value=v}
+function pressed(el,a){el.setAttribute('aria-pressed',a?'true':'false')}
+function setQuick(v){stop();if(st.view===9&&st.mode==='cover'&&v>0)selectView(0);if(st.mode==='cover'){if(st.view===0||st.view===9||st.view===3)st.f=st.r=v;else if([1,4,5,6].includes(st.view))st.f=v;else st.r=v}else if(st.mode==='door')st.d=v;else if(st.mode==='wing')st.r=v;update()}
+function switchMode(mode){
+ stop();st.mode=mode;
+ document.querySelectorAll('[data-mode]').forEach(el=>pressed(el,el.dataset.mode===mode));
+ $('view').replaceChildren(...sets[mode].map(([x],i)=>new Option(x,i)));
+ selectView(0,true)
+}
+function toggleView(){
+ $('plabel').textContent=st.ycut?'Section at Y':'Section at Z';$('clipmore').hidden=!st.clip;$('clip').checked=st.clip;
+ $('po').textContent=st.plane+' mm';setRange($('plane'),st.plane)
+}
+function selectView(i,restart=false){
+ stop();
+ const m=st.mode;st.view=i;
+ let [key,title,hint,n,c,cfg]=sets[m][i];
+ $('view').value=i;$('title').textContent=title;$('focusText').textContent=hint;
+ const rack=m==='rack',tire=m==='tire',wing=m==='wing',door=m==='door',cov=m==='cover';
+ Object.assign(st,{f:0,r:0,d:0,w:0,clip:false,plane:0,alt:false,ex:false,only:null,off:[],depth:5000,ycut:false},cfg);
+ st.trial=!!(st.trial&&cov&&!restart);
+ if(st.trial){st.alt=true;st.ex=true;if(st.ycut)st.plane=281}
+ if(rack&&restart)Object.assign(st,{db:48,pb:48,rack:0});
+ if(tire){
+  if(restart)Object.assign(st,{sign:-1,h:48,a:0,neutral:true});
+  st.only=['wheel','hood','liner','bond','vent','lamp','lens','777','778','splitters'];
+  if(i===2)st.plane=786*st.sign;if(i===1||i===3)st.only=['wheel','hood','liner','bond','vent'];
+  n=[n[0],n[1],-n[2]*st.sign];c=[c[0],c[1],-c[2]*st.sign,...c.slice(3)]
+ }
+ if(wing)st.only=st.only||['wing','tail','wheel','headers','muffler','base','gauge','splitters','777','778'];
+ if(door)st.only=st.only||['hood','lens','tail','body','cockpit','wheel','vent','pivot','alternate','liner','splitters'];
+ st.vis={};$('layers').replaceChildren();
+ for(const [k,name]of Object.entries(layers)){
+  let allow=meta.parts.some(p=>p.layer===k&&(!st.only||st.only.includes(p.id)||st.only.includes(p.cat)));
+  if(k==='wing'&&!wing||!allow)continue;
+  const label=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=st.vis[k]=!st.off.includes(k);b.dataset.part=k;
+  b.onchange=()=>{st.vis[k]=b.checked;update()};
+  label.append(b,name);$('layers').append(label)
+ }
+ const vis=(id,a)=>$(id).hidden=!a;
+ vis('cCtrl',cov||wing);vis('bonSec',cov);vis('tailSec',cov||wing);vis('tCtrl',tire);vis('wCtrl',wing);vis('dCtrl',door);vis('rackCtrl',rack);vis('quick',!tire&&!rack);vis('compare',!tire&&!wing&&!rack);vis('trialL',cov);vis('optL',cov||door);vis('exL',cov);
+ $('end').textContent=door?'65°':'60°';
+ $('pickers').replaceChildren();
+ let clicks=cov?[[1.5,'Duct'],[4.5,'Socket'],[7.5,'Brace'],[5.25,'Rear tire'],[9.5,'Outlets']]:door?[[.25,'0.25°'],[1.25,'1.25°'],[5,'5°'],[37.5,'37.5°']]:wing?[[0,'Wing upright'],[60,'Folded 60°']]:[[-35,'35° in'],[-8.5,'8.5° in'],[4.5,'4.5° out'],[35,'35° out']];
+ if(rack)clicks=[[0,''],[1,''],[2,''],[3,'']];
+ clicks.forEach(([a,label],j)=>{
+  const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{stop();if(cov){selectView([5,6,4,8,7][j]);if(j<3)st.f=a;else st.r=a}
+   else if(door)st.d=a;else if(wing)st.w=a;else if(rack){const val=rackPair()[j>>1][j%2===0?3:0];st.rack=Math.round(val*10)/10}else{st.a=a;st.neutral=false}update()};$('pickers').append(btn)
+ });
+ eye(n);st.center=c.slice(0,3);st.sz=Math.max(c[3],c[4]*st.aspect);
+ $('label').textContent=rack?'Painted wheel openings':tire?'One-wheel clearance':wing?'Assumed wing envelope':door?'Doors with bonnet shut':'Clearance at this position';
+ toggleView();update()
+}
+const say=(rows,text,warn,note)=>{
+ $('data').innerHTML=rows.map(([k,v,b])=>'<div class="row"><span>'+k+'</span><b class="'+(b?'bad':'')+'">'+v+'</b></div>').join('');
+ if($('feedback').textContent!==text)$('feedback').textContent=text;$('feedback').className=warn?'readout warn':'readout';$('lim').textContent=note
+};
+function update(){
+ const c=st.trial?motion.trial:motion.clear,f=st.f*4,r=st.r*4,door=st.d*4;
+ for(const [v,num,id]of [['bon',st.f,'bo'],['rear',st.r,'ro'],['door',st.d,'do'],['wing',st.w,'wo']]){setRange($(v),num);$(id).textContent=degree(num)}
+ $('trial').checked=st.trial;
+ $('alt').disabled=$('ex').disabled=st.trial;
+ $('alt').checked=st.alt;$('ex').checked=st.ex;
+ let tag='',rows=[],problems=[],note='';
+ const row=(name,x,min=.01,cap=36)=>rows.push([name,mm(x,cap),x<min]);
+ if(st.mode==='cover'){
+  tag=(st.trial?'Trial   /   ':'')+'Front '+degree(st.f)+'   /   Rear '+degree(st.r);
+  const a=c.rad[f],b=c.rod[f],d=c.door[f],q=st.trial?c.passage[r]:(st.ex?c.tip:c.original)[r];
+  let tips={0:'The trial combines the optional door pivots, radiator duct trim, two lower nose clearances and tailpipe passages. Only this study shifts the mufflers ½ in forward.',
+   4:'Two small reliefs at the bottom edge of the nose let it pass over the fixed rod ends. The splitter and rods stay in place.',
+   5:'The trial trims the moving duct and relieves two locations at the radiator tabs. Allow for a flexible perimeter seal.',
+   6:'In the trial, the lower pivot moves forward and inboard to clear the bonnet. The bonded pads stay on the door.',
+   7:'Trial slots follow the sweep of the outlets. Cans and tips sit ½ in forward. Thermal movement and a grille are outside this check.',
+   9:'Small openings for the splitter braces and tailpipes appear only in this separate fit study. All four wheel openings keep their original shape.'};
+  $('focusText').textContent=st.trial&&tips[st.view]?tips[st.view]:sets.cover[st.view][2];
+  if(a<.01)problems.push('radiator duct');if(b<.01)problems.push('splitter clevises');if(!st.alt&&d<.01)problems.push('door hardware');if(q<.01)problems.push(st.ex?'tailpipes':'exhaust');
+  row('Duct to radiator',a);row('Nose to clevis',b);
+  if(!st.alt||st.trial)row('Bonnet to door hardware',d);else rows.push(['Alternate pivots','4.34 mm min']);
+  row('Bonnet to front tires',c.bonnetTyre[f],6.35);row('Cover to rear tires',c.rearTyre[r],6.35);
+  row('Cover to cab',c.glass[r]);row(st.trial?'Silencers & tips to cover':st.ex?'Outlets to fascia':'Exhaust to cover',q);
+  if(st.ex&&!st.trial)row('Muffler cans to cover',c.muff[r]);
+  note='Rigid parts at ride height, doors shut. Layout markers omit final brackets. The first 16° contain the front conflicts. The rear outlets need a passage.';
+  if(st.trial){
+   const a=c.rodBody[f];
+   row('Nose to brace nuts',a);
+   note='Separate fit study only. Both doors shut, wheels centered at static height. The nose and cowl seat at 0°. Brackets, thermal movement, panel flex and build tolerances still need checking.';
+  }
+  say(rows,problems.length?'Contact here with '+problems.join(', ')+'.':st.trial?'Trial geometry clears these pairs at this angle.':'These pairs clear here. The path from closed still crosses existing parts.',!!problems.length,note);
+ }else if(st.mode==='rack'){
+  tag=rackUpdate();
+ }else if(st.mode==='tire'){
+  let T=tyre(),g=T[12],lower=T[13],rq=T[14],yaw=T[15];tag=(st.sign>0?'Passenger':'Driver')+'   /   '+(st.h/16).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+' in bump';
+  document.querySelectorAll('[data-sign]').forEach(b=>pressed(b,+b.dataset.sign===st.sign));
+  document.querySelectorAll('[data-t]').forEach(b=>pressed(b,[st.h===0,st.neutral,st.h===48][+b.dataset.t]));
+  setRange($('bump'),st.h);setRange($('yaw'),st.neutral?Math.round(yaw*2)/2:st.a);
+  $('boT').textContent=(+(st.h/16).toFixed(4))+' in';
+  $('yo').textContent=degree(Math.abs(yaw))+(yaw<-.001?' inward':yaw>.001?' outward':'')+(st.neutral?' · center':'');
+  rows.push(['Tire to liner','≥ '+(Math.floor(lower*10)/10).toFixed(1)+' mm*']);
+  rows.push(['Tire to painted arch',g<-.03?'Contact':g<.15?'At limit':'≈ '+g.toFixed(1)+' mm',g<6.35]);
+  rows.push(['Modeled rack position',rq.toFixed(1)+' mm']);
+  let text=g<-.03?'The tire reaches the original painted arch. The tread cover still clears.':g<.15?'Within the contact tolerance of the painted arch.':g<6.35?'Less than the ¼ in target at the painted opening.':'Both checked parts have more than ¼ in modeled clearance here.';
+  if(Math.abs(g-6.35)<.15)text='Near the ¼ in target at the painted opening.';
+  say(rows,text,g<6.5,'* Conservative sampled bound for the liner. The arch uses a signed surface estimate. One corner follows the wishbones and tie rod. The rest of the suspension is hidden.');
+ }else if(st.mode==='door'){
+  tag=degree(st.d)+'   /   '+(st.alt?'Alternate':'Original')+' door axis';
+  if(st.alt){row('Door to bonnet',motion.samples['panels/finalFrontA'][door],.01,15);row('Arms to bonnet',motion.samples['hardware/finalFrontA'][door],.01,15);row('Door to cab',motion.samples['panels/787'][door],.01,15)}
+  rows.push(['Bonnet lifting past pivots',st.alt?'4.34 mm min':'Contact',!st.alt]);
+  say(rows,st.alt?'Both mounting pads stay put. Minimum skin gap to the bonnet is 1.53 mm at 1.3° of door swing.':'The lower sockets cross the lifting bonnet at about 2.5° to 6.3°. The positions shown here move only the doors.',!st.alt,'Study hardware only. Seals are not simulated. Donor seats are 18-inch placeholders and intersect the shut doors. Actual 15-inch seats still need a fit check.');
+ }else{
+  const w=motion.wing,u=st.w/15;
+  tag='Wing '+degree(st.w)+'   /   Cover '+degree(st.r);
+  let post=w.post[u][r],blade=w.chord[u][r],stay=w.support[r];
+  row('Uprights to cover',post,6.35,700);row('Wing to cover',blade,6.35,900);row('Stays to cover',stay,6.35,500);rows.push(['Stays to diffuser','11.8 mm']);
+  let a=Math.min(...w.post[u],...w.chord[u],...w.support);
+  say(rows,a<.01?'This wing position blocks the cover within its 60° sweep.':a<6.35?'These envelopes narrowly miss. Allow more room for actual brackets.':'For this example, fold the wing first with the cover shut. The exhaust still needs a passage.',a<6.35,'Illustrative only. Wing box 1,920 × 300 × 65 mm, 900 mm above the pivots. Supports at Z ±280 mm. Placement envelopes share the pivot region. No wing is included in the car STEP.');
+ }
+ $('angleTag').textContent=tag;ask()
+}
+function stop(){paused=true;cancelAnimationFrame(anim);$('play').textContent='Play'}
+function play(){
+ if(!paused)return stop();
+ let door=st.mode==='door',wing=st.mode==='wing',cap=door?65:60;
+ let onlyF=!door&&!wing&&[1,4,5,6].includes(st.view),onlyR=wing||!door&&[2,7,8].includes(st.view);
+ let a=door?st.d:onlyR?st.r:st.f;
+ let delta=a>=cap? -1:1;
+ if(!door&&!wing&&[0,9].includes(st.view)){eye([.5,.33,1]);st.center=[-1380,766,0];st.sz=Math.max(5540,2900*st.aspect)}
+ let prev=performance.now(),v=a;paused=false;$('play').textContent='Pause';
+ function move(now){if(paused)return;let dt=Math.min(100,now-prev);prev=now;v=clamp(v+delta*(v<16?4.1:10)*dt/1000,0,cap);
+ let q=Math.round(v*4)/4;if(door)st.d=q;else{if(!onlyR)st.f=q;if(!onlyF)st.r=q}
+ update();if(v<=0&&delta<0||v>=cap&&delta>0)stop();else anim=requestAnimationFrame(move)}
+ anim=requestAnimationFrame(move)
+}
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>switchMode(el.dataset.mode));
+document.querySelectorAll('[data-sign]').forEach(el=>el.onclick=()=>{st.sign=+el.dataset.sign;selectView(st.view)});
+document.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{let n=+el.dataset.t;if(n===0)st.h=0;if(n===1)st.neutral=true;if(n===2)st.h=48;update()});
+$('view').onchange=e=>selectView(+e.target.value);$('play').onclick=play;
+$('shut').onclick=()=>setQuick(0);$('half').onclick=()=>setQuick(30);$('end').onclick=()=>setQuick(st.mode==='door'?65:60);
+for(let [k,id]of Object.entries({f:'bon',r:'rear',w:'wing',d:'door',a:'yaw',h:'bump',db:'driverB',pb:'passB',rack:'rackPos',plane:'plane'}))$(id).oninput=e=>{stop();st[k]=+e.target.value;if(k==='a')st.neutral=false;if(st.mode==='cover'&&st.view===9&&(k==='r'||k==='f')&&st[k]>10){st.center=[-1380,766,0];st.sz=Math.max(5540,2900*st.aspect)}if(k==='plane')toggleView();update()};
+$('trial').onchange=e=>{stop();st.trial=e.target.checked;st.ex=st.trial||st.view===7;st.alt=st.trial;if(st.ycut)st.plane=st.alt?281:295;toggleView();update()};
+for(const k of ['alt','ex','clip'])$(k).onchange=e=>{st[k]=e.target.checked;if(k==='alt'&&st.ycut)st.plane=st.alt?281:295;toggleView();update()};
+$('fit').onclick=()=>{fit()};$('reset').onclick=()=>selectView(st.view,true);$('side').onclick=()=>{eye([0,0,st.mode==='tire'?st.sign:st.mode==='rack'&&st.view===2?-1:1]);ask()};
+function rackPair(){
+ const b=2*(49*st.db+st.pb);
+ return [motion.rack[b],motion.rack[b+1]];
+}
+function rackWheel(s){
+ const l=motion.tyres[s][s<0?st.db:st.pb],r=st.rack;
+ if(r===0)return l[141];
+ let a=0,b=140;
+ while(b>a+1){
+  let m=(a+b)>>1;
+  if(s*l[m][14]<s*r)a=m;else b=m;
+ }
+ const t=clamp((r-l[a][14])/(l[b][14]-l[a][14]),0,1);
+ return l[a].map((x,i)=>x+t*(l[b][i]-x));
+}
+function rackUpdate(){
+ const [l,r]=rackPair(),dl=motion.tyres['-1'][st.db],pl=motion.tyres['1'][st.pb];
+ let lo=Math.ceil(10*Math.max(dl[140][14],pl[0][14]))/10, hi=Math.floor(10*Math.min(dl[0][14],pl[140][14]))/10;
+ $('rackPos').min=lo;$('rackPos').max=hi;
+ st.rack=clamp(st.rack,lo,hi);
+ for(const [k,id,out] of [['db','driverB','dbO'],['pb','passB','pbO'],['rack','rackPos','rackO']]){
+  setRange($(id),st[k]);
+  $(out).textContent=k==='rack'?(st.rack===0?'0 mm':Math.abs(st.rack).toFixed(1)+' mm '+(st.rack>0?'to passenger':'to driver')):(st[k]/16)+' in';
+ }
+ document.querySelectorAll('[data-rack]').forEach(el=>pressed(el,[st.db===0&&st.pb===0,st.rack===0,st.db===48&&st.pb===48][+el.dataset.rack]));
+ const buttons=[...$('pickers').querySelectorAll('button')];
+ for(const [i,q]of [l,r].entries()){
+  const d=i?'P':'D';
+  buttons[2*i].textContent=d+(q[5]?' · ¼ in':' · study limit');
+  buttons[2*i+1].textContent=d+' · touch';buttons[2*i+1].hidden=!q[2];
+ }
+ const wheel1=rackWheel(-1),wheel2=rackWheel(1);
+ const yaw=t=>Math.abs(t[15]).toFixed(2)+'°'+(Math.abs(t[15])<.005?'':t[15]<0?' in':' out');
+ const gap=t=>t[12]<-.10?'Contact':t[12]<.10?'At limit':'≈ '+t[12].toFixed(1)+' mm';
+ const rows=[];
+ for(const [name,arr]of [['Driver',wheel1],['Passenger',wheel2]]){
+  rows.push([name+' · '+yaw(arr),gap(arr),arr[12]<6.35]);
+ }
+ const side=q=>q[1]?'passenger':'driver';
+ const limit=q=>q[2]?Math.abs(q[0]).toFixed(2)+' mm · '+(q[1]?'P':'D'):'Clear to yaw limit';
+ rows.push(['Contact turning to D',limit(l)],['Contact turning to P',limit(r)]);
+ rows.push(['¼ in rack range',l[3].toFixed(2)+' to +'+r[3].toFixed(2)+' mm']);
+ const q=st.rack>0?r:l,dist=Math.abs(st.rack),cross=q[2]&&dist>=Math.abs(q[0])-.055;
+ let text=cross?'At or past first contact on the '+side(q)+' side in this direction.':q[5]&&dist>=Math.abs(q[3])-.055?'At or past the first ¼ in threshold at the '+(q[4]?'passenger':'driver')+' arch.':'Inside the ¼ in steering window for this pair of heights.';
+ st.spot=null;
+ if(cross||q[5]&&Math.abs(dist-Math.abs(q[3]))<.06){
+  const qt=cross?1:4,s=q[qt]?1:-1,pt=motion.contact[s][s<0?st.db:st.pb][(s*st.rack>0?'out':'in')+(cross?'0':'6')];
+  if(pt)st.spot=pt;
+  if(pt)text+=' Gold ring projects first '+(cross?'touch':'limit')+' at X '+Math.round(pt[0])+', Y '+Math.round(pt[1])+', Z '+Math.round(pt[2])+' mm.';
+ }
+ say(rows,text,!!cross||q[5]&&dist>=Math.abs(q[3])-.055,'D = driver, P = passenger. Rack travel runs toward −Z or +Z from center. Wheel yaw and gaps interpolate the wishbone and tie-rod solutions. First thresholds use finer checks from center. The ±35° limit is per wheel. Liners clear throughout.');
+ return 'D '+(st.db/16)+' in   /   P '+(st.pb/16)+' in   /   Rack '+st.rack.toFixed(1)+' mm';
+}
+document.querySelectorAll('[data-rack]').forEach(el=>el.onclick=()=>{let k=+el.dataset.rack;if(k!==1)st.db=st.pb=k===0?0:48;else st.rack=0;update()});
+
+await boot();
+}
+
+</script>
+</body></html>
