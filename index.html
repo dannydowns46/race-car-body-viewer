@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-KsWQhOWon6ndsPm6GDn90GRccWZ98pO2MrWlw1jMje0='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-6CsAoHG8jDsW0VtwpvCbYKYpo64aYyiYQhQPitDmf4o='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9faf9">
-<title>Study 10  ·  H9  |  Body and motion</title>
+<title>Study 10  ·  H10  |  Body and motion</title>
 <style>:root{color-scheme:light;--bg:#edf0f2;--ink:#142833;--muted:#526772;--border:#d9e1e5;--sheet:#fff;--accent:#bc1d1b;--active:#036c70;--tint:#dfefee;--bar:#eef1f2;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-synthesis:none}
 *{box-sizing:border-box}html,body,main,#markSheet{max-width:100vw;max-width:100dvw}
 html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
@@ -125,7 +125,20 @@ main.expanded .workspace{grid-template-columns:1fr;grid-template-rows:1fr}main.e
 @media(max-height:580px) and (max-width:640px){#swatches button{height:40px}.windowsRow{margin-top:6px;padding-top:6px}}
 #events button{color:var(--active);border-color:#c8dede}
 @media(max-width:390px){.markTools{gap:2px}.markTools button{font-size:13px;padding-inline:7px}.ink{gap:2px}.ink button{min-width:30px;width:30px;min-height:30px}.ink button:before{width:19px;height:19px}#sendPic{padding:6px}}
-@media(max-width:346px){.markTools{padding-inline:4px}.markTools button{padding-inline:6px}.ink button{min-width:27px;width:27px;min-height:27px}.ink button:before{width:17px;height:17px}}</style>
+@media(max-width:346px){.markTools{padding-inline:4px}.markTools button{padding-inline:6px}.ink button{min-width:27px;width:27px;min-height:27px}.ink button:before{width:17px;height:17px}}
+.sub10{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0}
+#windowViews{grid-template-columns:1.3fr .9fr 1fr}
+.sub10 button{font-size:12px;min-height:35px;padding:4px 2px}
+.sub10 button[aria-pressed=true]{background:#183446;color:white;border-color:#183446}
+#swap10{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));right:max(70px,calc(56px + env(safe-area-inset-right)));font-weight:650;font-size:13px;min-height:36px;padding:5px 11px;background:#fffefdf2;box-shadow:0 1px 5px #0001}
+#swap10:hover{background:#e5eaef}
+#bodyQuick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#bodyQuick #showCut{grid-column:1/-1}
+#controls{scroll-padding-block:8px}
+#swap10[hidden],.sub10[hidden]{display:none!important}
+@media(max-width:730px){#swap10{bottom:9px;right:max(61px,calc(49px + env(safe-area-inset-right)));min-height:34px;font-size:12px;padding:5px 9px}}
+@media(max-width:355px){#swap10{right:54px}#angleTag:has(+ #swap10:not([hidden])){max-width:calc(100% - 146px)}}
+</style>
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study 10"><link rel="icon" href="data:,">
 <style>
@@ -146,7 +159,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
  <noscript>JavaScript and WebGL 2 are required to explore this model.</noscript></section>
 <main hidden>
  <header>
-  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H9</span></div>
+  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H10</span></div>
   <nav id="tabs" aria-label="Study">
    <button data-mode="body">Body</button><button data-mode="cover">Covers</button><button data-mode="door">Doors</button><button data-mode="tire">Tires</button><button data-mode="wing">Wing</button>
   </nav>
@@ -166,9 +179,9 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
    </div>
    <div id="witness" hidden></div>
    <button id="expand" class="icon" title="Expand model" aria-label="Expand model"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsPath" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-   <div id="angleTag"></div>
+   <div id="angleTag"></div><button type="button" id="swap10" hidden aria-label="Switch between the H9 and H10 engine covers">Show H9</button>
    <div id="warnTag" hidden></div>
-   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H9</h2><p id="fail">Preparing the model.</p></div></div>
+   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H10</h2><p id="fail">Preparing the model.</p></div></div>
   </div>
   <aside id="finishPanel" aria-label="Paint and glass" hidden>
    <section class="block">
@@ -211,10 +224,10 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
        <button data-head="headSlice">H4 section</button><button data-head="headH9">H9 section</button><button id="removeLens" aria-pressed="false">Lift cover</button>
       </div>
     </div>
-     <div class="seg" id="compare" aria-label="Rear shoulder shape"><button data-shoulder="0">Original shoulder</button><button data-shoulder="1">Smoothed</button></div>
+     <div class="sub10" hidden id="returnViews"><button type="button" data-study10="insideRear" aria-pressed="false" aria-label="Inside">Inside</button><button type="button" data-study10="rearMouth" aria-pressed="false" aria-label="Rear">Rear</button><button type="button" data-study10="rearLip" aria-pressed="false" aria-label="Corner">Corner</button><button type="button" data-study10="rearLand" aria-pressed="false" aria-label="Section">Section</button></div><div class="sub10" hidden id="windowViews"><button type="button" data-study10="wind" aria-pressed="false" aria-label="Windshield">Windshield</button><button type="button" data-study10="windBolt" aria-pressed="false" aria-label="Windshield screw">Detail</button><button type="button" data-study10="windCut" aria-pressed="false" aria-label="Windshield section">Section</button><button type="button" data-study10="windows" aria-pressed="false" aria-label="Side window">Side glass</button><button type="button" data-study10="sideBolt" aria-pressed="false" aria-label="Side window screw">Detail</button><button type="button" data-study10="sideCut" aria-pressed="false" aria-label="Side window section">Section</button></div><div class="seg" id="compare" aria-label="Rear shoulder shape"><button data-shoulder="0">H9 · Previous</button><button data-shoulder="1">H10 · Revised</button></div>
      <div id="look" class="seg"><button data-look="0">Gloss</button><button data-look="1">Clay</button><button data-look="2">Zebra</button><button data-look="3">Strips</button></div>
      <div id="lightRow" class="slider"><button type="button" id="sweep" aria-pressed="false">Sweep light</button><label for="light">Light angle</label><output id="lightO" for="light"></output><input id="light" type="range" min="-90" max="90" value="0" step=".25"></div>
-     <div id="bodyQuick" class="row"><button id="inspectHd">Headlights</button><button id="inspectSh">Shoulder</button><button id="inspectGr">Grille</button><button id="inspectLt">Tail light</button><button id="showCut" hidden>See section</button></div>
+     <div id="bodyQuick" class="row"><button id="inspectSh">Shoulder</button><button id="inspectReturn">Return</button><button id="inspectGlass">Glazing</button><button id="inspectHd">Headlights</button><button id="inspectGr">Grille</button><button id="inspectLt">Tail light</button><button id="showCut" hidden>See section</button></div>
     </div>
     <div id="motionPanel" hidden>
      <div id="wingRow" class="slider"><label for="wing">Fold wing</label><output id="wingO" for="wing"></output><input id="wing" type="range" min="0" max="75" step="1" value="60"></div>
@@ -261,15 +274,16 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
 </div>
 
 <script>
+'use strict';
 
-const release={"dir":"d872e29ec5426d7e","len":23957285,"step":737280,"parts":33,"rev":"H9"},lamps={"dir":"a9e1baeca1cd53cb","step":737280,"len":2979493,"parts":5},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
+const release={"dir":"3e7051b6431d95db","len":33419783,"step":737280,"parts":46,"rev":"H10"},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
 const tokenOK=/^[0-9a-zA-Z_-]{43}$/;
 function tokenIn(s){s=s.trim().split('#').pop().replace(/^key=/,'').split('&')[0];return tokenOK.test(s)?s:''}
 function unlockMsg(head,hint,canType=true){
  pane.hidden=false;run.hidden=!canType;alertBox.textContent=head;info.textContent=hint;progress.hidden=canType
 }
 function setBar(n){progress.value=n}
-async function readPack(keyString,release,label,begin,share){
+async function decoded(keyString){
  if(!crypto.subtle||!window.DecompressionStream)throw Error('This viewer needs a current browser with secure storage and gzip streaming. Try Safari, Chrome or Edge over HTTPS.');
  const asB64=atob(keyString.replace(/-/g,'+').replace(/_/g,'/')+'=');
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(asB64,v=>v.charCodeAt(0)),'AES-GCM',false,['decrypt']);
@@ -292,15 +306,15 @@ async function readPack(keyString,release,label,begin,share){
     }
    }
    block.set(new Uint8Array(buf),release.step*k);
-   cnt+=buf.byteLength;setBar(begin+.8*share*cnt/release.len);
-   info.textContent=(begin>.5?'Headlamps  ':'Car  ')+(cnt/1e6).toFixed(1)+' of '+(release.len/1e6).toFixed(1)+' MB'
+   cnt+=buf.byteLength;setBar(.05+.74*cnt/release.len);
+   info.textContent='Loading '+(cnt/1e6).toFixed(1)+' of '+(release.len/1e6).toFixed(1)+' MB'
   }
  };
  await Promise.all(Array.from({length:4},loading));
  let clear;
- try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:new TextEncoder().encode(label)},key,block.subarray(12))}
+ try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:new TextEncoder().encode('study10-body-v1')},key,block.subarray(12))}
  catch(e){throw Error('This link did not unlock the model. Open the full link including the part after # or paste it below.')}
- info.textContent=begin>.5?'Fitting the headlamps…':'Preparing the car…';setBar(begin+.86*share);
+ info.textContent='Preparing the car…';setBar(.82);
  const data=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const bytes=new DataView(data).getUint32(0,true);
  const [meta,motion]=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,bytes)));
@@ -325,17 +339,7 @@ async function readPack(keyString,release,label,begin,share){
    const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),q=>q.toString(16).padStart(2,'0')).join('');
    if(actual!==meta.hash)throw Error('The data check failed. Please reload the viewer.')
  }
- return [meta,motion,body]
-}
-async function decoded(token){
-  const [meta,motion,body]=await readPack(token,release,'study10-body-v1',.025,.86);
-  const [extra,unused,more]=await readPack(token,lamps,'study10-lamps-v1',.79,.16);
-  if(extra.base!==meta.hash)throw Error('The car and headlamps are different revisions. Please reload the viewer.');
-  const combined=new Uint8Array(body.byteLength+more.byteLength);
-  combined.set(new Uint8Array(body));combined.set(new Uint8Array(more),body.byteLength);
-  for(const p of extra.parts)p.start+=body.byteLength;
-  meta.parts=meta.parts.filter(p=>p.id!=='781').concat(extra.parts);meta.bytes=combined.byteLength;meta.hash='00219b6a9283317f6f3b534144fe9c2022a53dbcb2091830a829a118a872d15c';
-  setBar(.96);return [meta,motion,combined.buffer]
+ setBar(.96);return [meta,motion,body]
 }
 let busy=false;
 async function openModel(token){
@@ -345,7 +349,7 @@ async function openModel(token){
  try{
   unlockMsg('Opening Study 10  ·  '+release.rev,'Getting the model ready…',false);setBar(.02);
   const [meta,motion,data]=await decoded(token);
-  if(!tokenIn(location.hash))history.replaceState(null,'',location.pathname+location.search+'#'+token);
+  if(!tokenIn(location.hash))history.replaceState(null,'',location.pathname+'#'+token);
   pass.value='';document.querySelector('main').hidden=false;await launchCar(meta,motion,data);pane.hidden=true
  }catch(e){unlockMsg('Unable to open the car',e.message||'Try reopening your link in a current browser.');busy=false;run.querySelector('button').textContent='Try again'}
 }
@@ -433,7 +437,8 @@ function each(fn){
     fn(p,[1,0,0,x,0,1,0,y,0,0,1,0]);continue;
    }
   }
-  if(p.sec!=null&&(!st.clip||st.ax!==2||Math.abs(p.sec-st.plane)>.001))continue;
+  if(p.stamp&&st.v!==p.stamp)continue;
+  if(p.sec!=null&&(!st.clip||st.ax!==(p.sax??2)||Math.abs(p.sec-st.plane)>.001))continue;
   if(st.v==='rackView'&&p.cat==='hood'&&st.clip&&st.ax===0&&st.plane===60&&st.cutSide===1&&!st.reversed&&p.lo[0]>st.plane)continue;
   if(p.cat==='tail'&&((p.id==='before')===!!st.current))continue;
   if(st.mode==='tire'){
@@ -656,7 +661,9 @@ async function boot(){
   program();let buf=rawBuffer;rawBuffer=null;
   if(buf.byteLength!==meta.bytes)throw Error('Incomplete geometry in this copy.');
   for(let p of meta.parts)upload(p,buf);
-  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('body');{let q=new URLSearchParams(location.search).get('inspect');if(q==='shoulder'){st.look=3;st.light=22;focusView('shoulder')}else if(['headlights','headDetail','headBack','headSlice','headH9','headParts','front'].includes(q))focusView(q);else if(!q)focusView('headlights')};$('status').hidden=true;ask()
+  size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('body');{let q=new URLSearchParams(location.search).get('inspect');if(q==='glare'){finish.hex='#525d67';syncFinish();st.look=0;st.light=24.25;focusView('glare')}
+ else if(q==='shoulder'){st.look=3;st.light=22;focusView('shoulder')}
+ else if(q&&choices.body.includes(q))focusView(q)};$('status').hidden=true;ask()
  }catch(e){$('status').hidden=false;$('status').querySelector('h2').textContent='The model could not be drawn';$('fail').textContent=e.message;console.error(e)}
 }
 function rackPair(){
@@ -738,6 +745,18 @@ function group(p){return p.cat==='sill'?'sills':p.cat}
 const exAll=Object.keys(cat).filter(k=>k!=='seats'&&k!=='wing');
 const partsAll=exAll.join(' '),tailSet='tail brake grille screen muffler rearHinges splitters rail headers wheel sills cab glass door',noseSet='hood lens duct vent liner bond frontHinges splitters rod radiator cockpit cab pad wheel sills door glass pivot';
 const presets={
+ glare:['Tail reflection',[.0000816,.9389686,.3440028],[-3275.601,295.976,498.954],1510,1.25,tailSet],
+ insideRear:['Return · inside',[1,-.272,.132],[-3427,332,0],2090,2.23,'tail brake grille screen'],
+ rearMouth:['Return · rear',[-1,.049,.12],[-3431,310,40],2220,2.2,tailSet],
+ rearLip:['Return · detail',[1,-.625,-.65],[-3425,281,480],407,1.26,'tail brake grille screen'],
+ rearLand:['Return · section',[0,0,1],[-3421,319,88.9],150,1.14,'tail grille screen muffler',[2,88.9,1,8]],
+ wind:['Windshield',[1,.615,.385],[-875,701,0],1610,1.60],
+ windows:['Side window',[.29,.24,1],[-1502,758,595],1110,1.49],
+ windBolt:['Windshield · detail',[.74,.91,.29],[-920,604,610],369,1.31],
+ sideBolt:['Side window · detail',[.10,.18,1],[-1190,653,657],260,1.23],
+ windCut:['Windshield · section',[0,0,1],[-520.23,538.52,0],36.5,1.14,'cab glass',[2,0,1,1.35]],
+ sideCut:['Side window · section',[1,0,0],[-1512.6,568.15,692.52],25.8,1.12,'door',[0,-1512.6,1,1]],
+
  headlights:['Headlights · front',[1,.004,0],[523,382,0],2200,1.62],
  headDetail:['Headlights · close-up',[1,.28,.13],[451,277,640],654,1.08,noseSet],
  headBack:['Headlights · back',[-1,.28,.54],[440,241,642],822,1.38,'lens'],
@@ -787,7 +806,7 @@ const presets={
  wingBase:['Support path',[-.5,.33,1],[-3420,158,191],1240,1.37,'rearHinges splitters rail wing frame']
 };
 const choices={
- body:['three','headlights','headDetail','headBack','headParts','headSlice','headH9','shoulder','rear','grille','light','lampCut','sideBody','top','front','inlet','cabEnd','vent'],
+ body:['three','glare','rearMouth','insideRear','rearLip','rearLand','wind','windBolt','windCut','windows','sideBolt','sideCut','headlights','headDetail','headBack','headParts','headSlice','headH9','shoulder','rear','grille','light','lampCut','sideBody','top','front','inlet','cabEnd','vent'],
  cover:['all','rearFull','rearLink','rearSlot','rearLinkEnd','rearSide','rearJamb','rearAero','frontFull','inlet','frontLink','frontCut','frontSeat','seatCut'],
  door:['doorView','inside','post','noseDoor','lower','all'],wing:['wingView','wingRear','wingBase'],
  tire:{front:['frontWheel','frontLiner','frontSlice'],rack:['rackView','rackTop'],rear:['rearWheel','rearGap','rearSlice']}
@@ -822,7 +841,10 @@ function focusView(v,keep=false){
   setSlice(...(clip||[]));
   if(clip)$('cut').open=false;
  }
- eye(dir);st.center=center;st.aspectRef=ratio;st.sz=w*Math.max(1,st.aspect/ratio);
+ if(st.mode==='body'&&!compared10(v))st.current=true;
+ eye(dir);
+ if(v==='glare')viewAxes=[[.6844194,.2507561,-.6846105],[-.7290886,.2354981,-.6426278],[.0000816,.9389686,.3440028]].map(norm);
+ st.center=center;st.aspectRef=ratio;st.sz=w*Math.max(1,st.aspect/ratio);
  st.tracker=null;showSlice();update();
 }
 function menu(key){
@@ -867,22 +889,38 @@ function detailTrack(){
  if(st.v==='rearSlice')showSlice();
 }
 const focusedMotion=()=>st.mode==='wing'?'rear':st.mode==='door'?'door':(st.v.startsWith('rear')?'rear':st.v==='all'?'both':'front');
+const compared10=v=>['glare','three','shoulder','rear','top','sideBody','rearMouth'].includes(v);
 function bodyReport(){
  hide('showCut',!['light','lampCut','cabEnd'].includes(st.v));write('showCut',st.v==='lampCut'?'See lamp':st.v==='cabEnd'?'Channel section':'See section');
  const v=st.v;
- const compare=['three','shoulder','rear','top','sideBody'].includes(v);
+ const compare=compared10(v);
+ const ret=['insideRear','rearMouth','rearLip','rearLand'].includes(v);
+ const windows=['wind','windows','windBolt','sideBolt','windCut','sideCut'].includes(v);
+ hide('returnViews',!ret);hide('windowViews',!windows);
+ choose('study10',v);
+ pressed($('inspectGlass'),windows);pressed($('inspectReturn'),ret);
  hide('compare',!compare);hide('lightRow',st.look===1);
  choose('look',st.look);choose('shoulder',+st.current);
  write('lightO',degree(st.light));setRange($('light'),st.light);
- const views={shoulder:'inspectSh',grille:'inspectGr',light:'inspectLt'};
+ const views={glare:'inspectSh',grille:'inspectGr',light:'inspectLt'};
  for(let [k,id]of Object.entries(views))pressed($(id),v===k);
  const finishLabel=[paintName(),'Clay','Zebra','Strips'][st.look];
- const tag=(compare&&!st.current?'Before smoothing':'H9')+'   ·   '+finishLabel;
+ const tag=(compare&&!st.current?'H9':'H10')+'   ·   '+finishLabel;
  const hl=v.startsWith('head');
  hide('headControls',!hl);pressed($('inspectHd'),hl);
  choose('head',v);hide('removeLens',v==='headParts');pressed($('removeLens'),!!st.bareLamp);
  write('removeLens',st.bareLamp?'Refit cover':'Lift cover');
- if(hl){
+ if(ret){
+  head(v==='rearLand'?'Under the exhaust':v==='rearLip'?'Corner return':v==='insideRear'?'Inside the cover':'Rear opening',
+   v==='rearLand'?'Section through one exhaust tip. The red edge rolls forward below the grille.':'The bridge is deeper under both pipes. The return runs around both corners and eases out at the bottom of each leg.','Rear opening');
+  say([['Opening height change',st.current?'−25.4 mm':'H9 reference'],['Pocket to lip · center',st.current?'37.7 mm':'12.3 mm'],['Return · straight leg',st.current?'12.7 mm':'None'],['Skin to diffuser at 60°',st.current?'7.1 mm':'H9 reference']],
+   'Pull back ⅜″, then tilt aft to 60°. Fold the test wing first. Use Covers to move the assembly.',false,'The diffuser and exhaust stay fixed. Clearances use the modeled tip length.');
+ }else if(windows){
+  const side=['windows','sideCut','sideBolt'].includes(v),section=['windCut','sideCut'].includes(v);
+  head((side?'Side window':'Windshield')+(section?' section':''),section?'Teal is glazing and gold is the seat. The silver screw threads into the dark receiver behind the red flange.':'The socket screw seats in a flat-backed collar recessed just below the clear surface.',side?'Each door':'Fixed glazing');
+  say([['Flush fasteners',side?'20 × M3':'32 × M4'],['Panel thickness',side?'4.76 mm':'6.35 mm'],['Seat diameter',side?'7.74 mm':'11.50 mm'],['Through bore',side?'5.24 mm':'7.80 mm']],
+   'The tapered head bears on metal. A straight clearance hole passes through the glazing.',false,side?'The blue-gray section is the bonded inner. The nearest receiver has about 0.4 mm of clearance.':'The 0.030″ bond allowance stays in place. Verify expansion and retention before drilling.');
+ }else if(hl){
   head(v==='headParts'?'Headlamp assembly':v==='headBack'?'Rear access':v==='headSlice'?'Large lamp section':v==='headH9'?'Small lamp section':v==='headDetail'?'Passenger headlamp':'Twin round headlights',v==='headParts'?'Drag to turn the separated parts.':v==='headBack'?'Both bulb sockets face the back of the molded carrier.':'Large low/high beam below, small driving light above and outboard.','12 V lighting study');
   say([['Large · H4','5¾″  ·  60/55 W'],['Small · H9','90 mm  ·  65 W'],['Small lamp offset','84 mm out, 122 mm up'],['Outer cover','⅛″ clear PC']],
     v==='headParts'?'The formed cover, gasket and fiberglass ledge lift away from the black carrier. Part spacing is exaggerated to show the stack.':v==='headBack'?'The carrier steps back under the sloped nose so the small lamp can point forward. The two openings face the same direction.':'The black carrier sits behind the existing bonnet openings. Ten flush screws per side hold the cover on metal seats.',
@@ -907,10 +945,10 @@ function bodyReport(){
   say([['Pin centers','1,012 mm apart'],['Height above splitter','12 mm'],['Pin diameter','¼″'],['Base footprint','33.6 × 32 mm']],
    'The pins leave the center of the inlet open. Select Front pin in Covers for the moving detail.',false,'The splitter is unchanged. Attachment holes and loads still need to be resolved.');
  }else{
-  head('Rear shoulder',v==='shoulder'?'Sweep the light or drag the slider. Switch shoulders to compare the same reflection.':'Compare the previous shoulder with the new blend under the same light.','Section behind the wheel');
-  say([['Local radius before','109–276 mm'],['Local radius after','179–194 mm'],['Largest sampled change','3.44 mm']],
-   st.look===3?'Follow the three highlights as they pass over the wheel and into the tail. The fastback crease is unchanged.':st.look===2?'Move the light to see how the reflection bands cross the shoulder. Check the broad outer roll separately from the inner fastback crease.':'The outer shoulder rolls into the side more gradually. The wheel opening, tail lamps and fastback crease stay in place.',false,
-   'Radii are sampled across the marked part of the shoulder at X = −3,170 mm. The comparison changes only this blend on both sides.');
+  head('Rear shoulder','Switch between H9 and H10 with the camera held still. Sweep the light to follow the highlight into the tail.','Reflection study');
+  say([['Shoulder',st.current?'H10 · revised':'H9 · reference'],['Rear travel','3 in'],['Smallest tire gap','10.3 mm']],
+   'The crown rolls more evenly into the rear corner. The fastback crease and wheel opening stay in place.',false,
+   'The comparison swaps the whole engine cover, including the change to the lower rear opening.');
  }
  return tag
 }
@@ -1046,6 +1084,8 @@ function update(){
    setRange($(id),value);write(id+'O',id==='rear'?rearText():degree(value))
   }
  }
+ hide('swap10',!body||!['glare','rearMouth','shoulder'].includes(st.v));
+ write('swap10',st.current?'Show H9':'Show H10');
  const tag=({body:bodyReport,cover:coverReport,door:doorReport,wing:wingReport,tire:tireReport})[mode]();
  write('angleTag',tag+(cov&&all&&st.d>0?'  ·  Doors '+degree(st.d):''));ask();
 }
@@ -1235,6 +1275,8 @@ function connectFinish(expand){
  });
 }
 function connect(){
+ for(const el of $$('[data-study10]'))el.onclick=()=>{focusView(el.dataset.study10);$('controls').scrollTop=0};
+ $('swap10').onclick=()=>{st.current=!st.current;update()};
  $('inspectHd').onclick=()=>focusView('headlights');
  $('removeLens').onclick=()=>{st.bareLamp=!st.bareLamp;update()};
  for(const el of $$('[data-head]'))el.onclick=()=>focusView(el.dataset.head);
@@ -1255,7 +1297,7 @@ function connect(){
  $('eventOne').onclick=()=>{stopPlay();st.r=2;focusView('rearSide')};
  $('eventTwo').onclick=()=>{stopPlay();st.r=6.640625;focusView('rearJamb')};
  $('allOpen').onclick=()=>{stopPlay();Object.assign(st,{f:60,r:60,d:65,doors:'both'});focusView('all')};
- for(const [k,v]of Object.entries({inspectSh:'shoulder',inspectGr:'grille',inspectLt:'light'}))$(k).onclick=()=>focusView(v);
+ for(const [k,v]of Object.entries({inspectSh:'glare',inspectGlass:'wind',inspectReturn:'insideRear',inspectGr:'grille',inspectLt:'light'}))$(k).onclick=()=>{focusView(v);$('controls').scrollTop=0};
  for(const [k,v]of Object.entries({light:'light',bon:'f',rear:'r',door:'d',wing:'w',bump:'h',yaw:'a',driverB:'db',passB:'pb',rackPos:'rack'})){
   $(k).oninput=e=>{stopPlay();st[v]=e.target.valueAsNumber;if(k==='yaw')st.neutral=false;update()}
  }
@@ -1345,7 +1387,7 @@ function sketch(){
  c.fillStyle='#172c37';c.fillRect(0,h,w,bar);
  const label=presets[st.v][0];
  const small=v=>Math.round(v*10)/10;
- captureTitle='Study 10 H9 · '+label+' · '+$('angleTag').textContent.replace(/^H8\.1\s+·\s+/,'');
+ captureTitle='Study 10 H10 · '+label+' · '+$('angleTag').textContent.replace(/^H8\.1\s+·\s+/,'');
  let details=[viewAngles(),'Center '+st.center.map(Math.round).join(', '),'Width '+Math.round(st.sz)+' mm'];
  if(st.mode==='body')details.push('Light '+st.light+'°');
  if(st.look!==1&&st.look!==2)details.push(finish.hex.toUpperCase());
@@ -1365,7 +1407,7 @@ function storePicture(blob,file){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=file;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 async function saveSketch(share=false){
- const name='Study 10 H9 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
+ const name='Study 10 H10 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
  $('saveMark').disabled=$('sendPic').disabled=true;
  try{
   const blob=await new Promise(ok=>notes.toBlob(ok,'image/png'));if(!blob)throw Error('No capture');
