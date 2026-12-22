@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-/4UHXOvFF49mGvVwjgZQYHcE6Rdb3KQvkFg2+hyRYDo='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-LXOjiOgpEqu8j3mvHDKNASuKUfPZgDBWkUqilR1uF3M='; style-src 'unsafe-inline'; connect-src 'self'; img-src data: blob:; form-action 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9faf9">
-<title>Study 10  ·  H19  |  Body and motion</title>
+<title>Study 10  ·  H20  |  Body and motion</title>
 <style>:root{color-scheme:light;--bg:#edf0f2;--ink:#142833;--muted:#526772;--border:#d9e1e5;--sheet:#fff;--accent:#bc1d1b;--active:#036c70;--tint:#dfefee;--bar:#eef1f2;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-synthesis:none}
 *{box-sizing:border-box}html,body,main,#markSheet{max-width:100vw;max-width:100dvw}
 html,body{margin:0;padding:0;width:100%;height:100%;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}
@@ -242,7 +242,11 @@ main.expanded .workspace{grid-template-columns:1fr;grid-template-rows:1fr}main.e
 .solo19 #wheel19Views{margin-bottom:14px;}
 .solo19 #lightRow{margin:5px 0 10px}
 .solo19 #swap10{font-variant-numeric:tabular-nums}
-@media(max-width:360px){.solo19 #goFull19{padding-inline:6px}.solo19 #wheel19Views button{font-size:12px}}</style>
+@media(max-width:360px){.solo19 #goFull19{padding-inline:6px}.solo19 #wheel19Views button{font-size:12px}}
+#bodyQuick #quickRocker{grid-column:1/-1;min-height:37px;font-size:13px;color:#005f68;border-color:#abcfd1;background:#f3fafa}
+#bodyQuick #quickRocker:hover{background:#dcf1f2}
+#quickRocker[hidden],#rockerViews[hidden]{display:none!important}
+#rockerViews button{padding-inline:4px;min-height:36px}</style>
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Study 10"><link rel="icon" href="data:,">
 <style>
@@ -332,12 +336,12 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
 <dialog id="sendModel19" aria-labelledby="inviteTitle19" aria-describedby="inviteNote19">
  <div class="inviteInside">
   <div class="inviteTitle">
-   <h2 id="inviteTitle19">Share Study 10 <span class="rev">H19</span></h2>
+   <h2 id="inviteTitle19">Share Study 10 <span class="rev">H20</span></h2>
    <button type="button" class="icon" id="inviteClose19" aria-label="Close sharing panel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   </div>
   <div class="inviteTabs" role="group" aria-label="Model to share">
-   <button type="button" data-invite="car" aria-pressed="true">Full car <small>49.5 MB</small></button>
-   <button type="button" data-invite="wheels" aria-pressed="false">Wheels only <small>1.8 MB</small></button>
+   <button type="button" data-invite="car" aria-pressed="true">Car viewer <small>7.7 MB to start</small></button>
+   <button type="button" data-invite="wheels" aria-pressed="false">H19 wheels <small>1.8 MB</small></button>
   </div>
   <figure id="inviteQR19"><canvas id="inviteCode19" width="260" height="260" role="img" aria-label="QR code for the guest viewer"></canvas>
   <figcaption>Scan to open on another device</figcaption></figure>
@@ -356,7 +360,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
 </dialog>
 <main hidden>
  <header>
-  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H19</span></div>
+  <div class="brand"><svg viewBox="0 0 116 36" width="80" height="32" aria-hidden="true"><path d="M3 26v-7l8-5c10-4 19 1 28-3 12-6 16-7 25-7 10 0 19 6 25 9 12 0 17 4 24 13H98a11 11 0 0 0-22 0H41a11 11 0 0 0-22 0z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.9"/><g fill="currentColor"><circle cx="30" cy="26" r="7.2"/><circle cx="87" cy="26" r="7.2"/></g></svg><strong>STUDY 10</strong><span class="rev">H20</span></div>
   <nav id="tabs" aria-label="Study">
    <button data-mode="body">Body</button><button data-mode="cover">Covers</button><button data-mode="door">Doors</button><button data-mode="tire">Tires</button><button data-mode="wing">Wing</button>
   </nav>
@@ -383,7 +387,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
    <button id="expand" class="icon" title="Expand model" aria-label="Expand model"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsPath" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
    <div id="angleTag"></div><button type="button" id="swap10" hidden aria-label="Switch between the H9 and H18 engine covers">Show H9</button>
    <div id="warnTag" hidden></div>
-   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H19</h2><p id="fail">Preparing the model.</p></div></div>
+   <div id="status" role="status"><div><span class="spinner"></span><h2>Opening H20</h2><p id="fail">Preparing the model.</p></div></div>
   </div>
   <aside id="finishPanel" aria-label="Paint and glass" hidden>
    <section class="block">
@@ -426,6 +430,9 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
        <button data-head="headSlice">H4 section</button><button data-head="headH9">H9 section</button><button id="removeLens" aria-pressed="false">Lift cover</button>
       </div>
     </div>
+     <div id="rockerViews" class="sub10" role="group" aria-label="Front rocker angles" hidden>
+      <button type="button" data-study10="rocker">Face</button><button type="button" data-study10="rockerFloor">Below</button><button type="button" data-study10="rockerJoint">Joint</button><button type="button" data-study10="rockerPair">Both sides</button>
+     </div>
      <div id="wheel19Views" class="sub10" role="group" aria-label="Wheels and tires" hidden>
       <button type="button" data-study10="wheels">On car</button><button type="button" data-study10="frontF14">Front</button><button type="button" data-study10="rearF14">Rear</button><button type="button" data-study10="r7Detail">Tread</button>
      </div>
@@ -457,7 +464,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
      <div id="look" class="seg"><button data-look="0">Gloss</button><button data-look="1">Clay</button><button data-look="2">Zebra</button><button data-look="3">Strips</button></div>
      <div id="lightRow" class="slider"><button type="button" id="sweep" aria-pressed="false">Sweep light</button><label for="light">Light angle</label><output id="lightO" for="light"></output><input id="light" type="range" min="-90" max="90" value="0" step=".25"></div>
      <button id="goLite19" type="button" hidden>Wheels only <span>1.8 MB ↗</span></button>
-     <div id="bodyQuick" class="row"><button type="button" id="quickWheels">F14 wheels &amp; R7 tires</button><button type="button" id="quickDeck">Fastback surface</button><button type="button" id="wallShortcut" hidden>Rear liner · width trial</button><button type="button" id="quickIntake">Roof intake</button><button type="button" id="quickFair">Rear fender</button><button type="button" id="quickCrease">Creases</button><button type="button" id="quickCrown">Rear curve</button><button id="quickRim">Tail edge</button><button id="quickFront">Front liner</button><button id="quickRear">Rear liner</button><button id="inspectSh">Shoulder</button><button id="inspectReturn">Return</button><button id="inspectGlass">Glazing</button><button id="inspectHd">Headlights</button><button id="inspectGr">Grille</button><button id="inspectLt">Tail light</button><button id="showCut" hidden>See section</button></div>
+     <div id="bodyQuick" class="row"><button type="button" id="quickRocker">Front rocker face</button><button type="button" id="quickWheels">F14 wheels &amp; R7 tires</button><button type="button" id="quickDeck">Fastback surface</button><button type="button" id="wallShortcut" hidden>Rear liner · width trial</button><button type="button" id="quickIntake">Roof intake</button><button type="button" id="quickFair">Rear fender</button><button type="button" id="quickCrease">Creases</button><button type="button" id="quickCrown">Rear curve</button><button id="quickRim">Tail edge</button><button id="quickFront">Front liner</button><button id="quickRear">Rear liner</button><button id="inspectSh">Shoulder</button><button id="inspectReturn">Return</button><button id="inspectGlass">Glazing</button><button id="inspectHd">Headlights</button><button id="inspectGr">Grille</button><button id="inspectLt">Tail light</button><button id="showCut" hidden>See section</button></div>
     </div>
     <div id="motionPanel" hidden>
      <div id="wingRow" class="slider"><label for="wing">Fold wing</label><output id="wingO" for="wing"></output><input id="wing" type="range" min="0" max="75" step="1" value="60"></div>
@@ -512,7 +519,7 @@ body:has(#keyPanel:not([hidden])){overflow:auto}
 <script>
 'use strict';
 
-const release={"dir":"e6a164d164e1014c","len":1815058,"step":737280,"parts":3,"rev":"H19","car":{"dir":"434c0c8434912595","len":47679308,"step":737280,"parts":65,"rev":"H18"}},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
+const release={"dir":"003a9b5b85f590ee","len":1662088,"step":737280,"parts":3,"rev":"H20","previous":{"dir":"e6a164d164e1014c","len":1815058,"step":737280,"parts":3,"rev":"H19","car":{"dir":"434c0c8434912595","len":47679308,"step":737280,"parts":65,"rev":"H18"}}},pass=document.getElementById('access'),info=document.getElementById('secureHint'),run=document.getElementById('unlock'),pane=document.getElementById('keyPanel'),progress=document.getElementById('progress'),alertBox=document.getElementById('secureTitle');
 const tokenOK=/^[0-9a-zA-Z_-]{43}$/;
 function tokenIn(s){s=s.trim().split('#').pop().replace(/^key=/,'').split('&')[0];return tokenOK.test(s)?s:''}
 function unlockMsg(head,hint,canType=true){
@@ -2931,27 +2938,35 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
-/* Every invitation opens a fixed H19 guest build. Never share the current page address. */
+/* Every invitation opens a fixed H20 guest build. Never share the current page address. */
 async function offerH19(credential,lite){
  const makeAccess=async token=>{
+   const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),t=>t.charCodeAt(0));
+   const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+   const v=Uint8Array.from(atob('zuVtv8h3Rvd2IOd5LvPLTZI63DioH5xBSV8kxJKauGG1XrknwAIn72u/JQIwBceOh2DT2SXfyt3W+jUy'),t=>t.charCodeAt(0));
+   const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.subarray(0,12),additionalData:new TextEncoder().encode('study10-h20-invitation-v1')},key,v.subarray(12));
+   return btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ };
+ const guest=await makeAccess(credential);
+ const wheelAccess=async token=>{
    const raw=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),t=>t.charCodeAt(0));
    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
    const v=Uint8Array.from(atob('a1A1pv66YvrkaZKwQwhWt02Zw45X44CuPpL99qED89lcA/sJeDHgZz+6CxbgQUQp9KbBqYS3ZgFVNgnh'),t=>t.charCodeAt(0));
    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:v.subarray(0,12),additionalData:new TextEncoder().encode('study10-h19-invitation-v1')},key,v.subarray(12));
    return btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
  };
- const guest=await makeAccess(credential);
- if(!tokenOK.test(guest))return;
+ const wheelTicket=await wheelAccess(credential);
+ if(!tokenOK.test(guest)||!tokenOK.test(wheelTicket))return;
  const el=id=>document.getElementById(id);
  const button=el('invite19'),dialog=el('sendModel19'),qr=el('inviteCode19');
  const send=el('nativeInvite19'),copy=el('copyInvite19'),result=el('inviteResult19');
  const manual=el('manualInvite19'),line=el('textInvite19'),figure=el('inviteQR19');
  const choices=Array.from(dialog.querySelectorAll('[data-invite]'));
- // Only these two absolute addresses may leave the viewer. Both use the same guest copy.
- const hub='https://dannydowns46.github.io/race-car-body-viewer/h19/';
+ // Only these two absolute addresses may leave the viewer. Neither contains the personal key.
+ const hub='https://dannydowns46.github.io/race-car-body-viewer/h20/';
  const entries={
-  car:{url:hub+'#'+guest,title:'Study 10 · H19 · Interactive race car'},
-  wheels:{url:hub+'?inspect=wheelset#'+guest,title:'Study 10 · H19 · Forgestar F14 wheels'}
+  car:{url:hub+'#'+guest,title:'Study 10 · H20 · Interactive race car'},
+  wheels:{url:hub.replace('/h20/','/h19/')+'?inspect=wheelset#'+wheelTicket,title:'Study 10 · H19 · Forgestar F14 wheels'}
  };
  let kind=lite?'wheels':'car',active=entries[kind],seq=0;
  const nativeOK=data=>{
@@ -2966,7 +2981,7 @@ async function offerH19(credential,lite){
    for(let row=0;row<modules;row++)for(let col=0;col<modules;col++){
     if(code.isDark(row,col))ctx.fillRect(6*(pad+col),6*(pad+row),6,6);
    }
-   qr.setAttribute('aria-label',kind==='car'?'Scan to open the full H19 car':'Scan to open the H19 wheels');
+   qr.setAttribute('aria-label',kind==='car'?'Scan to open the H20 car':'Scan to open the H19 wheels');
  };
  function manualCopy(){
    manual.hidden=false;line.value=active.url;line.focus();line.select();line.setSelectionRange(0,line.value.length);
@@ -3025,15 +3040,26 @@ async function openModel(token){
  try{
   unlockMsg('Opening Study 10  ·  '+release.rev,'Getting the model ready…',false);setBar(.02);
   const lite=new URLSearchParams(location.search).get('inspect')==='wheelset';
-  const total=release.len+(lite?0:release.car.len);
-  const [add,empty,extra]=await decoded(token,release,0,total,'Loading wheels');
-  const [meta,motion,data]=lite?[add,empty,extra]:await decoded(token,release.car,release.len,total,'Loading car');
+  const wheels=release.previous,car=wheels.car;
+  const total=wheels.len+(lite?0:release.len+car.len);
+  const [add,empty,extra]=await decoded(token,wheels,0,total,'Loading wheels');
+  const [meta,motion,data]=lite?[add,empty,extra]:await decoded(token,car,wheels.len,total,'Loading car');
   if(lite){meta.wheelSetOnly=true}else{
-  if(meta.hash!==add.baseHash||!add.parts.every(p=>p.geom19))throw Error('Wheel set does not match this car.');
-  meta.parts.push(...add.parts);meta.wheels19=add.wheels19;meta.sideMap=add.sideMap;
-  meta.rotorRanges19=add.rotorRanges19;meta.extra19=extra;}
-  info.textContent='Fitting the wheels…';setBar(.96);
-  if(!tokenIn(location.hash))history.replaceState(null,'',location.pathname+location.search+'#'+token);
+   const [rock,patch,body]=await decoded(token,release,wheels.len+car.len,total,'Loading rockers');
+   if(meta.hash!==add.baseHash||!add.parts.every(p=>p.geom19)||rock.wheelHash!==add.hash||rock.carHash!==meta.hash)throw Error('These files do not match this version.');
+   meta.parts.push(...add.parts);meta.wheels19=add.wheels19;meta.sideMap=add.sideMap;
+   meta.rotorRanges19=add.rotorRanges19;meta.extra19=extra;
+   const keys=rock.parts.map(p=>p.id);
+   if(keys.length!==4||!rock.parts.every(p=>p.extra20)||!keys.every(id=>meta.parts.some(p=>p.id===id)))throw Error('Missing rocker parts.');
+   for(const p of meta.parts)if(keys.includes(p.id)){p.id='h19-'+p.id;p.past20=true}
+   meta.parts.push(...rock.parts);meta.extra20=body;
+   for(const s of [-1,1])patch.rockers[s].forEach((row,i)=>row.forEach(([gap,x,y,z],j)=>{
+     const p=motion.tyres[s][i][j];p[16]=gap;p[20]=x;p[21]=y;p[22]=z
+   }));
+   motion.frock=patch.frock;motion.clearance11.frontRocker=patch.frontRocker;
+  }
+  info.textContent='Preparing the view…';setBar(.98);
+  if(tokenIn(location.hash)!==token)history.replaceState(null,'',location.pathname+location.search+'#'+token);
   pass.value='';document.querySelector('main').hidden=false;await launchCar(meta,motion,data);pane.hidden=true;offerH19(token,lite).catch(()=>{});
  }catch(e){unlockMsg('Unable to open the car',e.message||'Try reopening your link in a current browser.');busy=false;run.querySelector('button').textContent='Try again'}
 }
@@ -3096,7 +3122,7 @@ function movingSection(drawPart,side,frame){
  rows[i]=[9600,0,0,-4800];rows[j]=[0,9600,0,-4800];rows[q]=[0,0,1,st.plane+side*.006];
  const m=rows.flat();
  gl.enable(gl.STENCIL_TEST);gl.stencilMask(0xff);gl.clearStencil(0);
- const colors={wheel:[.181,.247,.284],liner:[.027,.48,.51],rearLiner:[.027,.48,.51],tail:[.827,.145,.12],hood:[.827,.145,.12],sill:[.827,.145,.12]};
+ const colors={wheel:[.181,.247,.284],liner:finish.rgb,rearLiner:finish.rgb,tail:finish.rgb,hood:finish.rgb,sill:finish.rgb};
  each((p,T)=>{
   if(p.sec!=null||!colors[p.cat]||p.id==='before')return;
   const k=q*4;
@@ -3129,6 +3155,9 @@ function program(){
 function upload(p,buf){
  const k=p.id;
  let [paint,m]=palette[p.c]||palette.metal;
+ p.body20=['red','liner','inside','soft'].includes(p.c);
+ if(p.body20)m=1;
+ p.cutPaint20=m===7&&(p.c==='sectionRed'||p.c==='sectionBlue'&&['rearLiner','liner'].includes(p.cat));
  p.paint=paint.match(/../g).map(c=>parseInt(c,16)/255);p.mat=m;
  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(buf,p.start,p.count*12),gl.STATIC_DRAW);
@@ -3144,7 +3173,7 @@ function rzAt(x,y,deg,pull=0){const a=deg*rad,s=Math.sin(a),c=Math.cos(a);return
 const wheelOnly19=!!meta.wheelSetOnly;
 let soloRear19=true;
 function startWheel19(){
- const go=(what)=>{location.search='?inspect='+what+'&v=H19'};
+ const go=(what)=>{location.search='?inspect='+what+'&v=H20'};
  $('goFull19').onclick=()=>go('wheels');
  $('goLite19').onclick=()=>go('wheelset');
  if(!wheelOnly19)return;
@@ -3170,13 +3199,15 @@ function soloReport19(){
  say([['Diameter × width',name],['Offset',f?'+49.53 mm':'+50.00 mm'],['Bolt circle','5 × 120.65 mm'],['Tire diameter',f?'25.5″':'26.8″']],
      'Switch axles to compare the wheel faces from the same angle.',false,
      'The assembly sets the widths, offsets and tire profiles. The spokes and hardware are modeled for appearance.');
- return 'H19 · '+(f?'18″ front':'19″ rear');
+ return 'H20 · '+(f?'18″ front':'19″ rear');
 }
 
 const f14Views=['wheels','frontF14','rearF14','r7Detail'];
 const atF14=()=>st.mode==='body'&&f14Views.includes(st.v);
 const baseWheelIds=['107','108','109','110','283','284','505','506'];
-let compareCAD=false;
+const rocker20=['rocker','rockerFloor','rockerJoint','rockerPair'];
+ const atRocker=()=>st.mode==='body'&&rocker20.includes(st.v);
+ let oldRocker=false,compareCAD=false;
 function compose19(world,B){
  const t=[];
  for(let i=0;i<12;i+=4)for(let j=0;j<4;++j)
@@ -3307,7 +3338,9 @@ function edition(){
 function each(fn){
  const poses=transforms(),revBit=1<<(edition()-12);
  for(const p of meta.parts){
-  if(p.dummy&&!(atF14()&&compareCAD)||p.bind19&&atF14()&&compareCAD)continue;
+  if(p.extra20&&oldRocker||p.past20&&!oldRocker)continue;
+   if(atRocker()&&st.v!=='rockerPair'&&p.lo[2]+.5*p.range[2]<0)continue;
+   if(p.dummy&&!(atF14()&&compareCAD)||p.bind19&&atF14()&&compareCAD)continue;
    if(wheelOnly19&&(p.cat!=='wheel'||p.w!==(soloRear19?107:109)))continue;
    if(!wheelOnly19&&atF14()&&st.v==="r7Detail"&&p.cat==="wheel"&&p.m!=="RearP")continue;
    if(p.tailMask&&!(p.tailMask&revBit))continue;
@@ -3489,11 +3522,11 @@ function draw(){
  const panes=[];
  function drawPart(p,T,material){
   if(p.bind19){T=compose19(T,p.bind19);gl.uniform4fv(loc.size19,p.size19);gl.uniform3fv(loc.lo,p.local19[0]);gl.uniform3fv(loc.extent,p.local19[1]);}
-   else{gl.uniform3fv(loc.lo,p.lo);gl.uniform3fv(loc.extent,p.range);if(atF14()&&!st.clip&&(p.cat==="liner"||p.cat==="rearLiner"))material=20;}
+   else{gl.uniform3fv(loc.lo,p.lo);gl.uniform3fv(loc.extent,p.range);}
   gl.uniform4fv(loc.r0,T.slice(0,4));gl.uniform4fv(loc.r1,T.slice(4,8));gl.uniform4fv(loc.r2,T.slice(8,12));
   const pinDetail=st.mode==='cover'&&(st.v.includes('Link')||st.v.includes('Slot'))&&['834','835','840','841'].includes(p.id);
-  const body=material===1&&bodyPanels.has(p.cat);
-  gl.uniform3fv(loc.paint,pinDetail?[1,.72,.22]:body?finish.rgb:p.paint);
+  const body=material===1&&p.body20;
+  gl.uniform3fv(loc.paint,pinDetail?[1,.72,.22]:body||p.cutPaint20?finish.rgb:p.paint);
   gl.uniform1i(loc.material,material);gl.bindVertexArray(p.vao);
   if(p.ranges&&!(atF14()&&compareCAD)){for(const [s,e]of p.ranges)gl.drawElements(gl.TRIANGLES,e-s,gl.UNSIGNED_INT,s*4);}else gl.drawElements(gl.TRIANGLES,p.indices,gl.UNSIGNED_INT,0);seen++;
  }
@@ -3681,7 +3714,8 @@ async function boot(){
  try{
   program();let buf=rawBuffer;rawBuffer=null;
   if(buf.byteLength!==meta.bytes)throw Error('Incomplete geometry in this copy.');
-  for(let p of meta.parts)upload(p,(p.geom19&&meta.extra19)||buf);delete meta.extra19;await installWheels19();startWheel19();
+  for(let p of meta.parts)upload(p,(p.extra20&&meta.extra20)||(p.geom19&&meta.extra19)||buf);
+  delete meta.extra19;delete meta.extra20;await installWheels19();startWheel19();
   size();new ResizeObserver(size).observe(cv);loaded=true;switchMode('body');{let q=new URLSearchParams(location.search).get('inspect');if(wheelOnly19)focusView('wheels');else if(q==='glare'){finish.hex='#525d67';syncFinish();st.look=0;st.light=24.25;focusView('glare')}
  else if(q==='shoulder'){st.look=3;st.light=22;focusView('shoulder')}
  else if(q==='fender'){finish.hex='#525d67';syncFinish();focusView('fender')}else if(intakeViews.includes(q)){finish.hex='#525d67';syncFinish();focusView(q)}else if(deckViews.includes(q)){finish.hex='#525d67';syncFinish();focusView(q)}else if(q==='wall')jumpStudy('rearWall');else if(q)jumpStudy(q);else focusView('wheels')};$('status').hidden=true;ask()
@@ -3766,6 +3800,10 @@ function group(p){return p.cat==='sill'?'sills':p.cat}
 const exAll=Object.keys(cat).filter(k=>k!=='seats'&&k!=='wing'&&k!=='arms');
 const partsAll=exAll.join(' '),tailSet='tail rearLiner brake grille screen muffler rearHinges splitters rail headers wheel sills cab glass door',noseSet='hood lens duct vent liner bond frontHinges splitters rod radiator cockpit cab pad wheel sills door glass pivot';
 const presets={
+ rocker:['Rocker · front face',[1,-.41,.42],[-600,5,735],574,1.29,'sills'],
+ rockerFloor:['Rocker · lower edge',[0,-1,0],[-694,-95,737],566,1.58,'sills',[1,-80,1,19]],
+ rockerJoint:['Rocker · upper joint',[1,.19,-.54],[-608,81,747],673,1.16,'sills liner'],
+ rockerPair:['Rockers · both sides',[1,-.56,0],[-724,11,0],2175,1.97,'sills liner'], 
  wheels:['F14 · on car',[-.655,.213,1.],[-1290,305,0],4870,2.21],
  frontF14:['F14 · front 18″',[.35,.14,1],[-210.,165.,844.],1060,1.13],
  rearF14:['F14 · rear 19″',[-.394,.155,1],[-2750.,177.,875.],1100,1.13],
@@ -3884,7 +3922,7 @@ const presets={
  wingBase:['Support path',[-.5,.33,1],[-3420,158,191],1240,1.37,'rearHinges splitters rail wing frame']
 };
 const choices={
- body:[...f14Views,'three',...deckViews,...intakeViews,...fairViews,...creaseViews,...crownViews,...rimViews,...studies11,'glare','rearMouth','insideRear','rearLip','rearLand','wind','windBolt','windCut','windows','sideBolt','sideCut','headlights','headDetail','headBack','headParts','headSlice','headH9','shoulder','rear','grille','light','lampCut','sideBody','top','front','inlet','cabEnd','vent'],
+ body:[...f14Views,...rocker20,'three',...deckViews,...intakeViews,...fairViews,...creaseViews,...crownViews,...rimViews,...studies11,'glare','rearMouth','insideRear','rearLip','rearLand','wind','windBolt','windCut','windows','sideBolt','sideCut','headlights','headDetail','headBack','headParts','headSlice','headH9','shoulder','rear','grille','light','lampCut','sideBody','top','front','inlet','cabEnd','vent'],
  cover:['all','frontLift','rearLift','rearFull','rearLink','rearSlot','rearLinkEnd','rearSide','rearJamb','rearAero','frontFull','inlet','frontLink','frontCut','frontSeat','seatCut'],
  door:['doorView','inside','post','noseDoor','lower','all'],wing:['wingView','wingRear','wingBase'],
  tire:{front:['frontWheel','frontTravel','frontLip','frontSlice'],rack:['rackView','rackTop'],rear:[...wallAngles,'rearWheel','rearTravel','rearLinks','rearTireCut','rearGap','rearSlice']}
@@ -3905,6 +3943,8 @@ function layers(v){
  for(const el of $$('[data-part]'))el.checked=st.vis[el.dataset.part];
 }
 function focusView(v,keep=false){
+ if(!rocker20.includes(v))oldRocker=false;
+ if(rocker20.includes(v)&&!atRocker()&&st.look===0)st.light=-19;
  if(!f14Views.includes(v))compareCAD=false;
  if(f14Views.includes(v)&&!atF14()&&st.look===0)st.light=0;
  if(!deckViews.includes(v))st.priorDeck=false;
@@ -3942,6 +3982,7 @@ function focusView(v,keep=false){
  }
  if(st.mode==='body'&&!compared10(v))st.current=true;
  eye(dir);
+ if(v==='rockerFloor')viewAxes=[[0,0,-1],[1,0,0],[0,-1,0]];
  if(v==='fender')viewAxes=fenderFrame.map(a=>a.slice());
  if(v==='deckTop'||v==='intakeTop'||v==='fenderTop'||v==='fastback'||v==='fastbackAll')viewAxes=[[0,0,1],[1,0,0],[0,1,0]];
  if(v==='glare')viewAxes=[[.6844194,.2507561,-.6846105],[-.7290886,.2354981,-.6426278],[.0000816,.9389686,.3440028]].map(norm);
@@ -4004,14 +4045,14 @@ function linerReport(v){
   frontPlan:'Horizontal cut just above the rocker. The free edge leans away near the aft end.',
   frontReturn:'The lip now turns toward the tread. Compare it with H11 at the same section.',
   frontFoot:'The aft flange turns onto the inside of the bonnet above the rocker. Part of the bonnet is hidden to expose the joint.',
-  frontBond:'Looking down just above the rocker. The teal flange runs along the inside of the bonnet.',
+  frontBond:'Looking down just above the rocker. The painted flange runs along the inside of the bonnet.',
   frontLands:'Gold marks the new bonding surfaces on the outside of the liner.',
   rearLiner:'The rear wall turns onto the engine cover below the light. Liner and cover lift together.',
   rearArc:'The inboard edge keeps one circular cut for the suspension.',
   rearBarrel:'Toggle between ride height and full bump at the passenger rear wheel.',
   rearFill:'The section crosses both the upper bond and the new foot beneath the tail light.',
   rearBay:'The engine cover is hidden so you can see both liners and the space between them.',
-  rearLamp:'The cut through the lamp shows where the teal liner meets the lower shelf of the engine cover.',
+  rearLamp:'The cut through the lamp shows where the painted liner meets the lower shelf of the engine cover.',
   rearHeel:'Part of the tail is hidden to show how the liner turns under the lamp. Compare H11 at this angle.',
   rearBond:'This fore-and-aft cut passes below the lamp. The short flange follows the slope of the cover.',
   rearSideBond:'Horizontal cut behind the tire. The side flange follows the inside of the tail.',
@@ -4033,7 +4074,7 @@ function linerReport(v){
  }else if(v==='rearBarrel'){
   const r=motion.wheelSides['1'][currentRearIndex()];
   say([['Suspension',st.high?'3″ bump':'Ride height'],['Tire to liner',mm(r[0],1)],['Upper arm to liner',mm(r[2],1)],['Lower arm to liner',mm(r[3],1)]],
-   'Teal is the liner, dark gray is the tire and red is the body.',false,'Each distance is the closest approach anywhere on this side.');
+   'The inner liner follows the body color. The tire remains dark gray.',false,'Each distance is the closest approach anywhere on this side.');
  }else if(['rearHeel','rearLamp','rearBond','rearSideBond','rearLands'].includes(v)){
   say([['Lower bond width','1¼ in'],['Upright bond width','¾ in'],['Bond gap','1 mm nominal'],['New bond area','≈ 187 cm² per side']],
     'The side and foot form one return in the liner. The engine cover keeps its original shape.',false,'Open at ride height. With the suspension compressed, the tire can catch the forward edge during lift.');
@@ -4046,6 +4087,7 @@ function bodyReport(){
  const v=st.v;
  const compare=compared10(v),rim=atRim(),crown=atCrown(),crease=atCrease();
  const fair=atFair(),profile=atProfile(),duct=atIntake(),longitudinal=intakeSection();
+ hide('rockerViews',!atRocker());hide('quickRocker',atRocker());
  hide('goLite19',wheelOnly19||!atF14());hide('wheel19Views',!atF14());hide('quickWheels',atF14());
  hide('deckViews',!atDeck());hide('quickDeck',atDeck());
  $('intro').classList.toggle('intakeIntro',duct);hide('quickIntake',duct);hide('intakeViews',!duct);hide('intakeLegend',!longitudinal);hide('intakeKey',!longitudinal||!st.intakeInk);
@@ -4068,7 +4110,7 @@ function bodyReport(){
  const views={glare:'inspectSh',grille:'inspectGr',light:'inspectLt'};
  for(let [k,id]of Object.entries(views))pressed($(id),v===k);
  const finishLabel=[paintName(),'Clay','Zebra','Strips'][st.look];
- const tag=duct?'H'+edition()+' · '+(longitudinal?(st.priorIntake?'908':'681')+' mm':finishLabel):profile?'H'+edition()+' · '+meta.fender16[st.station].name:fair||crease?'H'+edition()+' · '+finishLabel:crown?'H'+activeCrown()+' · '+finishLabel:rim?('H'+selectedRim()+' · '+(v.endsWith('Cut')?(st.priorEdge?'≈ R'+oldBend[v]:'R33')+' mm':finishLabel)):(compare&&!st.current?'H9':'H19')+'   ·   '+finishLabel;
+ const tag=duct?'H'+edition()+' · '+(longitudinal?(st.priorIntake?'908':'681')+' mm':finishLabel):profile?'H'+edition()+' · '+meta.fender16[st.station].name:fair||crease?'H'+edition()+' · '+finishLabel:crown?'H'+activeCrown()+' · '+finishLabel:rim?('H'+selectedRim()+' · '+(v.endsWith('Cut')?(st.priorEdge?'≈ R'+oldBend[v]:'R33')+' mm':finishLabel)):(compare&&!st.current?'H9':'H20')+'   ·   '+finishLabel;
  const hl=v.startsWith('head');
  hide('headControls',!hl);pressed($('inspectHd'),hl);
  choose('head',v);hide('removeLens',v==='headParts');pressed($('removeLens'),!!st.bareLamp);
@@ -4080,6 +4122,20 @@ function bodyReport(){
  const front11=v.startsWith('front');
  hide('look',active11||profile||longitudinal);if(active11||profile||longitudinal)hide('lightRow',true);
   if(wheelOnly19)return soloReport19();
+ if(atRocker()){
+   const floor=v==='rockerFloor';
+   const intro=oldRocker?'The earlier face carries the steering relief down to the floor.':
+      floor?'Looking up at the lower ½ inch of the passenger rocker. The front of the car is up.':
+      v==='rockerJoint'?'The upper curve and the ⅛ inch split to the liner stay in place.':
+      v==='rockerPair'?'Both lower edges run across the car on the same line. The upper edges follow the liners.':
+      'The lower edge runs straight across the car. The steering curve comes in gradually above the splitter.';
+   head(oldRocker?'H19 rocker':'Front of the lower rocker',intro,'Wheelhouse');
+   if(oldRocker)say([['Lower edge','Curved'],['Rocker height','Unchanged']],'Show H20 to compare the leading edge at the same angle.');
+   else say([['Straight lower edge','411.3 mm per side'],['Tire to rocker','18.1 mm min'],['At 3″ bump','23.3 mm min'],['Bonnet opening','60°']],
+         'Both sides checked through ±35° of steering and 3 inches of bump.',false,
+         'These gaps apply to the rockers. The painted arch can still touch when steering in bump.');
+   return (oldRocker?'H19':'H20')+' · '+(floor?'Lower edge':'Rocker')
+ }
   if(atF14()){
    const old=compareCAD,showcase=v==='wheels',front=v==='frontF14',tread=v==='r7Detail';
    const width=front?'18 × 9½″':'19 × 12″',size=front?'275/35R18':'325/30R19';
@@ -4094,7 +4150,7 @@ function bodyReport(){
      old?'Switch back to the F14s to compare the faces at the same angle.':
      'Hub positions, rim widths and tire profiles come from the assembly.',false,
      'The spokes and hardware are visual approximations. Clearance measurements use the original CAD tire envelope.');
-   return old?'H18 · CAD':showcase?'H19 · '+finishLabel:tread?'H19 · R7':'H19 · '+(front?'18″ front':'19″ rear');
+   return old?'H18 · CAD':showcase?'H20 · '+finishLabel:tread?'H20 · R7':'H20 · '+(front?'18″ front':'19″ rear');
   }
  if(atDeck()){
   const prior=st.priorDeck;
@@ -4427,10 +4483,10 @@ function update(){
    setRange($(id),value);write(id+'O',id==='rear'?rearText():degree(value))
   }
  }
-  const toggle11=atF14()||atDeck()||atWall()||atIntake()||compareFront()||wallView()||atRim()||atCrown()||atCrease()||atFair();
+  const toggle11=atRocker()||atF14()||atDeck()||atWall()||atIntake()||compareFront()||wallView()||atRim()||atCrown()||atCrease()||atFair();
   hide('swap10',!toggle11&&(!body||!['glare','rearMouth','shoulder'].includes(st.v)));
-  $('swap10').setAttribute('aria-label',atF14()?(compareCAD?'Show Forgestar F14 wheels':'Show original CAD wheels'):atWall()?(st.oldWall?'Show the wider trial wall':'Show the current wall'):atDeck()?(st.priorDeck?'Show H18 smoothed fastback':'Show H17 fastback'):atIntake()?(st.priorIntake?'Show H18 shorter intake':'Show H16 earlier intake'):atFair()?(st.priorFair?'Show H18 revised fenders':'Show H15 earlier fenders'):atCrease()?(st.priorLine?'Show H18 straight creases':'Show H14 curved creases'):atCrown()?(st.priorCrown?'Show H14 rear curve':'Show H13 rear curve'):atRim()?(st.priorEdge?'Show H14 tail edge':'Show H12 tail edge'):wallView()?'Change suspension height':compareFront()?'Compare H11 and H18 inner fenders':'Switch between H9 and H18 tails');
-  write('swap10',atF14()?(compareCAD?'Show F14s':'CAD wheels'):atWall()?(st.oldWall?'Show wider':'Show current'):atDeck()?(st.priorDeck?'Show H18':'Show H17'):atIntake()?(st.priorIntake?'Show H18':'Show H16'):atFair()?(st.priorFair?'Show H18':'Show H15'):atCrease()?(st.priorLine?'Show H18':'Show H14'):atCrown()?(st.priorCrown?'Show H14':'Show H13'):atRim()?(st.priorEdge?'Show H14':'Show H12'):wallView()?(st.high?'Show ride':'Show bump'):compareFront()?(st.earlier?'Show H18':'Show H11'):st.current?'Show H9':'Show H18');
+  $('swap10').setAttribute('aria-label',atRocker()?(oldRocker?'Show H20 rocker':'Show H19 rocker'):atF14()?(compareCAD?'Show Forgestar F14 wheels':'Show original CAD wheels'):atWall()?(st.oldWall?'Show the wider trial wall':'Show the current wall'):atDeck()?(st.priorDeck?'Show H18 smoothed fastback':'Show H17 fastback'):atIntake()?(st.priorIntake?'Show H18 shorter intake':'Show H16 earlier intake'):atFair()?(st.priorFair?'Show H18 revised fenders':'Show H15 earlier fenders'):atCrease()?(st.priorLine?'Show H18 straight creases':'Show H14 curved creases'):atCrown()?(st.priorCrown?'Show H14 rear curve':'Show H13 rear curve'):atRim()?(st.priorEdge?'Show H14 tail edge':'Show H12 tail edge'):wallView()?'Change suspension height':compareFront()?'Compare H11 and H18 inner fenders':'Switch between H9 and H18 tails');
+  write('swap10',atRocker()?(oldRocker?'Show H20':'Show H19'):atF14()?(compareCAD?'Show F14s':'CAD wheels'):atWall()?(st.oldWall?'Show wider':'Show current'):atDeck()?(st.priorDeck?'Show H18':'Show H17'):atIntake()?(st.priorIntake?'Show H18':'Show H16'):atFair()?(st.priorFair?'Show H18':'Show H15'):atCrease()?(st.priorLine?'Show H18':'Show H14'):atCrown()?(st.priorCrown?'Show H14':'Show H13'):atRim()?(st.priorEdge?'Show H14':'Show H12'):wallView()?(st.high?'Show ride':'Show bump'):compareFront()?(st.earlier?'Show H18':'Show H11'):st.current?'Show H9':'Show H18');
  if(wheelOnly19){write('swap10',soloRear19?'Show front':'Show rear');$('swap10').setAttribute('aria-label',soloRear19?'Show front F14':'Show rear F14')}
  const tag=({body:bodyReport,cover:coverReport,door:doorReport,wing:wingReport,tire:tireReport})[mode]();
  write('angleTag',tag+(cov&&all&&st.d>0?'  ·  Doors '+degree(st.d):''));ask();
@@ -4645,7 +4701,7 @@ function connect(){
   if(!st.clip||st.ax!==2||Math.abs(st.plane-meta.intake17.cut)>.002||Math.abs(camera()[2][2])<=.50){st.intakeInk=true;focusView('intakeCut')}
   else{st.intakeInk=!st.intakeInk;update()}
  };
- $('swap10').onclick=()=>{if(wheelOnly19){soloRear19=!soloRear19;update();return}if(atF14()){stopSweep();compareCAD=!compareCAD}else if(atWall()){st.oldWall=!st.oldWall}else if(atDeck()){stopSweep();st.priorDeck=!st.priorDeck}else if(atIntake()){stopSweep();st.priorIntake=!st.priorIntake}else if(atFair()){stopSweep();st.priorFair=!st.priorFair}else if(atCrease()){stopSweep();st.priorLine=!st.priorLine}else if(atCrown()){stopSweep();st.priorCrown=!st.priorCrown}else if(atRim()){stopSweep();st.priorEdge=!st.priorEdge}else if(compareFront())st.earlier=!st.earlier;else if(wallView())st.high=!st.high;else st.current=!st.current;update()};
+ $('swap10').onclick=()=>{if(wheelOnly19){soloRear19=!soloRear19;update();return}if(atRocker()){stopSweep();oldRocker=!oldRocker}else if(atF14()){stopSweep();compareCAD=!compareCAD}else if(atWall()){st.oldWall=!st.oldWall}else if(atDeck()){stopSweep();st.priorDeck=!st.priorDeck}else if(atIntake()){stopSweep();st.priorIntake=!st.priorIntake}else if(atFair()){stopSweep();st.priorFair=!st.priorFair}else if(atCrease()){stopSweep();st.priorLine=!st.priorLine}else if(atCrown()){stopSweep();st.priorCrown=!st.priorCrown}else if(atRim()){stopSweep();st.priorEdge=!st.priorEdge}else if(compareFront())st.earlier=!st.earlier;else if(wallView())st.high=!st.high;else st.current=!st.current;update()};
  for(const el of document.querySelectorAll('[data-select-liner]'))el.onclick=()=>{focusView(el.dataset.selectLiner+'Liner');$('controls').scrollTop=0};
  $('wallShortcut').onclick=()=>{jumpStudy('rearWall');$('controls').scrollTop=0};
  $$('[data-wallangle]').forEach(b=>b.onclick=()=>focusView(b.dataset.wallangle));
@@ -4700,7 +4756,7 @@ function connect(){
  $('eventOne').onclick=()=>{stopPlay();st.r=2;focusView('rearSide')};
  $('eventTwo').onclick=()=>{stopPlay();st.r=6.640625;focusView('rearJamb')};
  $('allOpen').onclick=()=>{stopPlay();Object.assign(st,{f:60,r:60,d:65,doors:'both'});focusView('all')};
- for(const [k,v]of Object.entries({quickWheels:'wheels',quickDeck:'deck',quickIntake:'intake',quickFair:'fender',quickCrease:'fastback',quickCrown:'crown',quickRim:'tailEdge',quickFront:'frontLiner',quickRear:'rearLiner',inspectSh:'glare',inspectGlass:'wind',inspectReturn:'insideRear',inspectGr:'grille',inspectLt:'light'}))$(k).onclick=()=>{focusView(v);$('controls').scrollTop=0};
+ for(const [k,v]of Object.entries({quickRocker:'rocker',quickWheels:'wheels',quickDeck:'deck',quickIntake:'intake',quickFair:'fender',quickCrease:'fastback',quickCrown:'crown',quickRim:'tailEdge',quickFront:'frontLiner',quickRear:'rearLiner',inspectSh:'glare',inspectGlass:'wind',inspectReturn:'insideRear',inspectGr:'grille',inspectLt:'light'}))$(k).onclick=()=>{focusView(v);$('controls').scrollTop=0};
  for(const [k,v]of Object.entries({light:'light',bon:'f',rear:'r',door:'d',wing:'w',bump:'h',yaw:'a',driverB:'db',passB:'pb',rackPos:'rack'})){
   $(k).oninput=e=>{stopPlay();st[v]=e.target.valueAsNumber;if(k==='yaw')st.neutral=false;update()}
  }
@@ -4804,7 +4860,7 @@ function sketch(){
  c.fillStyle='#172c37';c.fillRect(0,h,w,bar);
  const label=presets[st.v][0];
  const small=v=>Math.round(v*10)/10;
- captureTitle='Study 10 H19 · '+label+' · '+$('angleTag').textContent.replace(/^H8\.1\s+·\s+/,'');
+ captureTitle='Study 10 H20 · '+label+' · '+$('angleTag').textContent.replace(/^H8\.1\s+·\s+/,'');
  let details=[viewAngles(),'Center '+st.center.map(Math.round).join(', '),'Width '+Math.round(st.sz)+' mm'];
  if(st.mode==='body')details.push('Light '+st.light+'°');
  if(st.look!==1&&st.look!==2)details.push(finish.hex.toUpperCase());
@@ -4824,7 +4880,7 @@ function storePicture(blob,file){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=file;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 async function saveSketch(share=false){
- const name='Study 10 H19 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
+ const name='Study 10 H20 - '+presets[st.v][0]+' - '+new Date().toISOString().replace(/[^\d]/g,'').slice(0,14)+'.png';
  $('saveMark').disabled=$('sendPic').disabled=true;
  try{
   const blob=await new Promise(ok=>notes.toBlob(ok,'image/png'));if(!blob)throw Error('No capture');
